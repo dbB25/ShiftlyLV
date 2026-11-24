@@ -187,6 +187,14 @@
                             <i class="bi bi-box-arrow-in-right fs-5"></i>
                         </button>
 
+                        <!-- Inicio de sesión con Microsoft Entra ID (panel de gestión) -->
+                        <a href="{{ route('microsoft.redirect') }}"
+                           id="btnLoginMicrosoft"
+                           class="btn btn-outline-secondary w-100 mt-2 py-2 rounded-4 fw-bold d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-microsoft"></i>
+                            <span>Iniciar sesión con Microsoft</span>
+                        </a>
+
                         <a href="{{ url('/') }}" class="btn btn-outline-secondary w-100 mt-2 py-2 rounded-4 fw-bold">
                             Cancelar / Volver
                         </a>
