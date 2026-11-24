@@ -10,6 +10,7 @@ use App\Http\Controllers\LeccionController;
 use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\LeccionPersonalizadaController;
 use App\Http\Controllers\ProgresoController;
+use App\Http\Controllers\MicrosoftLoginController;
 
 /*
 |--------------------------------------------------------------------------
@@ -77,6 +78,13 @@ Route::post('/new-password', [
     RecuperarPasswordController::class,
     'restablecerPassword'
 ])->name('password.update');
+
+// Inicio de sesion con Microsoft Entra ID (para el panel de gestion)
+Route::get('/auth/microsoft/redirect', [MicrosoftLoginController::class, 'redirect'])
+    ->name('microsoft.redirect');
+
+Route::get('/auth/microsoft/callback', [MicrosoftLoginController::class, 'callback'])
+    ->name('microsoft.callback');
 
 // Verificacion de correo
 Route::get('/verificacion-correo', function () {
@@ -176,8 +184,9 @@ Route::middleware('auth')->group(function () {
         ->except('show')
         ->parameters(['lecciones-personalizadas' => 'leccion']);
 
-    // Panel de contenido: CRUD de lecciones y ejercicios
-    Route::prefix('gestion')->name('gestion.')->group(function () {
+    // Panel de contenido: CRUD de lecciones y ejercicios.
+    // Solo para quien inicio sesion con Microsoft Entra ID (middleware SoloMicrosoft).
+    Route::middleware('solo.microsoft')->prefix('gestion')->name('gestion.')->group(function () {
         Route::resource('lecciones', LeccionController::class)
             ->except('show')
             ->parameters(['lecciones' => 'leccion']);

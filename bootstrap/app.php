@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Alias para proteger el panel de gestión con el login de Microsoft.
+        $middleware->alias([
+            'solo.microsoft' => \App\Http\Middleware\SoloMicrosoft::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
