@@ -44,4 +44,14 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    /**
+     * Usuario que inicia sesión con Microsoft Entra ID (tiene azure_id).
+     */
+    public function microsoft(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'azure_id' => fake()->unique()->uuid(),
+        ]);
+    }
 }

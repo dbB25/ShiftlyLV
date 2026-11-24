@@ -23,7 +23,11 @@ class GestionLeccionesTest extends TestCase
     {
         parent::setUp();
 
-        $this->actingAs(User::factory()->create());
+        // El panel solo deja pasar a quien inició sesión con Microsoft.
+        $administrador = User::factory()->microsoft()->create();
+
+        $this->actingAs($administrador)
+            ->withSession(['login_microsoft' => $administrador->azure_id]);
         $this->area = Area::factory()->create();
     }
 
