@@ -63,35 +63,29 @@
                 <h1 class="h2 fw-extrabold mb-2" style="color: var(--purple-dark);">Crea tu Nueva Contraseña</h1>
 
                 <p class="small text-muted mb-3 mx-auto" style="max-width: 400px;">
-                    Ingresa tu contraseña actual y escribe la nueva clave para actualizar el acceso a tu cuenta.
+                    Escribe tu correo y tu nueva contraseña. El enlace que recibiste por correo es de un solo uso y caduca en 60 minutos.
                 </p>
 
-                <!-- Cuenta detectada desde recuperación -->
-                <div class="account-pill-badge d-none" id="cuentaRecuperadaBadge">
-                    <i class="bi bi-person-check-fill"></i>
-                    <span id="cuentaRecuperadaTexto"></span>
-                </div>
             </div>
 
             <!-- Contenedor para Mensajes Dinámicos -->
             <div id="mensajeCambio" class="alert d-none text-start mb-3 rounded-4 py-2 px-3 small fw-bold" role="alert"></div>
 @include('partials.alertas')
             <!-- Formulario de Cambio de Contraseña -->
-            <form id="formCambiarPassword" data-redirect="{{ url('/login') }}" novalidate>
+            <form id="formCambiarPassword" method="POST" action="{{ route('password.update') }}" novalidate>
+                @csrf
+                <input type="hidden" name="token" value="{{ $token }}">
 
-                <!-- Contraseña Actual -->
+                <!-- Correo de la cuenta -->
                 <div class="mb-3 text-start">
-                  <label for="passActual" class="form-label small fw-extrabold" style="color: var(--purple-dark);">
-                        Contraseña Actual <span class="text-danger">*</span>
+                    <label for="emailReset" class="form-label small fw-extrabold" style="color: var(--purple-dark);">
+                        Correo Electrónico <span class="text-danger">*</span>
                     </label>
                     <div class="input-group-shiftly">
-                        <i class="bi bi-lock-fill icon-input"></i>
-                        <input type="password" id="passActual" class="input-auth @error('passActual') is-invalid @enderror" placeholder="••••••••" autocomplete="current-password" required>
-                        <button class="btn-eye-toggle toggle-pass" type="button" data-target="passActual" aria-label="Mostrar contraseña actual">
-                            <i class="bi bi-eye"></i>
-                        </button>
+                        <i class="bi bi-envelope-fill icon-input"></i>
+                        <input type="email" id="emailReset" name="email" class="input-auth @error('email') is-invalid @enderror" value="{{ old('email', $email) }}" placeholder="ejemplo@correo.com" autocomplete="email" required>
                     </div>
-                    @error('passActual')
+                    @error('email')
                         <div class="invalid-feedback d-block">{{ $message }}</div>
                     @enderror
                 </div>
@@ -103,17 +97,17 @@
                             Nueva Contraseña <span class="text-danger">*</span>
                         </label>
                         <span id="newPassStrengthText" class="small fw-bold text-muted" style="font-size: 0.75rem;">
-                            Mínimo 6 caracteres
+                            Mínimo 8 caracteres
                         </span>
                     </div>
                     <div class="input-group-shiftly">
                         <i class="bi bi-key-fill icon-input"></i>
-                        <input type="password" id="passNueva" class="input-auth @error('passNueva') is-invalid @enderror" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+                        <input type="password" id="passNueva" name="password" class="input-auth @error('password') is-invalid @enderror" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
                         <button class="btn-eye-toggle toggle-pass" type="button" data-target="passNueva" aria-label="Mostrar nueva contraseña">
                             <i class="bi bi-eye"></i>
                         </button>
                     </div>
-                    @error('passNueva')
+                    @error('password')
                         <div class="invalid-feedback d-block">{{ $message }}</div>
                     @enderror
                     <div class="strength-meter-bar">
@@ -131,14 +125,11 @@
                     </div>
                     <div class="input-group-shiftly">
                         <i class="bi bi-check2-circle icon-input"></i>
-                        <input type="password" id="passConfirmar" class="input-auth @error('passConfirmar') is-invalid @enderror" placeholder="Repite tu nueva contraseña" autocomplete="new-password" required>
+                        <input type="password" id="passConfirmar" name="password_confirmation" class="input-auth" placeholder="Repite tu nueva contraseña" autocomplete="new-password" required>
                         <button class="btn-eye-toggle toggle-pass" type="button" data-target="passConfirmar" aria-label="Mostrar confirmación">
                             <i class="bi bi-eye"></i>
                         </button>
                     </div>
-                    @error('passConfirmar')
-                        <div class="invalid-feedback d-block">{{ $message }}</div>
-                    @enderror
                 </div>
 
                 <button type="submit" id="btnCrearPassword" class="btn btn-3d-orange w-100 py-3 fs-6">
@@ -175,13 +166,15 @@
             </div>
             <p class="mb-0 text-white-50 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Script Exclusivo de Nueva Contraseña -->
-    <script src="{{ asset('js/new-password.js') }}"></script>
+    <script src="{{ asset('js/new-password.js') }}?v=2"></script>
+    @include('partials.cumplimiento')
 </body>
 
 </html>

@@ -49,6 +49,9 @@ class RegistroRequest extends FormRequest
                 'string',
                 Password::min(8),
             ],
+            // Consentimiento expreso: casillas sin marcar por defecto
+            'acepta_privacidad' => ['accepted'],
+            'confirma_edad' => ['accepted'],
         ];
     }
 
@@ -64,6 +67,8 @@ class RegistroRequest extends FormRequest
             'email.unique' => 'Este correo ya está registrado.',
             'password.required' => 'La contraseña es obligatoria.',
             'password.min' => 'La contraseña debe tener al menos :min caracteres.',
+            'acepta_privacidad.accepted' => 'Debes aceptar el Aviso de privacidad y los Términos y condiciones.',
+            'confirma_edad.accepted' => 'Debes confirmar que cumples el requisito de edad.',
         ];
     }
 }

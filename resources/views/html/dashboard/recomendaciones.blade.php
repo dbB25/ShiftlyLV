@@ -321,5 +321,6 @@
     <script src="{{ asset('js/rutas-catalogo.js') }}"></script>
     <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
     <script src="{{ asset('js/recomendaciones.js') }}"></script>
+    @include('partials.cumplimiento')
 </body>
 </html>

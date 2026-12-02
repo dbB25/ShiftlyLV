@@ -70,7 +70,7 @@
                                 <i class="bi bi-compass-fill fs-4 text-warning"></i>
                                 <div class="small">
                                     <div class="fw-extrabold text-white">Diagnóstico Personalizado</div>
-                                    <div class="text-white-50">Ubica tu nivel real del A1 al C1</div>
+                                    <div class="text-white-50">Estima tu nivel del A1 al C1</div>
                                 </div>
                             </div>
 
@@ -85,8 +85,8 @@
                             <div class="login-stat-pill d-flex align-items-center gap-3">
                                 <i class="bi bi-volume-up-fill fs-4 text-info"></i>
                                 <div class="small">
-                                    <div class="fw-extrabold text-white">+500 Términos Reales</div>
-                                    <div class="text-white-50">Con audio nativo y ejemplos prácticos</div>
+                                    <div class="fw-extrabold text-white">Vocabulario por carrera</div>
+                                    <div class="text-white-50">Con audio de pronunciación y ejemplos prácticos</div>
                                 </div>
                             </div>
                         </div>
@@ -230,6 +230,33 @@
                             </div>
                         </div>
 
+                        <!-- Consentimientos (sin marcar por defecto) -->
+                        <fieldset class="mb-4">
+                            <legend class="visually-hidden">Consentimientos</legend>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input @error('acepta_privacidad') is-invalid @enderror" type="checkbox" id="acepta_privacidad" name="acepta_privacidad" value="1" @checked(old('acepta_privacidad')) required>
+                                <label class="form-check-label small" for="acepta_privacidad">
+                                    He leído y acepto el
+                                    <a href="{{ route('legal.privacidad') }}" target="_blank" rel="noopener">Aviso de privacidad</a>
+                                    y los <a href="{{ route('legal.terminos') }}" target="_blank" rel="noopener">Términos y condiciones</a>.
+                                    <span class="text-danger">*</span>
+                                </label>
+                                @error('acepta_privacidad')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input @error('confirma_edad') is-invalid @enderror" type="checkbox" id="confirma_edad" name="confirma_edad" value="1" @checked(old('confirma_edad')) required>
+                                <label class="form-check-label small" for="confirma_edad">
+                                    Tengo 18 años o más, o tengo entre {{ config('shiftly.edad_minima') }} y 17 años y cuento con la autorización de mi madre, padre o tutor.
+                                    <span class="text-danger">*</span>
+                                </label>
+                                @error('confirma_edad')
+                                    <div class="invalid-feedback d-block">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </fieldset>
+
                         <!-- Botón Submit 3D -->
                         <button type="submit" id="btnSubmitRegistro" class="btn btn-3d-orange w-100 py-3 fs-6">
                             <span>Crear Mi Cuenta</span>
@@ -270,10 +297,12 @@
             </div>
             <p class="mb-0 text-white-50 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/registro.js') }}"></script>
+    @include('partials.cumplimiento')
 </body>
 
 </html>

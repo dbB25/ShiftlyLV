@@ -17,6 +17,8 @@ class RegistroTest extends TestCase
             'carrera' => 'Medicina y Salud',
             'email' => 'ana@example.com',
             'password' => 'Secreta123',
+            'acepta_privacidad' => '1',
+            'confirma_edad' => '1',
         ])->assertRedirect('/login')->assertSessionHas('success');
 
         $this->assertDatabaseHas('users', ['email' => 'ana@example.com', 'carrera' => 'Medicina y Salud']);

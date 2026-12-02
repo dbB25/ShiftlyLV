@@ -34,7 +34,7 @@
                 <span style="color: #FFFFFF !important;">Shiftly</span>
             </a>
 
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarShiftly">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarShiftly" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarShiftly">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -72,7 +72,7 @@
                     </div>
                     <h1 class="display-5 fw-extrabold mb-2">Biblioteca de Repaso Shiftly</h1>
                     <p class="text-white-50 lead fs-6 mb-0">
-                        Selecciona tu área profesional para explorar, escuchar la pronunciación nativa y poner a prueba tu memoria revelando cada traducción.
+                        Selecciona tu área profesional para explorar, escuchar la pronunciación (voz sintetizada) y poner a prueba tu memoria revelando cada traducción.
                     </p>
                 </div>
                 <div class="col-lg-4 text-center text-lg-end">
@@ -81,7 +81,7 @@
                             <i class="bi bi-volume-up-fill"></i>
                         </div>
                         <div class="text-start">
-                            <div class="fw-extrabold small text-white">Audio Nativo Activo</div>
+                            <div class="fw-extrabold small text-white">Audio de pronunciación</div>
                             <div class="small text-white-50">Haz clic en la bocina para escuchar</div>
                         </div>
                     </div>
@@ -496,6 +496,7 @@
                 <a href="{{ url('/dashboard') }}" class="text-white-50 text-decoration-none">Dashboard</a>
             </div>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Bootstrap 5 JS Bundle -->
@@ -505,5 +506,6 @@
 
     <script src="{{ asset('js/glosario-scrip.js') }}"></script>
     <script src="{{ asset('js/pwa.js') }}" defer></script>
+    @include('partials.cumplimiento')
 </body>
 </html>

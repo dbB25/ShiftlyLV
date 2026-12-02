@@ -75,11 +75,11 @@
                  ========================================== -->
             <section id="pantalla-inicio" class="exam-card-3d text-center">
                 <span class="badge rounded-pill px-3 py-2 fw-extrabold text-uppercase mb-3" style="background-color: var(--purple-soft); color: var(--purple-main);">
-                    <i class="bi bi-mortarboard-fill me-1"></i> Evaluación Oficial CEFR (A1 - C1)
+                    <i class="bi bi-mortarboard-fill me-1"></i> Evaluación orientativa MCER (A1 - C1)
                 </span>
 
                 <h1 class="display-6 fw-extrabold mb-3" style="color: var(--purple-dark);">
-                    Descubre tu nivel real de inglés
+                    Descubre tu nivel estimado de inglés
                 </h1>
 
                 <p class="text-muted mx-auto mb-4" style="max-width: 600px;">
@@ -325,6 +325,7 @@
                 &copy; 2026 Shiftly · En Shiftly creemos que el inglés puede llevarte más lejos.
             </p>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Bootstrap JS -->
@@ -343,6 +344,7 @@
     <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
 
     <script src="{{ asset('js/diagnostico.js') }}?v=4"></script>
+    @include('partials.cumplimiento')
 </body>
 
 </html>

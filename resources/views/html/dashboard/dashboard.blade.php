@@ -33,7 +33,7 @@
                 <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="38" height="38">
                 <span>Shiftly</span>
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarContent">
                 <span class="navbar-toggler-icon"></span>
             </button>
             
@@ -316,6 +316,7 @@
         <div class="container text-center">
             <p class="mb-0 text-white-50 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Bootstrap Bundle JS -->
@@ -329,6 +330,7 @@
     <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
     <script src="{{ asset('js/dashboard-progreso.js') }}"></script>
     <script src="{{ asset('js/pwa.js') }}" defer></script>
+    @include('partials.cumplimiento')
 </body>
 
 </html>

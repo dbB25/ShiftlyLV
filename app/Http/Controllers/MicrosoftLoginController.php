@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\SoloMicrosoft;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,15 @@ class MicrosoftLoginController extends Controller
         if (blank(config('services.azure.client_id')) || blank(config('services.azure.tenant'))) {
             return redirect()->route('login')
                 ->with('error', 'El inicio de sesión con Microsoft todavía no está configurado.');
+        }
+
+        // "common", "organizations" o "consumers" aceptarían cuentas de cualquier organización
+        // o personales: solo se permite el tenant propio (un GUID o dominio).
+        if (in_array(mb_strtolower((string) config('services.azure.tenant')), ['common', 'organizations', 'consumers'], true)) {
+            Log::error('AZURE_TENANT_ID multi-tenant rechazado: configure el ID del tenant propio.');
+
+            return redirect()->route('login')
+                ->with('error', 'El inicio de sesión con Microsoft no está bien configurado.');
         }
 
         return Socialite::driver('azure')->redirect();
@@ -96,6 +106,12 @@ class MicrosoftLoginController extends Controller
 
         // Marca que ESTA sesión se abrió con Microsoft (la revisa el middleware SoloMicrosoft).
         $request->session()->put('login_microsoft', $azureId);
+
+        // Solo los administradores autorizados van al panel; el resto, a su dashboard.
+        if (! SoloMicrosoft::esAdministrador($usuario)) {
+            return redirect()->route('dashboard')
+                ->with('error', 'Tu cuenta de Microsoft no tiene permiso para administrar contenidos.');
+        }
 
         return redirect()->route('gestion.lecciones.index')
             ->with('success', '¡Bienvenido! Iniciaste sesión con Microsoft.');

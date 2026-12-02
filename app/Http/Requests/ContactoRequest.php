@@ -29,6 +29,7 @@ class ContactoRequest extends FormRequest
                 'string',
                 'max:5000',
             ],
+            'acepta_privacidad' => ['accepted'],
         ];
     }
 
@@ -39,6 +40,7 @@ class ContactoRequest extends FormRequest
             'email.required' => 'El correo es obligatorio.',
             'email.email' => 'Escribe un correo válido.',
             'mensaje.required' => 'Escribe tu mensaje.',
+            'acepta_privacidad.accepted' => 'Debes aceptar el Aviso de privacidad para enviar tu mensaje.',
         ];
     }
 }

@@ -338,6 +338,7 @@
         <div class="container-xl text-center">
             <p class="mb-0 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Bootstrap Bundle JS -->
@@ -356,6 +357,7 @@
 
     <!-- JS exclusivo de la ruta -->
     <script src="{{ asset('js/ruta-general.js') }}?v=2"></script>
+    @include('partials.cumplimiento')
 </body>
 
 </html>

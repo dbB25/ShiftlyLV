@@ -29,7 +29,7 @@
                 <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="38" height="38">
                 <span>Shiftly</span>
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarContent">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -119,12 +119,6 @@
                         </h2>
                         
                         <div id="alert-container"></div>
-                        @if (session('success'))
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif
 
 @if ($errors->any())
     <div class="alert alert-danger" role="alert">
@@ -140,15 +134,15 @@
     <div class="row g-3">
         <div class="col-md-6">
             <label for="nombre" class="form-label fw-semibold small mb-1" style="color: var(--purple-dark);">Tu Nombre <span class="text-danger">*</span></label>
-            <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" class="form-control form-control-custom @error('nombre') is-invalid @enderror" placeholder="Ej. Juan Pérez" required>
+            <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" class="form-control form-control-custom @error('nombre') is-invalid @enderror" placeholder="Ej. Juan Pérez" autocomplete="name" required>
             @error('nombre')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
         </div>
         <div class="col-md-6">
             <label for="correo" class="form-label fw-semibold small mb-1" style="color: var(--purple-dark);">Correo Electrónico <span class="text-danger">*</span></label>
-            <input type="email" id="correo" name="correo" value="{{ old('correo') }}" class="form-control form-control-custom @error('correo') is-invalid @enderror" placeholder="ejemplo@correo.com" required>
-            @error('correo')
+            <input type="email" id="correo" name="email" value="{{ old('email') }}" class="form-control form-control-custom @error('email') is-invalid @enderror" placeholder="ejemplo@correo.com" autocomplete="email" required>
+            @error('email')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
         </div>
@@ -159,6 +153,17 @@
         <textarea id="mensaje" name="mensaje" class="form-control form-control-custom @error('mensaje') is-invalid @enderror" rows="3" placeholder="Escribe tu mensaje o consulta aquí..." required>{{ old('mensaje') }}</textarea>
         @error('mensaje')
             <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input @error('acepta_privacidad') is-invalid @enderror" type="checkbox" id="acepta_privacidad_contacto" name="acepta_privacidad" value="1" @checked(old('acepta_privacidad')) required>
+        <label class="form-check-label small" for="acepta_privacidad_contacto">
+            Acepto que Shiftly use mis datos solo para responder este mensaje, según el
+            <a href="{{ route('legal.privacidad') }}" target="_blank" rel="noopener">Aviso de privacidad</a>. <span class="text-danger">*</span>
+        </label>
+        @error('acepta_privacidad')
+            <div class="invalid-feedback d-block">{{ $message }}</div>
         @enderror
     </div>
 
@@ -184,8 +189,18 @@
                         </div>
                         
                         <div class="rounded-4 overflow-hidden flex-grow-1 position-relative" style="min-height: 450px;">
-                            <iframe 
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3748.7495966373807!2d-98.67930542477028!3d20.018967981504994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1a1532e1f579d%3A0xb30f80a3ee41a18d!2sUniversidad%20Polit%C3%A9cnica%20de%20Pachuca!5e0!3m2!1ses-419!2smx!4v1710000000000!5m2!1ses-419!2smx" 
+                            <div data-aviso-consentimiento class="aviso-consentimiento position-absolute top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center p-4 rounded-4">
+                                <i class="bi bi-map fs-1 mb-2" aria-hidden="true"></i>
+                                <p class="fw-bold mb-1">El mapa está bloqueado para proteger tu privacidad</p>
+                                <p class="small mb-3" style="max-width: 420px;">Google Maps puede instalar cookies propias. Cárgalo solo si estás de acuerdo.</p>
+                                <button type="button" class="btn-cookies" style="max-width: 260px;" data-aceptar-terceros>Cargar mapa de Google</button>
+                                <a class="small mt-3" href="https://maps.google.com/?q=Universidad+Polit%C3%A9cnica+de+Pachuca" target="_blank" rel="noopener noreferrer">Abrir en Google Maps (nueva pestaña)</a>
+                            </div>
+                            <iframe
+                                title="Mapa de ubicación de la Universidad Politécnica de Pachuca"
+                                data-consentimiento="terceros"
+                                hidden
+                                data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3748.7495966373807!2d-98.67930542477028!3d20.018967981504994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1a1532e1f579d%3A0xb30f80a3ee41a18d!2sUniversidad%20Polit%C3%A9cnica%20de%20Pachuca!5e0!3m2!1ses-419!2smx!4v1710000000000!5m2!1ses-419!2smx" 
                                 class="position-absolute top-0 start-0 w-100 h-100"
                                 style="border:0;" 
                                 allowfullscreen="" 
@@ -225,18 +240,18 @@
         <div class="container-xl d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
             <p class="mb-0 text-white-50 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
             <div class="d-flex gap-3">
-                <a href="#" class="text-white-50 text-decoration-none small">Privacidad</a>
-                <a href="#" class="text-white-50 text-decoration-none small">Términos</a>
+                <a href="{{ route('legal.privacidad') }}" class="text-white-50 text-decoration-none small">Privacidad</a>
+                <a href="{{ route('legal.terminos') }}" class="text-white-50 text-decoration-none small">Términos</a>
                 <a href="{{ url('/contacto') }}" class="text-white-50 text-decoration-none small">Soporte</a>
             </div>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Bootstrap Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Script de interactividad -->
-  
+    @include('partials.cumplimiento')
 </body>
 
 </html>

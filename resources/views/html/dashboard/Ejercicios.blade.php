@@ -36,7 +36,7 @@
                 <span style="color: #FFFFFF !important;">Shiftly</span>
             </a>
 
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarShiftly">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarShiftly" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarShiftly">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -520,6 +520,7 @@
                 <a href="{{ url('/dashboard') }}" class="text-white-50 text-decoration-none">Dashboard</a>
             </div>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- ==========================================
@@ -555,6 +556,15 @@
                         <i class="bi bi-shield-lock-fill me-1"></i>
                         La clave se guarda solo en este navegador (<code>localStorage</code>) y nunca en el código.
                         No la uses en computadoras compartidas.
+                    </div>
+
+                    <div class="alert alert-info rounded-4 small mt-3 mb-0">
+                        <i class="bi bi-info-circle-fill me-1" aria-hidden="true"></i>
+                        <strong>Antes de guardar tu clave:</strong> cada reto generado y cada audio con voz «premium» genera un
+                        <strong>cargo en tu cuenta de OpenAI</strong> según sus tarifas; Shiftly no cobra ni recibe ese dinero.
+                        Tu navegador enviará directamente a OpenAI la carrera, la lección, tu nivel y las frases a pronunciar
+                        (nunca tu nombre ni tu correo). Más información en el
+                        <a href="{{ route('legal.privacidad') }}" target="_blank" rel="noopener">Aviso de privacidad</a>.
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -644,6 +654,7 @@
             });
         });
     </script>
+    @include('partials.cumplimiento')
 </body>
 
 </html>

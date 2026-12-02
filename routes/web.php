@@ -26,11 +26,19 @@ Route::get('/contacto', [ContactoController::class, 'index'])
     ->name('contacto');
 
 Route::post('/contacto', [ContactoController::class, 'enviar'])
+    ->middleware('throttle:5,1') // evita usar el formulario para enviar correos masivos
     ->name('contacto.enviar');
 
 Route::get('/servicios', function () {
     return view('html.index.servicios');
 })->name('servicios');
+
+// Documentos legales
+Route::view('/privacidad', 'html.legal.privacidad')->name('legal.privacidad');
+Route::view('/terminos', 'html.legal.terminos')->name('legal.terminos');
+Route::view('/cookies', 'html.legal.cookies')->name('legal.cookies');
+Route::view('/reembolsos', 'html.legal.reembolsos')->name('legal.reembolsos');
+Route::view('/creditos', 'html.legal.creditos')->name('legal.creditos');
 
 /*
 |--------------------------------------------------------------------------
@@ -44,6 +52,7 @@ Route::get('/login', function () {
 })->name('login');
 
 Route::post('/login', [LoginController::class, 'iniciarSesion'])
+    ->middleware('throttle:20,1') // por IP; el controlador además bloquea por correo + IP
     ->name('login.autenticar');
 
 // Registro
@@ -52,6 +61,7 @@ Route::get('/registro', function () {
 })->name('registro');
 
 Route::post('/registro', [RegistroController::class, 'registrar'])
+    ->middleware('throttle:5,1')
     ->name('registro.registrar');
 
 // Recuperacion de contraseña
@@ -62,7 +72,7 @@ Route::get('/recuperar-password', function () {
 Route::post('/recuperar-password', [
     RecuperarPasswordController::class,
     'enviarEnlace'
-])->name('password.email');
+])->middleware('throttle:5,1')->name('password.email');
 
 // Restablecimiento de contraseña
 Route::get('/new-password/{token}', [
@@ -77,19 +87,21 @@ Route::get('/new-password', function () {
 Route::post('/new-password', [
     RecuperarPasswordController::class,
     'restablecerPassword'
-])->name('password.update');
+])->middleware('throttle:5,1')->name('password.update');
 
 // Inicio de sesion con Microsoft Entra ID (para el panel de gestion)
 Route::get('/auth/microsoft/redirect', [MicrosoftLoginController::class, 'redirect'])
+    ->middleware('throttle:20,1')
     ->name('microsoft.redirect');
 
 Route::get('/auth/microsoft/callback', [MicrosoftLoginController::class, 'callback'])
+    ->middleware('throttle:20,1')
     ->name('microsoft.callback');
 
 // Verificacion de correo
-Route::get('/verificacion-correo', function () {
-    return view('html.login.verificacion-correo');
-})->name('verificacion-correo');
+// El antiguo código de 4 dígitos se validaba solo en el navegador (cualquier código pasaba).
+// La recuperación real usa el enlace firmado que Laravel envía por correo.
+Route::redirect('/verificacion-correo', '/recuperar-password')->name('verificacion-correo');
 
 /*
 |--------------------------------------------------------------------------
@@ -106,6 +118,15 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/perfil', [PerfilController::class, 'actualizar'])
         ->name('perfil.actualizar');
+
+    // Derechos ARCO: descargar todos mis datos y eliminar mi cuenta
+    Route::get('/perfil/mis-datos', [PerfilController::class, 'exportar'])
+        ->middleware('throttle:10,1')
+        ->name('perfil.exportar');
+
+    Route::delete('/perfil', [PerfilController::class, 'eliminar'])
+        ->middleware('throttle:5,1')
+        ->name('perfil.eliminar');
 
     // Cerrar sesion
     Route::post('/logout', [LoginController::class, 'cerrarSesion'])
@@ -171,7 +192,7 @@ Route::middleware('auth')->group(function () {
     })->name('ruta-general');
 
     // Progreso del alumno guardado en la base de datos
-    Route::prefix('progreso')->name('progreso.')->group(function () {
+    Route::prefix('progreso')->name('progreso.')->middleware('throttle:120,1')->group(function () {
         Route::get('/', [ProgresoController::class, 'mostrar'])->name('mostrar');
         Route::put('/rutas/{carrera}', [ProgresoController::class, 'guardarRuta'])->name('ruta');
         Route::put('/actividad', [ProgresoController::class, 'guardarActividad'])->name('actividad');
@@ -181,6 +202,7 @@ Route::middleware('auth')->group(function () {
 
     // CRUD del alumno: lecciones personalizadas de cada ruta
     Route::apiResource('lecciones-personalizadas', LeccionPersonalizadaController::class)
+        ->middleware('throttle:60,1')
         ->except('show')
         ->parameters(['lecciones-personalizadas' => 'leccion']);
 

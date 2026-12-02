@@ -138,6 +138,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+            // Consentimientos obligatorios (casillas sin marcar por defecto)
+            const privacidad = document.getElementById("acepta_privacidad");
+            const edad = document.getElementById("confirma_edad");
+            if (privacidad && !privacidad.checked) {
+                evento.preventDefault();
+                mostrarMensaje("Debes aceptar el Aviso de privacidad y los Términos y condiciones.", "warning");
+                privacidad.focus();
+                return;
+            }
+            if (edad && !edad.checked) {
+                evento.preventDefault();
+                mostrarMensaje("Debes confirmar que cumples el requisito de edad.", "warning");
+                edad.focus();
+                return;
+            }
+
             if (btnSubmit) {
                 btnSubmit.disabled = true;
                 btnSubmit.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Creando cuenta...`;

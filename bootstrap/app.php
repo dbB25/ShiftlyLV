@@ -15,6 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'solo.microsoft' => \App\Http\Middleware\SoloMicrosoft::class,
         ]);
+
+        // Cabeceras de seguridad (clickjacking, MIME sniffing, Referrer, permisos)
+        $middleware->web(append: [
+            \App\Http\Middleware\CabecerasSeguridad::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

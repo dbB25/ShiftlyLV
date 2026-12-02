@@ -1,0 +1,239 @@
+/* ==========================================================
+   SHIFTLY · CUMPLIMIENTO LEGAL Y ACCESIBILIDAD (WCAG 2.2 AA)
+   - Indicador de foco visible para navegación con teclado
+   - Banner de consentimiento de cookies
+   - Enlaces legales del pie de página
+   - Ajustes de contraste
+   ========================================================== */
+
+:root {
+    --foco-shiftly: #FF8A3D;
+    --foco-shiftly-oscuro: #52154E;
+    /* Naranja de marca oscurecido para TEXTO sobre fondo claro (contraste 5.2:1 sobre blanco) */
+    --naranja-texto: #C2410C;
+    /* El naranja original #FF6B35 daba 2.8:1 con texto blanco: se sustituye en todo el sitio
+       por un tono que cumple 4.5:1 con blanco y con el fondo crema #FFF3E0. */
+    --orange-bright: #C2410C !important;
+}
+
+/* ---------- 2.4.7 / 2.4.11 Foco visible ---------- */
+:focus-visible {
+    outline: 3px solid var(--foco-shiftly) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 5px rgba(82, 21, 78, 0.35) !important;
+}
+
+/* Los inputs dentro de .input-group-shiftly quitan su outline: se marca el contenedor */
+.input-group-shiftly:focus-within {
+    outline: 3px solid var(--foco-shiftly);
+    outline-offset: 2px;
+}
+
+/* Enlace "Saltar al contenido" */
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2000;
+    background: #FFFFFF;
+    color: #1A0B2E;
+    padding: 0.6rem 1rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+}
+
+/* ---------- 1.4.3 Contraste ---------- */
+/* text-white-50 (50 % de opacidad) no llega a 4.5:1 sobre los morados medios */
+.footer-shiftly .text-white-50,
+.footer-custom .text-white-50,
+.navbar .text-white-50,
+.hero-purple-section .text-white-50,
+.diagnostic-banner-card .text-white-50,
+.cta-banner-purple .text-white-50,
+.login-side-panel .text-white-50 {
+    color: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* Texto naranja sobre superficies claras */
+.career-card-img .small[style*="--orange-bright"],
+.level-badge-card [style*="--orange-bright"],
+.card-contacto a[style*="--orange-bright"],
+.bg-white a[style*="--orange-bright"],
+.lesson-preview-card .fw-extrabold[style*="--orange-bright"],
+.texto-naranja-accesible {
+    color: var(--naranja-texto) !important;
+}
+
+/* ---------- Pie de página legal ---------- */
+.pie-legal {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.pie-legal a,
+.pie-legal .btn-enlace-legal {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.btn-enlace-legal {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* ---------- Banner de cookies ---------- */
+.banner-cookies {
+    position: fixed;
+    inset: auto 1rem 1rem 1rem;
+    z-index: 1080;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.banner-cookies[hidden] {
+    display: none;
+}
+
+.banner-cookies__caja {
+    pointer-events: auto;
+    max-width: 720px;
+    width: 100%;
+    background: #FFFFFF;
+    color: #1A0B2E;
+    border: 2px solid #52154E;
+    border-radius: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 12px 40px rgba(26, 11, 46, 0.35);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.banner-cookies__caja a {
+    color: #52154E;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.banner-cookies__preferencias {
+    background: #F6EEF6;
+    border-radius: 0.9rem;
+    padding: 0.9rem 1rem;
+}
+
+/* Aceptar y Rechazar tienen el mismo peso visual (sin patrones oscuros) */
+.btn-cookies {
+    flex: 1 1 auto;
+    min-height: 44px;
+    border-radius: 0.9rem;
+    border: 2px solid #52154E;
+    background: #52154E;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.9rem;
+}
+
+.btn-cookies:hover {
+    background: #3C0F39;
+}
+
+.btn-cookies--secundario {
+    background: #FFFFFF;
+    color: #52154E;
+}
+
+.btn-cookies--secundario:hover {
+    background: #F6EEF6;
+}
+
+/* ---------- Mapa bloqueado hasta dar consentimiento ---------- */
+.aviso-consentimiento {
+    background: #F6EEF6;
+    color: #1A0B2E;
+    border: 2px dashed #52154E;
+}
+
+/* ---------- Documentos legales ---------- */
+.legal-documento {
+    background: #FFFFFF;
+    border: 2px solid #E9D8EC;
+    border-radius: 1.5rem;
+    color: #2B1A3D;
+    line-height: 1.7;
+}
+
+.legal-documento h1,
+.legal-documento h2,
+.legal-documento h3 {
+    color: #1A0B2E;
+}
+
+.legal-documento h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-top: 2rem;
+}
+
+.legal-documento a {
+    color: #52154E;
+    font-weight: 700;
+}
+
+.legal-meta {
+    color: #5B4B6B;
+}
+
+.legal-tab {
+    color: #52154E;
+    border: 2px solid #E9D8EC;
+    border-radius: 999px;
+}
+
+.legal-tab.active,
+.legal-tab:hover {
+    background: #52154E !important;
+    color: #FFFFFF !important;
+}
+
+/* ---------- Zona de peligro del perfil ---------- */
+.zona-privacidad {
+    border: 2px solid #F3C4C4;
+    border-radius: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Texto gris secundario sobre cajas de color claro (servicios) y enlaces del aviso de mapa */
+.caja-ejemplo .text-secondary {
+    color: #4A4F55 !important;
+}
+
+.aviso-consentimiento a {
+    color: #3C0F39;
+    font-weight: 700;
+}
+
+.aviso-consentimiento .btn-cookies {
+    flex: 0 0 auto;
+}
+
+/* Sobre fondos morados oscuros el texto naranja usa un tono claro (≥ 7:1 sobre #1A0B2E) */
+.hero-purple-section [style*="--orange-bright"]:not(.btn):not([class*="bg-"]):not(.lesson-preview-card *),
+.diagnostic-banner-card [style*="--orange-bright"]:not(.btn),
+.cta-banner-purple [style*="--orange-bright"]:not(.btn),
+.login-side-panel [style*="--orange-bright"]:not(.btn) {
+    color: #FF9B6E !important;
+}

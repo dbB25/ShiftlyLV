@@ -94,7 +94,6 @@
                         <label for="email" class="form-label small fw-extrabold mb-0" style="color: var(--purple-dark);">
                             Correo Electrónico <span class="text-danger">*</span>
                         </label>
-                        <span id="estadoCuentaBadge" class="small fw-bold text-muted" style="font-size: 0.75rem;"></span>
                     </div>
 
                     <div class="input-group-shiftly">
@@ -137,33 +136,6 @@
     </main>
 
     <!-- ==========================================
-         VENTANA EMERGENTE (MODAL DE CONFIRMACIÓN)
-         ========================================== -->
-    <div class="modal fade" id="modalConfirmacionCorreo" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content modal-shiftly-content text-center p-4">
-                <div class="modal-body p-2">
-                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
-                         style="width: 74px; height: 74px; background-color: #DCFCE7; color: #15803D; font-size: 34px;">
-                        <i class="bi bi-check-circle-fill"></i>
-                    </div>
-                    <h5 class="h4 fw-extrabold mb-2" id="modalLabel" style="color: var(--purple-dark);">¡Enlace Enviado!</h5>
-                    <p class="text-muted small mb-3">
-                        Hemos enviado las instrucciones de recuperación a la dirección de correo:
-                    </p>
-                    <div class="p-3 mb-4 email-pill-box text-break fw-extrabold" id="textoCorreoEnviado">
-                        --
-                    </div>
-                    <button type="button" id="btnAceptarModal" class="btn btn-3d-orange w-100 py-3">
-                        <span>Aceptar y Continuar</span>
-                        <i class="bi bi-arrow-right-circle-fill"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================
          FOOTER MORADO CORPORATIVO
          ========================================== -->
     <footer class="footer-shiftly py-4 mt-auto">
@@ -176,12 +148,14 @@
                 &copy; 2026 Shiftly. Todos los derechos reservados.
             </p>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Bootstrap Bundle JS & Script de Recuperación -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ asset('js/recuperacion-password.js') }}"></script>
+    <script src="{{ asset('js/recuperacion-password.js') }}?v=2"></script>
 
+    @include('partials.cumplimiento')
 </body>
 
 </html>

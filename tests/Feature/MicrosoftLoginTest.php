@@ -56,6 +56,7 @@ class MicrosoftLoginTest extends TestCase
     public function test_un_usuario_con_azure_id_que_entro_con_microsoft_si_puede_entrar(): void
     {
         $administrador = User::factory()->microsoft()->create();
+        config(['shiftly.gestion_admins' => [$administrador->email]]);
 
         $this->actingAs($administrador)
             ->withSession(['login_microsoft' => $administrador->azure_id])
@@ -138,6 +139,7 @@ class MicrosoftLoginTest extends TestCase
 
     public function test_crea_el_usuario_si_no_existe(): void
     {
+        config(['shiftly.gestion_admins' => ['ana.admin@escuela.edu']]);
         $this->simularUsuarioMicrosoft('oid-nuevo', 'Ana.Admin@Escuela.edu');
 
         $this->get('/auth/microsoft/callback?code=abc&state=xyz')
@@ -158,6 +160,7 @@ class MicrosoftLoginTest extends TestCase
     public function test_vincula_el_azure_id_a_una_cuenta_existente_con_el_mismo_correo(): void
     {
         $existente = User::factory()->create(['email' => 'profe@escuela.edu']);
+        config(['shiftly.gestion_admins' => ['profe@escuela.edu']]);
         $this->simularUsuarioMicrosoft('oid-profe', 'PROFE@escuela.edu');
 
         $this->get('/auth/microsoft/callback?code=abc&state=xyz')
@@ -171,6 +174,7 @@ class MicrosoftLoginTest extends TestCase
     public function test_encuentra_al_usuario_por_azure_id(): void
     {
         $existente = User::factory()->create(['azure_id' => 'oid-123', 'email' => 'viejo@escuela.edu']);
+        config(['shiftly.gestion_admins' => ['oid-123']]); // también se acepta el object ID
         $this->simularUsuarioMicrosoft('oid-123', 'nuevo@escuela.edu');
 
         $this->get('/auth/microsoft/callback?code=abc&state=xyz')

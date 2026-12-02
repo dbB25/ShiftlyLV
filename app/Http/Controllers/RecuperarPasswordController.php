@@ -15,17 +15,22 @@ class RecuperarPasswordController extends Controller
      */
     public function enviarEnlace(Request $request)
     {
-        $request->validate([
-            'email' => ['required', 'email'],
+        $request->merge([
+            'email' => mb_strtolower(trim((string) $request->input('email'))),
         ]);
 
-        $status = Password::sendResetLink(
-            $request->only('email')
-        );
+        $request->validate([
+            'email' => ['required', 'email', 'max:255'],
+        ]);
 
-        return $status === Password::RESET_LINK_SENT
-            ? back()->with('status', __($status))
-            : back()->withErrors(['email' => __($status)]);
+        // El enlace caduca a los 60 min y solo se envía uno por minuto (config/auth.php).
+        Password::sendResetLink($request->only('email'));
+
+        // Misma respuesta exista o no la cuenta: no se puede averiguar qué correos están registrados.
+        return back()->with(
+            'status',
+            'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña. Revisa también tu carpeta de spam.'
+        );
     }
 
     /**
@@ -46,10 +51,17 @@ class RecuperarPasswordController extends Controller
      */
     public function restablecerPassword(Request $request)
     {
+        $request->merge([
+            'email' => mb_strtolower(trim((string) $request->input('email'))),
+        ]);
+
         $request->validate([
-            'token' => ['required'],
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email', 'max:255'],
+            'password' => ['required', 'string', 'min:8', 'max:255', 'confirmed'],
+        ], [
+            'password.min' => 'La contraseña debe tener al menos :min caracteres.',
+            'password.confirmed' => 'La confirmación no coincide con la nueva contraseña.',
         ]);
 
         $status = Password::reset(
@@ -66,7 +78,7 @@ class RecuperarPasswordController extends Controller
         );
 
         return $status === Password::PASSWORD_RESET
-            ? redirect('/login')->with('status', 'Tu contraseña se restableció correctamente.')
+            ? redirect('/login')->with('success', 'Tu contraseña se restableció correctamente. Ya puedes iniciar sesión.')
             : back()->withErrors(['email' => __($status)]);
     }
 }

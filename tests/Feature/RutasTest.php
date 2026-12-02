@@ -34,7 +34,6 @@ class RutasTest extends TestCase
             'login' => ['/login'],
             'registro' => ['/registro'],
             'recuperar password' => ['/recuperar-password'],
-            'verificacion correo' => ['/verificacion-correo'],
             'perfil' => ['/perfil'],
             'dashboard' => ['/dashboard'],
             'ruta de aprendizaje' => ['/ruta-aprendizaje'],

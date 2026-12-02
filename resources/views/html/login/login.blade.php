@@ -71,7 +71,7 @@
                                 <i class="bi bi-lightning-charge-fill fs-4 text-warning"></i>
                                 <div class="small">
                                     <div class="fw-extrabold text-white">Lecciones de 5 minutos</div>
-                                    <div class="text-white-50">Práctica rápida con audio nativo</div>
+                                    <div class="text-white-50">Práctica rápida con audio de pronunciación</div>
                                 </div>
                             </div>
 
@@ -228,6 +228,7 @@
                 &copy; 2026 Shiftly. Todos los derechos reservados.
             </p>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Scripts -->
@@ -235,5 +236,6 @@
     <script src="{{ asset('js/login.js') }}"></script>
     <script src="{{ asset('js/loginmain.js') }}"></script>
 
+    @include('partials.cumplimiento')
 </body>
 </html>

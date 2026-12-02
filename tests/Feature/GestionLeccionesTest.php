@@ -25,6 +25,7 @@ class GestionLeccionesTest extends TestCase
 
         // El panel solo deja pasar a quien inició sesión con Microsoft.
         $administrador = User::factory()->microsoft()->create();
+        config(['shiftly.gestion_admins' => [$administrador->email]]);
 
         $this->actingAs($administrador)
             ->withSession(['login_microsoft' => $administrador->azure_id]);

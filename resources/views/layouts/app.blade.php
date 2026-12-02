@@ -68,10 +68,12 @@
 
     <footer class="gestion-footer py-3">
         <div class="container small text-center">Shiftly · Panel de contenido</div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
+    @include('partials.cumplimiento')
 </body>
 
 </html>
