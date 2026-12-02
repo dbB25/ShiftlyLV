@@ -210,6 +210,25 @@ class SeguridadTest extends TestCase
             ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     }
 
+    public function test_las_paginas_con_sesion_no_se_guardan_en_el_navegador(): void
+    {
+        $usuario = User::factory()->create();
+
+        $cabecera = $this->actingAs($usuario)->get('/dashboard')->assertOk()->headers->get('Cache-Control');
+
+        $this->assertStringContainsString('no-store', $cabecera);
+    }
+
+    public function test_el_service_worker_no_guarda_paginas_ni_archivos(): void
+    {
+        $sw = file_get_contents(public_path('sw.js'));
+
+        // La app instalada debe pedir todo al servidor: ningún caché de páginas o recursos
+        $this->assertStringNotContainsString('caches.open', $sw);
+        $this->assertStringNotContainsString('.put(', $sw);
+        $this->assertStringContainsString('caches.delete', $sw);
+    }
+
     // ---------- XSS ----------
 
     public function test_el_nombre_del_usuario_se_escapa_en_el_perfil(): void

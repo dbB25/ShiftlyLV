@@ -13,10 +13,24 @@
     const script = document.currentScript;
     const urlSw = new URL("../sw.js", script ? script.src : window.location.href);
 
+    // Si había una versión anterior controlando la página, recargar una vez
+    // cuando la nueva tome el control, para mostrar siempre lo más reciente.
+    const habiaControlador = Boolean(navigator.serviceWorker.controller);
+    let recargando = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!habiaControlador || recargando) return;
+        recargando = true;
+        window.location.reload();
+    });
+
     window.addEventListener("load", () => {
-        navigator.serviceWorker.register(urlSw.href).catch((error) => {
-            console.warn("No se pudo registrar el service worker de Shiftly.", error);
-        });
+        // updateViaCache "none": el navegador nunca usa una copia guardada de sw.js,
+        // así cada visita con internet comprueba si hay una versión nueva.
+        navigator.serviceWorker.register(urlSw.href, { updateViaCache: "none" })
+            .then((registro) => registro.update())
+            .catch((error) => {
+                console.warn("No se pudo registrar el service worker de Shiftly.", error);
+            });
     });
 
     // ---------------- Botón "Instalar app" ----------------

@@ -37,6 +37,13 @@ class CabecerasSeguridad
             }
         }
 
+        // Páginas con sesión iniciada: el navegador no debe guardar ninguna copia,
+        // así al cerrar sesión ni el botón "Atrás" ni el modo sin conexión las muestran.
+        if ($request->user()) {
+            $respuesta->headers->set('Cache-Control', 'no-store, private');
+            $respuesta->headers->set('Pragma', 'no-cache');
+        }
+
         return $respuesta;
     }
 }
