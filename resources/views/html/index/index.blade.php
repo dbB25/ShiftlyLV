@@ -24,6 +24,16 @@
 </head>
 
 <body class="d-flex flex-column min-vh-100">
+    @if (session('cuenta_eliminada'))
+        <div class="alert alert-success rounded-0 mb-0 text-center fw-bold" role="status">
+            Tu cuenta y todos tus datos se eliminaron de forma permanente.
+        </div>
+        <script>
+            // Borra también la copia local del progreso en este navegador
+            Object.keys(localStorage).filter(k => /^shiftly|^recuperaciones$|^selectedArea$/i.test(k) && k !== "shiftly_consentimiento_cookies")
+                .forEach(k => localStorage.removeItem(k));
+        </script>
+    @endif
 
     <!-- ==========================================
          NAVBAR MORADO CORPORATIVO
@@ -35,33 +45,46 @@
                 <span style="color: #FFFFFF !important;">Shiftly</span>
             </a>
 
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarShiftly">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarShiftly" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarShiftly">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarShiftly">
                 <div class="navbar-nav mx-auto gap-1 my-2 my-lg-0">
-                    
-                    <!-- Botón en el Navbar -->
-                    <a href="{{ url('/perfil') }}" class="btn btn-3d-glass d-inline-flex align-items-center gap-2 ms-lg-2">
-                        <i class="bi bi-person-circle fs-5"></i>
-                        <span id="navNombreUsuario">Mi Perfil</span>
-                    </a>
-                    <a href="{{ url('/diagnostico') }}" class="nav-link nav-link-app">Diagnóstico</a>
+
+                    {{-- El botón de perfil y los módulos privados solo aparecen con sesión iniciada --}}
+                    @auth
+                        <a href="{{ url('/perfil') }}" class="btn btn-3d-glass d-inline-flex align-items-center gap-2 ms-lg-2">
+                            <i class="bi bi-person-circle fs-5"></i>
+                            <span id="navNombreUsuario">{{ auth()->user()->name }}</span>
+                        </a>
+                        <a href="{{ url('/diagnostico') }}" class="nav-link nav-link-app">Diagnóstico</a>
+                    @endauth
                     <a href="{{ url('/servicios') }}" class="nav-link nav-link-app">Vocabularios</a>
-                    <a href="{{ url('/ejercicios') }}" class="nav-link nav-link-app">Practicar</a>
-                    <a href="{{ url('/glosario') }}" class="nav-link nav-link-app">Glosario</a>
+                    @auth
+                        <a href="{{ url('/ejercicios') }}" class="nav-link nav-link-app">Practicar</a>
+                        <a href="{{ url('/glosario') }}" class="nav-link nav-link-app">Glosario</a>
+                    @endauth
                     <a href="#equipo" class="nav-link nav-link-app">Equipo</a>
                     <a href="{{ url('/contacto') }}" class="nav-link nav-link-app">Contacto</a>
                 </div>
 
                 <div class="d-flex align-items-center gap-2">
-                    <a href="{{ url('/login') }}" class="btn btn-3d-glass py-2 px-3 fs-6">
-                        Iniciar Sesión
-                    </a>
-                    <a href="{{ url('/registro') }}" class="btn btn-3d-orange py-2 px-4 fs-6">
-                        Empezar
-                    </a>
+                    @guest
+                        <a href="{{ url('/login') }}" class="btn btn-3d-glass py-2 px-3 fs-6">
+                            Iniciar Sesión
+                        </a>
+                        <a href="{{ url('/registro') }}" class="btn btn-3d-orange py-2 px-4 fs-6">
+                            Empezar
+                        </a>
+                    @else
+                        <form action="{{ route('logout') }}" method="POST" class="m-0">
+                            @csrf
+                            <button type="submit" class="btn btn-3d-orange py-2 px-4 fs-6">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    @endguest
                 </div>
             </div>
         </div>
@@ -78,7 +101,7 @@
                 <div class="col-lg-6 text-center text-lg-start">
                     <div class="d-inline-flex align-items-center gap-2 badge-streak mb-3">
                         <i class="bi bi-fire fs-5" style="color: var(--orange-bright);"></i>
-                        <span>Plataforma Gamificada · Universidad Politécnica de Pachuca</span>
+                        <span>Proyecto estudiantil · Universidad Politécnica de Pachuca</span>
                     </div>
 
                     <h1 class="display-4 fw-extrabold mb-3" style="line-height: 1.15;">
@@ -86,7 +109,7 @@
                     </h1>
 
                     <p class="lead text-white-50 fw-medium mb-4" style="font-size: 1.12rem;">
-                        Aprende vocabulario técnico real para Sistemas, Medicina, Derecho, Gastronomía y Arquitectura con retos interactivos de 5 minutos, audio nativo y rutas personalizadas.
+                        Aprende vocabulario técnico real para Sistemas, Medicina, Derecho, Gastronomía y Arquitectura con retos interactivos de 5 minutos, audio de pronunciación y rutas personalizadas.
                     </p>
 
                     <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
@@ -99,8 +122,8 @@
                     </div>
 
                     <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-4 mt-4 pt-2 text-white-50 small fw-bold">
-                        <span><i class="bi bi-check-circle-fill text-warning me-1"></i> +500 Términos Técnicos</span>
-                        <span><i class="bi bi-volume-up-fill me-1" style="color: var(--orange-bright);"></i> Pronunciación Real</span>
+                        <span><i class="bi bi-check-circle-fill text-warning me-1" aria-hidden="true"></i> Vocabulario técnico por carrera</span>
+                        <span><i class="bi bi-volume-up-fill me-1" style="color: var(--orange-bright);" aria-hidden="true"></i> Audio de pronunciación</span>
                         <span><i class="bi bi-trophy-fill text-warning me-1"></i> Niveles A1 - C1</span>
                     </div>
                 </div>
@@ -136,7 +159,7 @@
                             </button>
                         </div>
 
-                        <div id="heroQuizFeedback" class="p-3 rounded-4 d-none fw-bold small"></div>
+                        <div id="heroQuizFeedback" class="p-3 rounded-4 d-none fw-bold small" role="status" aria-live="polite"></div>
                     </div>
                 </div>
 
@@ -162,7 +185,7 @@
                         </h2>
 
                         <p class="text-white-50 fs-6 mb-4" style="max-width: 640px;">
-                            Realiza nuestro <strong class="text-white">Examen Diagnóstico</strong> adaptado a tu carrera (Sistemas, Medicina, Derecho, Gastronomía o Arquitectura) y conoce tu nivel real CEFR (A1 a C1) en menos de 10 minutos.
+                            Realiza nuestro <strong class="text-white">Examen Diagnóstico</strong> adaptado a tu carrera (Sistemas, Medicina, Derecho, Gastronomía o Arquitectura) y obtén una estimación orientativa de tu nivel MCER (A1 a C1) en menos de 10 minutos. No es una certificación oficial.
                         </p>
 
                         <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 small fw-bold">
@@ -546,14 +569,21 @@
                 <span class="text-white-50 small ms-2">&copy; 2026 Todos los derechos reservados.</span>
             </div>
             <div class="d-flex flex-wrap gap-4 small">
-                <a href="{{ url('/diagnostico') }}" class="text-white-50 text-decoration-none">Diagnóstico</a>
+                @auth
+                    <a href="{{ url('/diagnostico') }}" class="text-white-50 text-decoration-none">Diagnóstico</a>
+                @endauth
                 <a href="{{ url('/servicios') }}" class="text-white-50 text-decoration-none">Vocabularios</a>
-                <a href="{{ url('/glosario') }}" class="text-white-50 text-decoration-none">Glosario</a>
+                @auth
+                    <a href="{{ url('/glosario') }}" class="text-white-50 text-decoration-none">Glosario</a>
+                @endauth
                 <a href="#equipo" class="text-white-50 text-decoration-none">Equipo</a>
                 <a href="{{ url('/contacto') }}" class="text-white-50 text-decoration-none">Contacto</a>
-                <a href="{{ url('/perfil') }}" class="text-white-50 text-decoration-none">Mi Perfil</a>
+                @auth
+                    <a href="{{ url('/perfil') }}" class="text-white-50 text-decoration-none">Mi Perfil</a>
+                @endauth
             </div>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Bootstrap JS -->
@@ -577,7 +607,7 @@
                         boton.classList.add("selected-correct");
                         progressBar.style.width = "100%";
                         feedback.className = "p-3 rounded-4 d-block fw-bold small bg-success-subtle text-success border border-success-subtle";
-                        feedback.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> ¡Excelente! +15 XP ganados. Así de rápido aprendes en Shiftly.`;
+                        feedback.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> ¡Excelente! Así se practica en Shiftly (esta es una demostración).`;
                     } else {
                         boton.classList.add("selected-wrong");
                         progressBar.style.width = "45%";
@@ -604,6 +634,7 @@
         }
     });
 </script>
+    @include('partials.cumplimiento')
 </body>
 
 </html>

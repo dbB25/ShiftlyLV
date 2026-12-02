@@ -7,16 +7,15 @@
    - Nunca guarda peticiones a APIs (OpenAI) ni peticiones que no sean GET.
    Al cambiar archivos importantes, sube VERSION para limpiar el caché viejo.
    ========================================================== */
-const VERSION = "shiftly-v1";
+const VERSION = "shiftly-v2";
 const CACHE_PAGINAS = `${VERSION}-paginas`;
 const CACHE_RECURSOS = `${VERSION}-recursos`;
 
+// Solo recursos estáticos (no páginas): las páginas privadas (dashboard, ejercicios…)
+// son distintas por usuario y requieren sesión, así que NO se precargan: guardarlas
+// mostraría contenido de otra sesión o la pantalla "Sin conexión" al cerrar sesión.
 // Rutas relativas al alcance del service worker (funciona en / o en /ShiftlyLV/public/)
 const PRECARGA = [
-    "dashboard",
-    "ejercicios",
-    "glosario",
-    "recomendaciones",
     "js/rutas-catalogo.js",
     "js/shiftly-progreso.js",
     "js/voz-femenina.js",
