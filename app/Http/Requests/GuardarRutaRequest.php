@@ -14,6 +14,20 @@ class GuardarRutaRequest extends FormRequest
     /** IDs de lección: "sistemas-01" (catálogo) o "p-12" (personalizada). */
     public const PATRON_LECCION = '/^[a-z0-9][a-z0-9-]{0,59}$/';
 
+    /**
+     * IDs de cursos anteriores que ya no existen. Sistemas pasó de 8 lecciones
+     * ("sistemas-01") a 50 ("sistemas-001"): una pestaña abierta con la versión
+     * vieja no debe sobrescribir el avance ya migrado.
+     */
+    public const IDS_OBSOLETOS = [
+        'sistemas' => '/^sistemas-\d{2}$/',
+        'medicina' => '/^medicina-\d{2}$/',
+        'gastronomia' => '/^gastronomia-\d{2}$/',
+        'derecho' => '/^derecho-\d{2}$/',
+        'arquitectura' => '/^arquitectura-\d{2}$/',
+        'general' => '/^general-\d{2}$/',
+    ];
+
     public function authorize(): bool
     {
         return true;
@@ -57,6 +71,22 @@ class GuardarRutaRequest extends FormRequest
     {
         return [
             function (Validator $validator) {
+                $obsoleto = self::IDS_OBSOLETOS[(string) $this->route('carrera')] ?? null;
+                if ($obsoleto) {
+                    $ids = [
+                        ...(array) $this->input('completadas', []),
+                        ...array_keys((array) $this->input('xp', [])),
+                        ...array_keys((array) $this->input('ejercicios', [])),
+                        ...array_column((array) $this->input('errores', []), 'leccionId'),
+                    ];
+                    foreach ($ids as $id) {
+                        if (is_string($id) && preg_match($obsoleto, $id)) {
+                            $validator->errors()->add('completadas', 'La ruta se actualizó a un curso nuevo. Recarga la página para continuar.');
+                            break;
+                        }
+                    }
+                }
+
                 foreach (['xp', 'ejercicios'] as $campo) {
                     foreach (array_keys((array) $this->input($campo, [])) as $clave) {
                         if (! preg_match(self::PATRON_LECCION, (string) $clave)) {

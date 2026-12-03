@@ -579,6 +579,41 @@ body {
     color: var(--sh-bloqueado-icono);
 }
 
+/* Examen obligatorio de etapa: nodo color ciruela con aro dorado */
+.nodo-examen svg {
+    filter: drop-shadow(0 0 0 #F5B301) drop-shadow(0 0 6px rgba(245, 179, 1, 0.55));
+}
+
+.nodo-examen.nodo-actual {
+    --c-cuerpo: var(--sh-ciruela);
+    --c-sombra: #2B1242;
+    --c-icono: #FFD45C;
+}
+
+.nodo-examen.nodo-actual svg {
+    animation: brillo-examen 2s ease-in-out infinite;
+}
+
+@keyframes brillo-examen {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 179, 1, 0.45)); }
+    50% { filter: drop-shadow(0 0 16px rgba(245, 179, 1, 0.9)); }
+}
+
+.nodo-examen.nodo-bloqueado svg {
+    filter: none;
+}
+
+.pill-examen {
+    display: inline-block;
+    background-color: #FFF4CC;
+    color: #7A4B00;
+    border-radius: 50rem;
+    padding: 0 0.45rem;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
 .pill-personal {
     display: inline-block;
     background-color: #FFE7DC;
@@ -614,6 +649,100 @@ body {
     background-color: var(--sh-naranja);
     color: var(--sh-blanco);
     box-shadow: 0 5px 0 var(--sh-naranja-sombra);
+}
+
+/* ==========================================
+   ETAPAS DEL CURSO (A1 → C1)
+   ========================================== */
+.etapas-ruta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 0.45rem;
+}
+
+@media (min-width: 768px) {
+    /* Las 5 etapas en una sola fila (6 con «Mis lecciones») */
+    .etapas-ruta { grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-columns: none; }
+}
+
+.etapa-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    text-align: left;
+    background-color: var(--sh-blanco);
+    border: 2px solid var(--sh-borde);
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 var(--sh-borde-sombra);
+    padding: 0.45rem 0.55rem;
+    color: var(--sh-texto);
+    font-size: 0.78rem;
+    min-width: 0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.etapa-tab:hover { transform: translateY(-2px); }
+.etapa-tab:focus-visible { outline: 3px solid var(--sh-ciruela); outline-offset: 2px; }
+.etapa-tab .etapa-nombre { font-weight: 800; display: flex; align-items: center; gap: 0.35rem; }
+.etapa-tab .etapa-conteo { color: var(--sh-texto-suave); font-weight: 600; font-size: 0.75rem; }
+.etapa-tab .etapa-barra { width: 100%; height: 5px; border-radius: 50rem; background: var(--sh-lila); overflow: hidden; margin-top: 0.25rem; }
+.etapa-tab .etapa-barra span { display: block; height: 100%; background: var(--sh-verde); }
+
+.etapa-tab.completa { border-color: var(--sh-verde); box-shadow: 0 4px 0 var(--sh-verde-sombra); }
+.etapa-tab.en-curso { border-color: var(--sh-naranja); box-shadow: 0 4px 0 var(--sh-naranja-sombra); }
+.etapa-tab.en-curso .etapa-barra span { background: var(--sh-naranja); }
+.etapa-tab.bloqueada { opacity: 0.75; }
+.etapa-tab[aria-selected="true"] { background-color: var(--sh-morado-profundo); color: var(--sh-blanco); }
+.etapa-tab[aria-selected="true"] .etapa-conteo { color: var(--sh-subtitulo); }
+
+/* Saltar etapas con un examen */
+.salto-etapa {
+    border: 2px dashed var(--sh-borde);
+    border-radius: 1rem;
+    padding: 0.75rem 0.9rem;
+    background-color: var(--sh-blanco);
+}
+
+.salto-etapa .bi-lightning-charge-fill,
+.enlace-salto {
+    color: #C2410C;
+}
+
+.enlace-salto:hover {
+    color: var(--sh-ciruela);
+}
+
+.cabecera-etapa {
+    position: relative;
+    z-index: 1;
+    background-color: var(--sh-blanco);
+    border: 2px solid var(--sh-borde);
+    border-radius: 1rem;
+    padding: 0.75rem 1rem;
+}
+
+.cabecera-etapa .nivel-etapa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 0.8rem;
+    background-color: var(--sh-naranja);
+    color: var(--sh-blanco);
+    font-weight: 800;
+    box-shadow: 0 4px 0 var(--sh-naranja-sombra);
+}
+
+.cabecera-etapa.completa .nivel-etapa { background-color: var(--sh-verde); box-shadow: 0 4px 0 var(--sh-verde-sombra); }
+.cabecera-etapa.bloqueada .nivel-etapa { background-color: var(--sh-bloqueado-icono); box-shadow: 0 4px 0 var(--sh-borde-sombra); }
+
+.siguiente-etapa {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding-top: 0.75rem;
 }
 
 /* ==========================================
@@ -811,6 +940,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .nodo-actual svg,
+    .nodo-examen.nodo-actual svg,
     .burbuja-inicio,
     .nodo-recien svg,
     .c-actual .linea.anim {

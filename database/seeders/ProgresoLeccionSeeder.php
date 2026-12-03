@@ -18,11 +18,12 @@ class ProgresoLeccionSeeder extends Seeder
     {
         $lecciones = [
             // carrera, clave, completada, xp, aciertos, total, vidas, segundos, hace (días)
-            ['sistemas', 'sistemas-01', true, 10, 6, 6, 5, 80, 3],
-            ['sistemas', 'sistemas-02', true, 15, 5, 6, 4, 120, 2],
-            ['sistemas', 'sistemas-03', true, 20, 6, 6, 5, 95, 1],
-            ['medicina', 'medicina-01', true, 10, 4, 6, 3, 140, 1],
-            ['general', 'general-01', false, 0, 3, 6, 0, 110, 0],
+            // Sistemas: curso de 50 lecciones (etapa A1 = lecciones 1–6, 10 XP cada una)
+            ['sistemas', 'sistemas-001', true, 10, 6, 6, 5, 80, 3],
+            ['sistemas', 'sistemas-002', true, 10, 5, 6, 4, 120, 2],
+            ['sistemas', 'sistemas-003', true, 10, 6, 6, 5, 95, 1],
+            ['medicina', 'medicina-001', true, 10, 4, 6, 3, 140, 1],
+            ['general', 'general-001', false, 0, 3, 6, 0, 110, 0],
         ];
 
         $orden = [];

@@ -51,9 +51,13 @@
                     <a href="{{ url('/dashboard') }}" class="btn btn-3d-glass">
                         <i class="bi bi-grid-fill me-1"></i> Dashboard
                     </a>
-                    <a href="{{ url('/login') }}" class="btn btn-3d-orange">
-                        Login
-                    </a>
+                    {{-- El glosario requiere sesión: en lugar de "Login" se ofrece cerrar sesión --}}
+                    <form action="{{ route('logout') }}" method="POST" class="m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-3d-orange">
+                            Cerrar sesión
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /**
@@ -21,8 +22,10 @@ class DiagnosticoRequest extends FormRequest
     {
         return [
             'resultado' => ['required', 'array'],
-            'resultado.nivel' => ['required', 'string', 'max:10'],
+            'resultado.nivel' => ['required', 'string', Rule::in(['A1', 'A2', 'B1', 'B2', 'C1'])],
+            'resultado.score' => ['nullable', 'integer', 'min:0', 'max:160'],
             'resultado.carrera' => ['nullable', 'string', 'max:80'],
+            'resultado.carreraSlug' => ['nullable', 'string', Rule::in(['sistemas', 'medicina', 'gastronomia', 'derecho', 'arquitectura', 'general'])],
             'resultado.aciertos' => ['required', 'integer', 'min:0', 'max:500'],
             'resultado.total' => ['required', 'integer', 'min:1', 'max:500', 'gte:resultado.aciertos'],
             'resultado.fecha' => ['required', 'date'],

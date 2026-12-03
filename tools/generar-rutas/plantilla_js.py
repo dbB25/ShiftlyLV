@@ -36,6 +36,12 @@ __CONECTOR__
     // ==========================================================
     const arbol = document.getElementById("arbolRuta");
     const metaFinal = document.getElementById("metaFinal");
+    const metaFinalTitulo = document.getElementById("metaFinalTitulo");
+    const metaFinalTexto = document.getElementById("metaFinalTexto");
+    const etapasRuta = document.getElementById("etapasRuta");
+    const panelEtapa = document.getElementById("panelEtapa");
+    const cabeceraEtapa = document.getElementById("cabeceraEtapa");
+    const siguienteEtapaEl = document.getElementById("siguienteEtapa");
     const statXP = document.getElementById("statXP");
     const statLecciones = document.getElementById("statLecciones");
     const statNivel = document.getElementById("statNivel");
@@ -63,10 +69,11 @@ __CONECTOR__
     const detalleForma = document.getElementById("detalleForma");
     const detalleEstado = document.getElementById("detalleEstado");
     const detalleXP = document.getElementById("detalleXP");
+    const detalleNivel = document.getElementById("detalleNivel");
     const detalleDescripcion = document.getElementById("detalleDescripcion");
     const detalleVocab = document.getElementById("detalleVocab");
+    const detalleTituloVocab = document.getElementById("detalleTituloVocab");
     const detalleAviso = document.getElementById("detalleAviso");
-    const btnCompletar = document.getElementById("btnCompletarLeccion");
     const btnEditarDetalle = document.getElementById("btnEditarDesdeDetalle");
     const btnEliminarDetalle = document.getElementById("btnEliminarDesdeDetalle");
 
@@ -196,12 +203,22 @@ __CONECTOR__
     let progreso = leerProgreso();
     let recienCompletada = null;
 
+    // Etapas del curso (A1 → C1) y etapa que se está viendo en el árbol
+    const ETAPAS = Array.isArray(AREA.etapas) ? AREA.etapas : [];
+    const ULTIMA_ETAPA = ETAPAS.length ? ETAPAS[ETAPAS.length - 1].numero : null;
+    const CLAVE_ETAPAS = `shiftly_etapas_${AREA.slug}`; // etapas ya anunciadas (solo en este navegador)
+    let etapaVista = null; // número de etapa o "p" (lecciones personalizadas)
+
     // ==========================================================
     // 5. LÓGICA DEL ÁRBOL
     // ==========================================================
+    // Curso base con el examen obligatorio al final de cada etapa (shiftly-progreso.js)
     function obtenerLecciones() {
+        const base = window.ShiftlyProgreso && window.ShiftlyProgreso.ordenDelCurso
+            ? window.ShiftlyProgreso.ordenDelCurso(LECCIONES_BASE, ETAPAS)
+            : LECCIONES_BASE;
         return [
-            ...LECCIONES_BASE,
+            ...base,
             ...progreso.personalizadas.map((l) => ({ ...l, personalizada: true }))
         ];
     }
@@ -221,24 +238,38 @@ __CONECTOR__
         });
     }
 
+    // Los exámenes suman XP y avance, pero el contador muestra solo lecciones (31/50)
     function calcularResumen(items) {
         const completadas = items.filter((i) => i.estado === "completado");
         const xp = completadas.reduce((total, i) => total + Number(i.leccion.xp || 0), 0);
         const xpTotal = items.reduce((total, i) => total + Number(i.leccion.xp || 0), 0);
         const porcentaje = items.length ? Math.round((completadas.length / items.length) * 100) : 0;
+        const lecciones = items.filter((i) => !i.leccion.examen);
         let nivel = "Principiante";
         if (porcentaje === 100) nivel = "Dominado";
         else if (porcentaje >= 60) nivel = "Avanzado";
         else if (porcentaje >= 25) nivel = "En progreso";
-        return { completadas: completadas.length, total: items.length, xp, xpTotal, porcentaje, nivel };
+        return {
+            completadas: lecciones.filter((i) => i.estado === "completado").length,
+            total: lecciones.length,
+            xp, xpTotal, porcentaje, nivel
+        };
     }
 
-    // Enlace a /ejercicios con la lección exacta: número 1-8 para las base, ID para las personalizadas
+    // Enlace a /ejercicios con la lección exacta: número (1, 2…) para las base, ID para las personalizadas
     function urlEjercicios(leccion) {
         if (!AREA.ejercicios || !leccion) return URL_EJERCICIOS;
+        if (leccion.examen) {
+            return `${URL_EJERCICIOS}?carrera=${encodeURIComponent(AREA.slug)}&leccion=examen-${leccion.etapa}`;
+        }
         const indiceBase = LECCIONES_BASE.findIndex((l) => l.id === leccion.id);
         const parametro = indiceBase >= 0 ? String(indiceBase + 1) : leccion.id;
         return `${URL_EJERCICIOS}?carrera=${encodeURIComponent(AREA.slug)}&leccion=${encodeURIComponent(parametro)}`;
+    }
+
+    // Examen para saltar: el de la etapa anterior a la que se quiere llegar (aprobarSalto %)
+    function urlSalto(etapa) {
+        return `${URL_EJERCICIOS}?carrera=${encodeURIComponent(AREA.slug)}&leccion=examen-${etapa.numero}&salto=1`;
     }
 
     function textoEstado(estado) {
@@ -252,12 +283,14 @@ __CONECTOR__
     function dibujarNodo(item, x, ancho) {
         const { leccion, estado } = item;
         const forma = formaDe(leccion);
-        const icono = estado === "bloqueado" ? "bi-lock-fill" : (ICONOS.includes(leccion.icono) ? leccion.icono : AREA.icono);
+        const iconoPropio = leccion.examen ? "bi-patch-check-fill" : (ICONOS.includes(leccion.icono) ? leccion.icono : AREA.icono);
+        const icono = estado === "bloqueado" ? "bi-lock-fill" : iconoPropio;
         const izquierdaEtiqueta = Math.min(Math.max(x - ANCHO_ETIQUETA / 2, 0), ancho - ANCHO_ETIQUETA);
         const clases = [
             "nodo",
             `nodo-${estado}`,
             leccion.personalizada ? "nodo-personal" : "",
+            leccion.examen ? "nodo-examen" : "",
             recienCompletada === leccion.id ? "nodo-recien" : ""
         ].join(" ");
 
@@ -266,7 +299,7 @@ __CONECTOR__
                 <button type="button" class="${clases}" style="left:${x - ANCHO_NODO / 2}px"
                         data-id="${escaparHTML(leccion.id)}"
                         aria-label="${escaparHTML(leccion.titulo)} (${textoEstado(estado)})">
-                    ${estado === "actual" ? `<span class="burbuja-inicio ${x >= ancho / 2 ? "izquierda" : ""}">¡Aquí!</span>` : ""}
+                    ${estado === "actual" ? `<span class="burbuja-inicio ${x >= ancho / 2 ? "izquierda" : ""}">${leccion.examen ? "¡Examen!" : "¡Aquí!"}</span>` : ""}
                     <svg viewBox="0 0 120 92" aria-hidden="true">
                         <g class="sombra" transform="translate(0 8)">${forma.els}</g>
                         <g class="cuerpo">${forma.els}</g>
@@ -279,16 +312,220 @@ __CONECTOR__
                 </button>
                 <div class="nodo-etiqueta ${estado === "bloqueado" ? "etiqueta-bloqueada" : ""}" style="left:${izquierdaEtiqueta}px">
                     ${escaparHTML(leccion.titulo)}
-                    <small>+${Number(leccion.xp)} XP ${leccion.personalizada ? '<span class="pill-personal">Personal</span>' : ""}</small>
+                    <small>${leccion.examen ? `<span class="pill-examen">Obligatorio</span> ${Number(leccion.preguntas)} preguntas · ` : ""}${leccion.nivel && !leccion.examen ? `${escaparHTML(leccion.nivel)} · ` : ""}+${Number(leccion.xp)} XP ${leccion.personalizada ? '<span class="pill-personal">Personal</span>' : ""}</small>
                 </div>
             </div>`;
+    }
+
+    // ---------------- Etapas ----------------
+    function etapaDe(leccion) {
+        return leccion.personalizada ? "p" : leccion.etapa;
+    }
+
+    // Una etapa está completa cuando terminó sus lecciones y aprobó su examen
+    function resumenEtapas(items) {
+        return ETAPAS.map((etapa) => {
+            const propios = items.filter((i) => !i.leccion.personalizada && i.leccion.etapa === etapa.numero);
+            const lecciones = propios.filter((i) => !i.leccion.examen);
+            const examen = propios.find((i) => i.leccion.examen) || null;
+            const hechas = lecciones.filter((i) => i.estado === "completado").length;
+            let estado = "bloqueada";
+            if (propios.length && propios.every((i) => i.estado === "completado")) estado = "completa";
+            else if (hechas > 0 || propios.some((i) => i.estado === "actual")) estado = "en-curso";
+            const resultado = examen && progreso.ejercicios ? progreso.ejercicios[examen.leccion.id] : null;
+            return {
+                ...etapa, hechas, total: lecciones.length, estado,
+                examenEstado: examen ? examen.estado : null,
+                examenItem: examen ? examen.leccion : null,
+                examenResultado: resultado || null
+            };
+        });
+    }
+
+    function textoExamen(e) {
+        if (!e.examenItem) return "";
+        if (e.examenEstado === "completado") return "examen aprobado";
+        return e.examenEstado === "actual" ? "examen pendiente" : "examen bloqueado";
+    }
+
+    // Etapa de la lección en curso (o la última si ya terminó todo)
+    function etapaEnCurso(items) {
+        const actual = items.find((i) => i.estado === "actual");
+        if (actual) return etapaDe(actual.leccion) ?? ULTIMA_ETAPA;
+        return ULTIMA_ETAPA;
+    }
+
+    function etapasCompletas(etapas) {
+        let n = 0;
+        for (const etapa of etapas) {
+            if (etapa.estado !== "completa") break;
+            n++;
+        }
+        return n;
+    }
+
+    function renderEtapas(items, etapas) {
+        if (!ETAPAS.length) {
+            etapasRuta.classList.add("d-none");
+            cabeceraEtapa.classList.add("d-none");
+            return;
+        }
+        const iconos = { completa: "bi-check-circle-fill", "en-curso": "bi-play-circle-fill", bloqueada: "bi-lock-fill" };
+        const textos = { completa: "completada", "en-curso": "en curso", bloqueada: "bloqueada" };
+        const personales = items.filter((i) => i.leccion.personalizada);
+
+        let html = etapas.map((e) => {
+            const pct = e.total ? Math.round((e.hechas / e.total) * 100) : 0;
+            return `
+                <button type="button" class="etapa-tab ${e.estado}" role="tab" id="tab-etapa-${e.numero}"
+                        aria-controls="panelEtapa" aria-selected="${etapaVista === e.numero}" tabindex="${etapaVista === e.numero ? 0 : -1}"
+                        data-etapa="${e.numero}" aria-label="Etapa ${e.numero}, nivel ${e.nivel}: ${e.hechas} de ${e.total} lecciones${e.examenItem ? `, ${textoExamen(e)}` : ""}, ${textos[e.estado]}">
+                    <span class="etapa-nombre"><i class="bi ${iconos[e.estado]}" aria-hidden="true"></i>Etapa ${e.numero} · ${escaparHTML(e.nivel)}</span>
+                    <span class="etapa-conteo">${e.hechas}/${e.total} lecciones${e.examenItem ? ` · <i class="bi ${e.examenEstado === "completado" ? "bi-patch-check-fill text-success" : "bi-patch-question"}" aria-hidden="true"></i> examen` : ""}</span>
+                    <span class="etapa-barra" aria-hidden="true"><span style="width:${pct}%"></span></span>
+                </button>`;
+        }).join("");
+
+        if (personales.length) {
+            const hechas = personales.filter((i) => i.estado === "completado").length;
+            html += `
+                <button type="button" class="etapa-tab ${hechas === personales.length ? "completa" : ""}" role="tab" id="tab-etapa-p"
+                        aria-controls="panelEtapa" aria-selected="${etapaVista === "p"}" tabindex="${etapaVista === "p" ? 0 : -1}" data-etapa="p">
+                    <span class="etapa-nombre"><i class="bi bi-stars" aria-hidden="true"></i>Mis lecciones</span>
+                    <span class="etapa-conteo">${hechas}/${personales.length} lecciones</span>
+                    <span class="etapa-barra" aria-hidden="true"><span style="width:${Math.round((hechas / personales.length) * 100)}%"></span></span>
+                </button>`;
+        }
+        etapasRuta.innerHTML = html;
+        panelEtapa.setAttribute("aria-labelledby", `tab-etapa-${etapaVista}`);
+    }
+
+    function renderCabeceraEtapa(etapas) {
+        if (!ETAPAS.length) return;
+        if (etapaVista === "p") {
+            cabeceraEtapa.className = "cabecera-etapa mb-3";
+            cabeceraEtapa.innerHTML = `
+                <div class="d-flex gap-3 align-items-center">
+                    <span class="nivel-etapa"><i class="bi bi-stars" aria-hidden="true"></i></span>
+                    <div><p class="fw-bold mb-0">Mis lecciones personalizadas</p>
+                    <p class="small texto-suave mb-0">Se desbloquean al terminar el curso base, una tras otra.</p></div>
+                </div>`;
+            return;
+        }
+        const e = etapas.find((x) => x.numero === etapaVista);
+        if (!e) return;
+        const pct = e.total ? Math.round((e.hechas / e.total) * 100) : 0;
+        const estado = {
+            completa: "¡Etapa completada!",
+            "en-curso": "Etapa en curso",
+            bloqueada: ETAPAS.some((x) => x.examen) ? "Se desbloquea al aprobar el examen de la etapa anterior" : "Se desbloquea al terminar la etapa anterior"
+        }[e.estado];
+        let examen = "";
+        if (e.examenItem) {
+            const r = e.examenResultado;
+            const nota = r && r.total ? Math.round((Number(r.aciertosPrimerIntento) / Number(r.total)) * 100) : null;
+            const detalle = {
+                completado: `Aprobado${nota !== null ? ` con ${nota}%` : ""}.`,
+                actual: `Pendiente: ${Number(e.examenItem.preguntas)} preguntas, apruebas con ${Number(e.examenItem.aprobar)}%.`
+                    + (nota !== null ? ` Último intento: ${nota}%.` : ""),
+                bloqueado: `Se presenta al terminar las lecciones ${e.desde} a ${e.hasta}.`
+            }[e.examenEstado];
+            examen = `<p class="small mb-1"><i class="bi bi-patch-check-fill me-1" style="color: var(--sh-naranja-texto, #C2410C);" aria-hidden="true"></i><strong>${escaparHTML(e.examenItem.titulo)} (obligatorio):</strong> ${escaparHTML(detalle)}</p>`;
+        }
+        // Etapa bloqueada: se puede saltar a ella aprobando el examen de la anterior
+        const anterior = etapas.find((x) => x.numero === e.numero - 1);
+        let salto = "";
+        if (e.estado === "bloqueada" && AREA.ejercicios && anterior && anterior.examen) {
+            salto = `
+                <div class="salto-etapa mt-3">
+                    <p class="small mb-2"><i class="bi bi-lightning-charge-fill me-1" aria-hidden="true"></i>
+                        <strong>¿Ya dominas el nivel ${escaparHTML(anterior.nivel)}?</strong> Presenta el examen de la Etapa ${anterior.numero} y apruébalo con
+                        ${Number(anterior.examen.aprobarSalto)}%: las lecciones que te saltes se marcan como completadas.</p>
+                    <a class="btn btn-shiftly btn-sm" href="${escaparHTML(urlSalto(anterior))}">
+                        <i class="bi bi-skip-forward-fill me-1" aria-hidden="true"></i> Saltar a la Etapa ${e.numero} con un examen
+                    </a>
+                </div>`;
+        }
+        cabeceraEtapa.className = `cabecera-etapa mb-3 ${e.estado}`;
+        cabeceraEtapa.innerHTML = `
+            <div class="d-flex gap-3 align-items-start">
+                <span class="nivel-etapa" aria-hidden="true">${escaparHTML(e.nivel)}</span>
+                <div class="flex-grow-1 min-w-0">
+                    <p class="fw-bold mb-0">Etapa ${e.numero} · Nivel ${escaparHTML(e.nivel)}
+                        <span class="small texto-suave fw-semibold">· Lecciones ${e.desde} a ${e.hasta}</span></p>
+                    <p class="small mb-1"><strong>Qué practicas:</strong> ${escaparHTML(e.practica)}</p>
+                    <p class="small texto-suave mb-2"><strong>Textos de referencia:</strong> ${escaparHTML(e.textoFuente)}</p>
+                    ${examen}
+                    <div class="progress" style="height: 7px;" role="progressbar" aria-label="Progreso de la etapa ${e.numero}"
+                         aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+                        <div class="progress-bar" style="width: ${pct}%; background-color: ${e.estado === "completa" ? "var(--sh-verde)" : "var(--sh-naranja)"};"></div>
+                    </div>
+                    <p class="small fw-semibold mb-0 mt-1">${e.hechas} de ${e.total} lecciones · ${estado}</p>
+                    ${salto}
+                </div>
+            </div>`;
+    }
+
+    function renderSiguienteEtapa(etapas) {
+        const indice = etapas.findIndex((x) => x.numero === etapaVista);
+        const siguiente = indice >= 0 ? etapas[indice + 1] : null;
+        siguienteEtapaEl.classList.toggle("d-none", !siguiente);
+        if (!siguiente) return;
+        const actual = etapas[indice];
+        const texto = actual.estado === "completa"
+            ? "Ya está desbloqueada"
+            : actual.examenItem
+                ? `Se desbloquea al aprobar el ${actual.examenItem.titulo}`
+                : `Se desbloquea al completar la Lección ${actual.hasta}`;
+        siguienteEtapaEl.innerHTML = `
+            <button type="button" class="btn btn-claro" data-ver-etapa="${siguiente.numero}">
+                Siguiente: Etapa ${siguiente.numero} · ${escaparHTML(siguiente.nivel)} <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </button>
+            <p class="small texto-suave mb-0 mt-1">${texto} · lecciones ${siguiente.desde} a ${siguiente.hasta}</p>
+            ${actual.estado !== "completa" && actual.examen && AREA.ejercicios ? `
+            <a class="small fw-bold d-inline-block mt-1 enlace-salto" href="${escaparHTML(urlSalto(actual))}">
+                <i class="bi bi-skip-forward-fill me-1" aria-hidden="true"></i>¿Ya dominas el nivel ${escaparHTML(actual.nivel)}? Salta con un examen (${Number(actual.examen.aprobarSalto)}%)
+            </a>` : ""}`;
+    }
+
+    function verEtapa(valor, enfocar = false) {
+        etapaVista = valor === "p" ? "p" : Number(valor);
+        render();
+        if (enfocar) {
+            const tab = document.getElementById(`tab-etapa-${etapaVista}`);
+            if (tab) tab.focus();
+        }
+    }
+
+    // Aviso al completar una etapa (en la ruta o desde /ejercicios)
+    function anunciarEtapas(etapas, forzar = false) {
+        if (!ETAPAS.length) return;
+        const completas = etapasCompletas(etapas);
+        let vistas = {};
+        try { vistas = JSON.parse(localStorage.getItem(CLAVE_ETAPAS) || "{}") || {}; } catch (e) { vistas = {}; }
+        const antes = vistas[usuario.id];
+        vistas[usuario.id] = completas;
+        try { localStorage.setItem(CLAVE_ETAPAS, JSON.stringify(vistas)); } catch (e) { /* almacenamiento bloqueado */ }
+        if (!forzar && (antes === undefined || completas <= antes)) return;
+        if (completas <= (antes || 0)) return;
+
+        const ultima = etapas[completas - 1];
+        const siguiente = etapas[completas];
+        const primera = etapas[antes || 0];
+        const logradas = completas - (antes || 0) > 1 ? `¡Etapas ${primera.nivel} a ${ultima.nivel} completadas!` : `¡Etapa ${ultima.nivel} completada!`;
+        mostrarToast(siguiente
+            ? `${logradas} Se desbloquearon las lecciones de la Etapa ${siguiente.numero} (${siguiente.nivel}).`
+            : `${logradas} Conquistaste las ${LECCIONES_BASE.length} lecciones de ${AREA.nombre}.`, "xp");
+        if (siguiente && etapaVista === ultima.numero) etapaVista = siguiente.numero;
     }
 
     function renderArbol(items) {
         const ancho = Math.max(Math.min(arbol.clientWidth || 320, 440), 280);
         let html = "";
+        // Solo se dibujan las lecciones de la etapa elegida
+        const visibles = ETAPAS.length ? items.filter((i) => etapaDe(i.leccion) === etapaVista) : items;
 
-        items.forEach((item, i) => {
+        visibles.forEach((item, i) => {
             const x = Math.round(PATRON_X[i % PATRON_X.length] * ancho);
             if (i > 0) {
                 const xAnterior = Math.round(PATRON_X[(i - 1) % PATRON_X.length] * ancho);
@@ -300,7 +537,7 @@ __CONECTOR__
             html += dibujarNodo(item, x, ancho);
         });
 
-        arbol.innerHTML = html;
+        arbol.innerHTML = html || '<p class="text-center small texto-suave my-4">No hay lecciones en esta etapa.</p>';
         recienCompletada = null;
     }
 
@@ -308,11 +545,25 @@ __CONECTOR__
         statXP.textContent = `${resumen.xp} XP`;
         statLecciones.textContent = `${resumen.completadas}/${resumen.total}`;
         statNivel.textContent = resumen.nivel;
+        if (ETAPAS.length) {
+            const etapas = resumenEtapas(items);
+            const baseCompleta = etapas.every((e) => e.estado === "completa");
+            const enCurso = etapas.find((e) => e.estado !== "completa");
+            statNivel.textContent = baseCompleta ? `${etapas[etapas.length - 1].nivel} · Dominado` : `${enCurso.nivel} · Etapa ${enCurso.numero}`;
+            metaFinal.classList.toggle("d-none", etapaVista !== ULTIMA_ETAPA);
+            metaFinal.classList.toggle("lograda", baseCompleta);
+            metaFinalTitulo.textContent = baseCompleta ? `¡Meta lograda: dominaste ${AREA.nombre}!` : `Meta: dominar ${AREA.nombre}`;
+            const totalBase = LECCIONES_BASE.length;
+            const conExamenes = ETAPAS.some((e) => e.examen);
+            metaFinalTexto.textContent = baseCompleta
+                ? `Completaste las ${totalBase} lecciones${conExamenes ? " y los exámenes" : ""} de las ${etapas.length} etapas. Repite el diagnóstico para medir tu avance.`
+                : `Completa las ${totalBase} lecciones${conExamenes ? " y aprueba el examen final" : ""} para conquistarla.`;
+        }
         barraProgreso.style.width = `${resumen.porcentaje}%`;
         barraProgreso.setAttribute("aria-valuenow", resumen.porcentaje);
         textoPorcentaje.textContent = `${resumen.porcentaje}% · ${resumen.xp} de ${resumen.xpTotal} XP`;
 
-        metaFinal.classList.toggle("lograda", resumen.porcentaje === 100);
+        if (!ETAPAS.length) metaFinal.classList.toggle("lograda", resumen.porcentaje === 100);
 
         // Repaso de errores guardados por /ejercicios
         const errores = Array.isArray(progreso.errores) ? progreso.errores.length : 0;
@@ -326,7 +577,9 @@ __CONECTOR__
             siguienteDescripcion.textContent = actual.leccion.descripcion || "Lección personalizada de tu ruta.";
             btnSiguiente.dataset.id = actual.leccion.id;
             btnSiguiente.disabled = false;
-            btnSiguiente.innerHTML = '<i class="bi bi-play-fill me-1"></i> Abrir lección';
+            btnSiguiente.innerHTML = actual.leccion.examen
+                ? '<i class="bi bi-patch-check-fill me-1"></i> Ver examen'
+                : '<i class="bi bi-play-fill me-1"></i> Abrir lección';
             enlacePracticarSiguiente.href = urlEjercicios(actual.leccion);
         } else {
             enlacePracticarSiguiente.href = urlEjercicios(items.length ? items[items.length - 1].leccion : null);
@@ -371,6 +624,13 @@ __CONECTOR__
 
     function render() {
         const items = calcularEstados();
+        const etapas = resumenEtapas(items);
+        const hayPersonales = items.some((i) => i.leccion.personalizada);
+        if (etapaVista === null || (etapaVista === "p" && !hayPersonales)) etapaVista = etapaEnCurso(items);
+        if (ETAPAS.length && etapaVista === null) etapaVista = ETAPAS[0].numero;
+        renderEtapas(items, etapas);
+        renderCabeceraEtapa(etapas);
+        renderSiguienteEtapa(etapas);
         renderArbol(items);
         renderResumen(items, calcularResumen(items));
         renderPersonalizadas(items);
@@ -389,7 +649,8 @@ __CONECTOR__
         const item = buscarItem(id);
         if (!item) return;
 
-        if (item.estado === "bloqueado") {
+        // Las personalizadas bloqueadas sí se abren: así se pueden editar o eliminar
+        if (item.estado === "bloqueado" && !item.leccion.personalizada) {
             const actual = calcularEstados().find((i) => i.estado === "actual");
             mostrarToast(`Lección bloqueada. Completa primero «${actual ? actual.leccion.titulo : "la lección anterior"}».`, "warning");
             return;
@@ -397,17 +658,41 @@ __CONECTOR__
 
         const { leccion, estado } = item;
         idEnModal = leccion.id;
+        if (ETAPAS.length && etapaDe(leccion) !== etapaVista) verEtapa(etapaDe(leccion));
 
         detalleTitulo.textContent = leccion.titulo;
-        detalleIcono.className = `bi ${ICONOS.includes(leccion.icono) ? leccion.icono : AREA.icono}`;
+        detalleIcono.className = `bi ${leccion.examen ? "bi-patch-check-fill" : (ICONOS.includes(leccion.icono) ? leccion.icono : AREA.icono)}`;
         detalleForma.innerHTML = `<i class="bi bi-bounding-box-circles"></i> ${escaparHTML(formaDe(leccion).nombre)}`;
+        detalleForma.classList.toggle("d-none", Boolean(leccion.examen));
         detalleEstado.className = `badge-estado ${estado}`;
         detalleEstado.textContent = textoEstado(estado);
         detalleXP.textContent = `+${Number(leccion.xp)} XP`;
+        detalleNivel.classList.toggle("d-none", !leccion.nivel);
+        detalleNivel.textContent = leccion.nivel ? `Nivel ${leccion.nivel} · MCER orientativo` : "";
         detalleDescripcion.textContent = leccion.descripcion || "Lección personalizada sin descripción.";
+        detalleTituloVocab.innerHTML = leccion.examen
+            ? '<i class="bi bi-journal-check me-1" style="color: var(--sh-naranja);"></i>Lecciones que evalúa'
+            : '<i class="bi bi-translate me-1" style="color: var(--sh-naranja);"></i>Términos clave';
+        // Única forma de avanzar: resolver la lección (o el examen) en /ejercicios
+        enlaceEjerciciosDetalle.innerHTML = leccion.examen
+            ? `<i class="bi bi-patch-check-fill me-1"></i> ${estado === "completado" ? "Repetir examen" : "Presentar examen"}`
+            : estado === "completado"
+                ? '<i class="bi bi-arrow-repeat me-1"></i> Repasar lección'
+                : '<i class="bi bi-play-fill me-1"></i> Empezar lección';
+        const bloqueada = estado === "bloqueado";
+        detalleAviso.innerHTML = bloqueada
+            ? '<i class="bi bi-lock-fill me-1"></i> Tus lecciones personalizadas se desbloquean al terminar el curso base, una tras otra. Mientras tanto puedes editarla o eliminarla.'
+            : leccion.examen
+                ? '<i class="bi bi-check-circle-fill me-1"></i> Ya aprobaste este examen. Puedes repetirlo para practicar.'
+                : '<i class="bi bi-check-circle-fill me-1"></i> Ya completaste esta lección. Puedes repasarla en Ejercicios.';
 
         const vocab = Array.isArray(leccion.vocab) ? leccion.vocab : [];
-        detalleVocab.innerHTML = vocab.length
+        if (leccion.examen) {
+            detalleVocab.innerHTML = LECCIONES_BASE.slice(leccion.desde - 1, leccion.hasta).map((l, i) => `
+                <div class="vocab-item"><div>
+                    <div class="en">${leccion.desde + i}. ${escaparHTML(l.titulo)}</div>
+                </div></div>`).join("");
+        } else detalleVocab.innerHTML = vocab.length
             ? vocab.map((v) => `
                 <div class="vocab-item">
                     <div>
@@ -423,32 +708,12 @@ __CONECTOR__
         enlaceEjerciciosDetalle.href = urlEjercicios(leccion);
 
         const completada = estado === "completado";
-        btnCompletar.classList.toggle("d-none", completada);
-        detalleAviso.classList.toggle("d-none", !completada);
+        detalleAviso.classList.toggle("d-none", !completada && !bloqueada);
+        enlaceEjerciciosDetalle.classList.toggle("d-none", bloqueada);
         btnEditarDetalle.classList.toggle("d-none", !leccion.personalizada);
         btnEliminarDetalle.classList.toggle("d-none", !leccion.personalizada);
 
         modalLeccion.show();
-    }
-
-    function completarLeccion() {
-        const item = buscarItem(idEnModal);
-        if (!item || item.estado !== "actual") return;
-
-        progreso.completadas = [...new Set([...progreso.completadas, item.leccion.id])];
-        guardarProgreso();
-        // Racha diaria, meta del día e insignias (shiftly-progreso.js)
-        if (window.ShiftlyProgreso) window.ShiftlyProgreso.registrarActividad({ xp: Number(item.leccion.xp) || 0 });
-        recienCompletada = item.leccion.id;
-        modalLeccion.hide();
-        render();
-
-        const resumen = calcularResumen(calcularEstados());
-        if (resumen.porcentaje === 100) {
-            mostrarToast(`¡Ruta de ${AREA.nombre} completada! Total: ${resumen.xp} XP`, "xp");
-        } else {
-            mostrarToast(`¡Lección completada! +${Number(item.leccion.xp)} XP. Se desbloqueó la siguiente.`, "xp");
-        }
     }
 
     // ==========================================================
@@ -551,7 +816,8 @@ __CONECTOR__
                 // CREATE: POST /lecciones-personalizadas
                 const creada = await window.ShiftlyServidor.crearLeccion(AREA.slug, datos);
                 progreso.personalizadas.push(creada);
-                mostrarToast("Lección agregada al final de tu árbol.", "success");
+                if (ETAPAS.length) etapaVista = "p";
+                mostrarToast(ETAPAS.length ? "Lección agregada en «Mis lecciones»." : "Lección agregada al final de tu árbol.", "success");
             }
 
             guardarProgreso();
@@ -633,7 +899,9 @@ __CONECTOR__
                     ...estadoInicial(),
                     personalizadas: borrarPersonalizadas ? [] : progreso.personalizadas
                 };
+                etapaVista = null;
                 guardarProgreso();
+                anunciarEtapas([]);
                 render();
                 mostrarToast("Ruta reiniciada. ¡A empezar de nuevo!", "info");
             }
@@ -648,11 +916,32 @@ __CONECTOR__
         if (nodo) abrirLeccion(nodo.dataset.id);
     });
 
+    etapasRuta.addEventListener("click", (evento) => {
+        const tab = evento.target.closest("[data-etapa]");
+        if (tab) verEtapa(tab.dataset.etapa, true);
+    });
+
+    // Flechas, Inicio y Fin para moverse entre etapas (patrón de pestañas accesible)
+    etapasRuta.addEventListener("keydown", (evento) => {
+        const tabs = [...etapasRuta.querySelectorAll("[data-etapa]")];
+        const indice = tabs.indexOf(document.activeElement);
+        if (indice < 0) return;
+        const destino = { ArrowRight: indice + 1, ArrowLeft: indice - 1, Home: 0, End: tabs.length - 1 }[evento.key];
+        if (destino === undefined) return;
+        evento.preventDefault();
+        const tab = tabs[(destino + tabs.length) % tabs.length];
+        verEtapa(tab.dataset.etapa, true);
+    });
+
+    siguienteEtapaEl.addEventListener("click", (evento) => {
+        const boton = evento.target.closest("[data-ver-etapa]");
+        if (boton) verEtapa(boton.dataset.verEtapa);
+    });
+
     btnSiguiente.addEventListener("click", () => {
         if (btnSiguiente.dataset.id) abrirLeccion(btnSiguiente.dataset.id);
     });
 
-    btnCompletar.addEventListener("click", completarLeccion);
 
     btnEditarDetalle.addEventListener("click", () => {
         const id = idEnModal;
@@ -718,6 +1007,9 @@ __CONECTOR__
     // ==========================================================
     nombreUsuario.textContent = usuario.nombre;
     llenarSelects();
+    render();
+    // Etapas terminadas desde /ejercicios o con el diagnóstico desde la última visita
+    anunciarEtapas(resumenEtapas(calcularEstados()));
     render();
 });
 """

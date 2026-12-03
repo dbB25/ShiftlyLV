@@ -15,7 +15,7 @@ window.SHIFTLY_BANCOS.derecho = {
 
     lecciones: [
         {
-            numero: 1, id: "derecho-01", titulo: "El sistema legal", xp: 10,
+            numero: 1, id: "derecho-001", titulo: "El sistema legal", xp: 10,
             temas: "despacho jurídico, abogados, socios, asistentes jurídicos y clientes",
             consejo: "Attorney y lawyer significan abogado; «attorney» es más común en EE. UU.",
             ejercicios: [
@@ -43,7 +43,7 @@ window.SHIFTLY_BANCOS.derecho = {
             ]
         },
         {
-            numero: 2, id: "derecho-02", titulo: "Contratos básicos", xp: 15,
+            numero: 7, id: "derecho-007", titulo: "Contratos básicos", xp: 15,
             temas: "acuerdos, cláusulas, partes contratantes, firmas, vigencia y terminación",
             consejo: "Party = cada persona o empresa que firma un contrato.",
             ejercicios: [
@@ -71,7 +71,7 @@ window.SHIFTLY_BANCOS.derecho = {
             ]
         },
         {
-            numero: 3, id: "derecho-03", titulo: "Derechos y obligaciones", xp: 20,
+            numero: 9, id: "derecho-009", titulo: "Derechos y obligaciones", xp: 20,
             temas: "derechos, obligaciones, responsabilidad legal, cumplimiento e incumplimiento",
             consejo: "Comply with = cumplir con; breach = incumplir.",
             ejercicios: [
@@ -99,7 +99,7 @@ window.SHIFTLY_BANCOS.derecho = {
             ]
         },
         {
-            numero: 4, id: "derecho-04", titulo: "En la corte", xp: 20,
+            numero: 19, id: "derecho-019", titulo: "En la corte", xp: 20,
             temas: "juez, jurado, audiencia, testigos, objeciones y veredicto",
             consejo: "Al juez se le dice «Your Honor» (Su Señoría).",
             ejercicios: [
@@ -127,7 +127,7 @@ window.SHIFTLY_BANCOS.derecho = {
             ]
         },
         {
-            numero: 5, id: "derecho-05", titulo: "Documentos legales", xp: 25,
+            numero: 22, id: "derecho-022", titulo: "Documentos legales", xp: 25,
             temas: "declaración jurada, citatorio, notario público, poder notarial y anexos",
             consejo: "Sworn statement y affidavit son declaraciones bajo juramento.",
             ejercicios: [
@@ -155,7 +155,7 @@ window.SHIFTLY_BANCOS.derecho = {
             ]
         },
         {
-            numero: 6, id: "derecho-06", titulo: "Propiedad intelectual", xp: 25,
+            numero: 33, id: "derecho-033", titulo: "Propiedad intelectual", xp: 25,
             temas: "marcas registradas, derechos de autor, patentes, registro e infracciones",
             consejo: "File a patent = solicitar/registrar una patente.",
             ejercicios: [
@@ -183,7 +183,7 @@ window.SHIFTLY_BANCOS.derecho = {
             ]
         },
         {
-            numero: 7, id: "derecho-07", titulo: "Negociación y acuerdos", xp: 30,
+            numero: 39, id: "derecho-039", titulo: "Negociación y acuerdos", xp: 30,
             temas: "acuerdos extrajudiciales, mediación, términos, contraofertas y negociación",
             consejo: "Out of court = fuera de los tribunales (extrajudicial).",
             ejercicios: [
@@ -211,7 +211,7 @@ window.SHIFTLY_BANCOS.derecho = {
             ]
         },
         {
-            numero: 8, id: "derecho-08", titulo: "Derecho corporativo", xp: 50,
+            numero: 50, id: "derecho-050", titulo: "Derecho corporativo", xp: 50,
             temas: "cumplimiento normativo, consejo de administración, accionistas, fusiones y reguladores",
             consejo: "Merger = fusión; acquisition = adquisición (M&A).",
             ejercicios: [

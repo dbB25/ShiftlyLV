@@ -72,18 +72,45 @@
     // ----------------------------------------------------------
     // 1. Copiar el progreso del servidor al navegador
     // ----------------------------------------------------------
+    const pendientes = leer(PENDIENTES_KEY) || {};
+
+    // Sistemas pasó de 8 lecciones ("sistemas-01") a 50 ("sistemas-001")
+    // IDs de los cursos de 8 lecciones ("medicina-01"): todas las rutas pasaron a 50 ("medicina-001")
+    const IDS_OBSOLETOS = Object.fromEntries(
+        ["sistemas", "medicina", "gastronomia", "derecho", "arquitectura", "general"]
+            .map((slug) => [slug, new RegExp("^" + slug + "-[0-9]{2}$")])
+    );
+    function tieneIdsObsoletos(carrera, datos) {
+        const patron = IDS_OBSOLETOS[carrera];
+        if (!patron || !datos) return false;
+        const ids = [
+            ...(Array.isArray(datos.completadas) ? datos.completadas : []),
+            ...Object.keys(datos.ejercicios || {}),
+            ...(Array.isArray(datos.errores) ? datos.errores.map((e) => e && e.leccionId) : [])
+        ];
+        return ids.some((id) => typeof id === "string" && patron.test(id));
+    }
+
+    // Último diagnóstico: el local si aún no llegó al servidor, si no el de la base de datos
+    const diagnosticoSesion = (pendientes[DIAGNOSTICO_KEY] && leer(DIAGNOSTICO_KEY)) || config.progreso.diagnostico || null;
     const sesion = {
         id: usuarioId,
         email: usuarioId,
         nombre: config.usuario.nombre || "Estudiante",
         carrera: config.usuario.carrera || ""
     };
+    if (diagnosticoSesion && diagnosticoSesion.nivel) {
+        sesion.nivel = diagnosticoSesion.nivel;
+        if (diagnosticoSesion.score != null && Number.isFinite(Number(diagnosticoSesion.score))) {
+            sesion.score = Number(diagnosticoSesion.score);
+        }
+        if (diagnosticoSesion.carreraSlug) sesion.carreraEvaluada = diagnosticoSesion.carreraSlug;
+    }
     // Solo se escribe si cambió: las otras pestañas recargan al ver un cambio de sesión
     if (JSON.stringify(leer(SESSION_KEY)) !== JSON.stringify(sesion)) {
         escribir(SESSION_KEY, sesion);
     }
 
-    const pendientes = leer(PENDIENTES_KEY) || {};
     const porReenviar = [];
 
     Object.entries(config.progreso.rutas || {}).forEach(([carrera, delServidor]) => {
@@ -91,8 +118,9 @@
         const local = entradaDelUsuario(clave);
         let propio = delServidor;
 
-        // Un cambio que no alcanzó a llegar al servidor gana sobre la copia del servidor
-        if (pendientes[clave] && local) {
+        // Un cambio que no alcanzó a llegar al servidor gana sobre la copia del servidor,
+        // salvo que sea de un curso anterior (IDs que ya no existen): ahí gana el servidor
+        if (pendientes[clave] && local && !tieneIdsObsoletos(carrera, local)) {
             propio = { ...local, personalizadas: delServidor.personalizadas };
             porReenviar.push(() => sincronizarRuta(clave));
         } else {
@@ -181,7 +209,9 @@
     function xpDeLecciones(carrera, progreso) {
         const xp = {};
         const catalogo = (global.SHIFTLY_CATALOGO || []).find((c) => c.slug === carrera);
-        const lecciones = [...(catalogo ? catalogo.lecciones : []), ...(progreso.personalizadas || [])];
+        // Lecciones del catálogo, exámenes de etapa y personalizadas
+        const examenes = catalogo ? (catalogo.etapas || []).filter((e) => e.examen).map((e) => e.examen) : [];
+        const lecciones = [...(catalogo ? catalogo.lecciones : []), ...examenes, ...(progreso.personalizadas || [])];
         (progreso.completadas || []).forEach((id) => {
             const leccion = lecciones.find((l) => l.id === id);
             xp[id] = leccion ? Number(leccion.xp) || 0 : 0;

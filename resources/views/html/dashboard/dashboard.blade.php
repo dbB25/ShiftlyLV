@@ -120,7 +120,7 @@
 
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                         <span class="small fw-bold text-muted"><i class="bi bi-calendar-week me-1"></i> Últimos 7 días</span>
-                        <span class="small text-muted">Mejor racha: <strong id="mejorRacha">0</strong> días</span>
+                        <span class="small text-muted">Mejor racha: <strong id="mejorRacha">0</strong> <span id="mejorRachaUnidad">días</span></span>
                     </div>
                     <div class="semana-racha" id="semanaRacha"></div>
                 </section>
@@ -326,9 +326,9 @@
     @include('partials.progreso-servidor')
 
     <!-- Progreso global, racha, meta diaria, insignias y diagnóstico -->
-    <script src="{{ asset('js/rutas-catalogo.js') }}"></script>
-    <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
-    <script src="{{ asset('js/dashboard-progreso.js') }}"></script>
+    <script src="{{ asset('js/rutas-catalogo.js') }}?v=5"></script>
+    <script src="{{ asset('js/shiftly-progreso.js') }}?v=6"></script>
+    <script src="{{ asset('js/dashboard-progreso.js') }}?v=2"></script>
     <script src="{{ asset('js/pwa.js') }}" defer></script>
     @include('partials.cumplimiento')
 </body>

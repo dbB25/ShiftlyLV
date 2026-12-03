@@ -167,11 +167,12 @@
                             @enderror
                         </div>
 
-                        <!-- Mensajes de Error de Laravel -->
-                        @if ($errors->any())
+                        <!-- Otros errores de Laravel (los del correo y la contraseña ya se muestran bajo su campo) -->
+                        @php($otrosErrores = collect($errors->getMessages())->except(['email', 'password'])->flatten())
+                        @if ($otrosErrores->isNotEmpty())
                             <div class="alert alert-danger rounded-4 py-2 px-3 mb-3" role="alert">
                                 <ul class="mb-0 small fw-bold ps-3">
-                                    @foreach ($errors->all() as $error)
+                                    @foreach ($otrosErrores as $error)
                                         <li>{{ $error }}</li>
                                     @endforeach
                                 </ul>

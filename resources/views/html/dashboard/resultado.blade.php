@@ -148,8 +148,8 @@
     @include('partials.progreso-servidor')
 
     <!-- Muestra el resultado real guardado por el examen diagnóstico -->
-    <script src="{{ asset('js/rutas-catalogo.js') }}"></script>
-    <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
+    <script src="{{ asset('js/rutas-catalogo.js') }}?v=5"></script>
+    <script src="{{ asset('js/shiftly-progreso.js') }}?v=6"></script>
     <script src="{{ asset('js/resultado.js') }}"></script>
 
     @include('partials.cumplimiento')

@@ -12,7 +12,7 @@
 
    Interfaz pública (window.ServicioIA):
      ServicioIA.tieneApiKey()
-     await ServicioIA.generar({ carrera, leccion, nivel, temas, cantidad })
+     await ServicioIA.generar({ carrera, leccion, nivel, temas, objetivo, textoFuente, cantidad })
    ========================================================== */
 (function (global) {
     "use strict";
@@ -70,14 +70,16 @@ Cada ejercicio tiene "tipo", "enunciado" (español) y "explicacion" (español, m
 - "ordenar": "palabras" = la oración en inglés dividida en 5 a 9 palabras en orden correcto (sin punto final, una palabra por elemento); "distractores" = 2 palabras incorrectas parecidas.
 - "escuchar": "audio" = una oración en inglés; "opciones" = 3 traducciones al español (solo una correcta); "correcta" = índice de la correcta.`;
 
-    function construirPrompt({ carrera, leccion, nivel, temas, cantidad }) {
+    function construirPrompt({ carrera, leccion, nivel, temas, objetivo, textoFuente, cantidad }) {
         return `Crea ${cantidad} ejercicios NUEVOS e inéditos de inglés profesional en formato JSON.
 
 Contexto:
 - Carrera: ${carrera}
 - Lección: ${leccion}
 - Temas de la lección: ${temas || leccion}
-- Nivel del alumno (MCER): ${nivel}
+- Nivel MCER de la lección: ${nivel} (ajusta vocabulario, longitud de las frases y gramática a ese nivel)${objetivo ? `
+- Qué se practica en esta etapa: ${objetivo}` : ""}${textoFuente ? `
+- Tipo de texto de referencia: ${textoFuente} (imita su estilo y registro, sin copiar textos reales)` : ""}
 
 Reglas:
 - Usa vocabulario técnico real y natural del trabajo en ${carrera}.
@@ -153,7 +155,7 @@ Reglas:
         return error;
     }
 
-    async function generar({ carrera, leccion, nivel = "B1 Intermedio", temas = "", cantidad = 5 } = {}) {
+    async function generar({ carrera, leccion, nivel = "B1 Intermedio", temas = "", objetivo = "", textoFuente = "", cantidad = 5 } = {}) {
         const apiKey = obtenerApiKey();
         if (!apiKey) throw crearError("sin_clave", "No hay una API Key de OpenAI configurada.");
         if (!navigator.onLine) throw crearError("sin_conexion", "Sin conexión a internet.");
@@ -175,7 +177,7 @@ Reglas:
                     temperature: 0.9,
                     messages: [
                         { role: "system", content: MENSAJE_SISTEMA },
-                        { role: "user", content: construirPrompt({ carrera, leccion, nivel, temas, cantidad }) }
+                        { role: "user", content: construirPrompt({ carrera, leccion, nivel, temas, objetivo, textoFuente, cantidad }) }
                     ]
                 }),
                 signal: controlador.signal

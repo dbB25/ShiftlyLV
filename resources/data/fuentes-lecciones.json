@@ -1,0 +1,41 @@
+[
+    {
+        "carrera": "Sistemas y TI",
+        "slug": "sistemas",
+        "numero": 33,
+        "titulo": "Debugging y reporte de errores",
+        "nivel": "B2",
+        "fuentes": [
+            {
+                "titulo": "What went wrong? Troubleshooting JavaScript",
+                "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong",
+                "autor": "Colaboradores de MDN (Mozilla)",
+                "licencia": "CC BY-SA 2.5",
+                "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+            },
+            {
+                "titulo": "HTTP response status codes",
+                "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+                "autor": "Colaboradores de MDN (Mozilla)",
+                "licencia": "CC BY-SA 2.5",
+                "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+            }
+        ]
+    },
+    {
+        "carrera": "Medicina",
+        "slug": "medicina",
+        "numero": 20,
+        "titulo": "Anatomía: órganos y sistemas",
+        "nivel": "B1",
+        "fuentes": [
+            {
+                "titulo": "Anatomy and Physiology 2e (OpenStax)",
+                "url": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+                "autor": "OpenStax, Rice University",
+                "licencia": "CC BY 4.0",
+                "licencia_url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+        ]
+    }
+]

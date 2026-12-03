@@ -13,7 +13,7 @@
     <h2>2. Cancelación</h2>
     <p>
         Puedes dejar de usar Shiftly cuando quieras. Para cancelar tu cuenta entra a
-        <a href="{{ route('perfil') }}">Mi Perfil → Mis datos y privacidad → Eliminar mi cuenta</a>. La eliminación es
+        @auth<a href="{{ route('perfil') }}">Mi Perfil → Mis datos y privacidad → Eliminar mi cuenta</a>@else<strong>Mi Perfil → Mis datos y privacidad → Eliminar mi cuenta</strong> (después de iniciar sesión)@endauth. La eliminación es
         inmediata, no requiere llamar ni escribir a nadie y no tiene penalización.
     </p>
 

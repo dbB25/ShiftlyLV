@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $("leccionesGlobal").textContent = `${g.lecciones}/${g.totalLecciones}`;
         $("rachaActual").textContent = r.actual;
         $("mejorRacha").textContent = r.mejor;
+        if ($("mejorRachaUnidad")) $("mejorRachaUnidad").textContent = Number(r.mejor) === 1 ? "día" : "días";
         $("precisionGlobal").textContent = g.precision === null ? "—" : `${g.precision}%`;
         $("porcentajeGlobal").textContent = `${g.porcentaje}%`;
         $("barraGlobal").style.width = `${g.porcentaje}%`;

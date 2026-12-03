@@ -15,7 +15,7 @@ window.SHIFTLY_BANCOS.general = {
 
     lecciones: [
         {
-            numero: 1, id: "general-01", titulo: "Saludos profesionales", xp: 10,
+            numero: 1, id: "general-001", titulo: "Saludos profesionales", xp: 10,
             temas: "saludos formales, presentaciones personales y de colegas en el trabajo",
             consejo: "«Nice to meet you» solo se usa la primera vez; después: «Nice to see you».",
             ejercicios: [
@@ -43,7 +43,7 @@ window.SHIFTLY_BANCOS.general = {
             ]
         },
         {
-            numero: 2, id: "general-02", titulo: "Inglés en el trabajo", xp: 15,
+            numero: 7, id: "general-007", titulo: "Inglés en el trabajo", xp: 15,
             temas: "horarios, tareas, reuniones, agendas y fechas límite",
             consejo: "«By Friday» = a más tardar el viernes; «until Friday» = hasta el viernes.",
             ejercicios: [
@@ -71,7 +71,7 @@ window.SHIFTLY_BANCOS.general = {
             ]
         },
         {
-            numero: 3, id: "general-03", titulo: "Viajes de negocios", xp: 20,
+            numero: 9, id: "general-009", titulo: "Viajes de negocios", xp: 20,
             temas: "aeropuerto, registro, escalas, equipaje, hotel y retrasos de vuelo",
             consejo: "Layover = escala; carry-on = equipaje de mano; check-in = registro.",
             ejercicios: [
@@ -99,7 +99,7 @@ window.SHIFTLY_BANCOS.general = {
             ]
         },
         {
-            numero: 4, id: "general-04", titulo: "Dar indicaciones", xp: 20,
+            numero: 19, id: "general-019", titulo: "Dar indicaciones", xp: 20,
             temas: "direcciones, ubicaciones, preposiciones de lugar y orientación en edificios",
             consejo: "Across from = enfrente de; next to = junto a; between = entre.",
             ejercicios: [
@@ -127,7 +127,7 @@ window.SHIFTLY_BANCOS.general = {
             ]
         },
         {
-            numero: 5, id: "general-05", titulo: "Llamadas y videollamadas", xp: 25,
+            numero: 22, id: "general-022", titulo: "Llamadas y videollamadas", xp: 25,
             temas: "llamadas telefónicas, videollamadas, problemas de audio y devolución de llamadas",
             consejo: "«You're on mute» = estás en silencio; «I'll call you back» = te devuelvo la llamada.",
             ejercicios: [
@@ -155,7 +155,7 @@ window.SHIFTLY_BANCOS.general = {
             ]
         },
         {
-            numero: 6, id: "general-06", titulo: "Correos formales", xp: 25,
+            numero: 33, id: "general-033", titulo: "Correos formales", xp: 25,
             temas: "estructura del correo formal: saludo, asunto, adjuntos, seguimiento y despedida",
             consejo: "«I look forward to» va seguido de verbo con -ing: look forward to hearing.",
             ejercicios: [
@@ -183,7 +183,7 @@ window.SHIFTLY_BANCOS.general = {
             ]
         },
         {
-            numero: 7, id: "general-07", titulo: "Entrevista de trabajo", xp: 30,
+            numero: 39, id: "general-039", titulo: "Entrevista de trabajo", xp: 30,
             temas: "fortalezas, áreas de mejora, experiencia laboral, motivación y expectativas salariales",
             consejo: "Responde con ejemplos concretos: «For example, in my last job I…».",
             ejercicios: [
@@ -211,7 +211,7 @@ window.SHIFTLY_BANCOS.general = {
             ]
         },
         {
-            numero: 8, id: "general-08", titulo: "Presentaciones en público", xp: 50,
+            numero: 50, id: "general-050", titulo: "Presentaciones en público", xp: 50,
             temas: "estructura de una presentación, diapositivas, audiencia, conclusiones y preguntas",
             consejo: "Para cerrar usa «To sum up…» o «In conclusion…».",
             ejercicios: [

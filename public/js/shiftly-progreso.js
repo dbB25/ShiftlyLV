@@ -20,8 +20,44 @@
     const META_POR_DEFECTO = 30;
     const CATALOGO = global.SHIFTLY_CATALOGO || [];
 
-    // Lección en la que conviene empezar según el nivel del diagnóstico
-    const LECCION_POR_NIVEL = { A1: 1, A2: 2, B1: 3, B2: 5, C1: 7 };
+    // Lección en la que conviene empezar según el nivel del diagnóstico:
+    // la primera lección de ese nivel en la ruta (etapas de tools/generar-rutas).
+    // Rutas de 8 lecciones: A1 1 · A2 2 · B1 4 · B2 6 · C1 7.
+    // Sistemas (50 lecciones): A1 1 · A2 7 · B1 19 · B2 32 · C1 39.
+    function leccionInicialPorNivel(slug, nivel) {
+        const carrera = carreraPorSlug(slug);
+        if (!carrera) return 1;
+        const indice = carrera.lecciones.findIndex((l) => l.nivel === nivel);
+        return indice >= 0 ? indice + 1 : 1;
+    }
+
+    // Orden del curso: cada examen de etapa va justo después de la última
+    // lección de su etapa. Es obligatorio: sin aprobarlo, la siguiente etapa
+    // sigue bloqueada (el desbloqueo es en secuencia, como en el árbol).
+    function ordenDelCurso(lecciones, etapas) {
+        const conExamen = (Array.isArray(etapas) ? etapas : []).filter((e) => e.examen);
+        const orden = [];
+        // La posición en la lista es el número de lección (el árbol no trae "numero")
+        (lecciones || []).forEach((leccion, i) => {
+            orden.push(leccion);
+            const etapa = conExamen.find((e) => e.hasta === i + 1);
+            if (etapa) orden.push(datosExamen(etapa));
+        });
+        return orden;
+    }
+
+    function datosExamen(etapa) {
+        return {
+            ...etapa.examen,
+            examen: true,
+            etapa: etapa.numero,
+            nivel: etapa.nivel,
+            desde: etapa.desde,
+            hasta: etapa.hasta,
+            descripcion: `${etapa.examen.preguntas} preguntas de las lecciones ${etapa.desde} a ${etapa.hasta}. `
+                + `Apruébalo con ${etapa.examen.aprobar}% para desbloquear la siguiente etapa.`
+        };
+    }
 
     // ----------------------------------------------------------
     // Utilidades
@@ -113,19 +149,21 @@
         if (!carrera) return null;
         const progreso = leerProgreso(slug);
 
-        // Orden del árbol: base + personalizadas; solo cuenta el tramo completado en secuencia
+        // Orden del árbol: base (con exámenes de etapa) + personalizadas;
+        // solo cuenta el tramo completado en secuencia
         const orden = [
-            ...carrera.lecciones.map((l) => ({ ...l, personalizada: false })),
+            ...ordenDelCurso(carrera.lecciones, carrera.etapas).map((l) => ({ ...l, personalizada: false })),
             ...progreso.personalizadas.map((l, i) => ({
                 id: l.id, titulo: l.titulo, xp: Number(l.xp) || 0, numero: carrera.lecciones.length + i + 1, personalizada: true
             }))
         ];
+        // Los exámenes suman XP pero no cuentan como lecciones (31/50)
         let completadas = 0;
         let xp = 0;
         let siguiente = null;
         for (const leccion of orden) {
             if (!siguiente && progreso.completadas.includes(leccion.id)) {
-                completadas++;
+                if (!leccion.examen) completadas++;
                 xp += leccion.xp;
             } else if (!siguiente) {
                 siguiente = leccion;
@@ -134,20 +172,27 @@
 
         const registros = Object.values(progreso.ejercicios);
         const xpTotal = orden.reduce((t, l) => t + l.xp, 0);
+        const lecciones = orden.filter((l) => !l.examen);
+        const examenes = orden.filter((l) => l.examen);
         return {
             slug,
             nombre: carrera.nombre,
             icono: carrera.icono,
-            total: orden.length,
+            total: lecciones.length,
             completadas,
             xp,
             xpTotal,
-            porcentaje: orden.length ? Math.round((completadas / orden.length) * 100) : 0,
-            completa: orden.length > 0 && completadas === orden.length,
+            porcentaje: lecciones.length ? Math.round((completadas / lecciones.length) * 100) : 0,
+            completa: lecciones.length > 0 && !siguiente,
             iniciada: completadas > 0 || registros.length > 0,
             siguiente,
-            parametroSiguiente: siguiente ? (siguiente.personalizada ? siguiente.id : String(siguiente.numero)) : null,
-            lecciones: orden.map((l) => ({
+            parametroSiguiente: parametroDe(siguiente),
+            examenes: examenes.map((e) => ({
+                ...e,
+                aprobado: progreso.completadas.includes(e.id),
+                resultado: progreso.ejercicios[e.id] || null
+            })),
+            lecciones: lecciones.map((l) => ({
                 ...l,
                 completada: progreso.completadas.includes(l.id),
                 resultado: progreso.ejercicios[l.id] || null
@@ -159,6 +204,13 @@
             segundos: registros.reduce((t, r) => t + (Number(r.duracionSeg) || 0), 0),
             personalizadas: progreso.personalizadas.length
         };
+    }
+
+    // Valor de ?leccion= en /ejercicios: número (base), examen-N o ID (personal)
+    function parametroDe(leccion) {
+        if (!leccion) return null;
+        if (leccion.examen) return `examen-${leccion.etapa}`;
+        return leccion.personalizada ? leccion.id : String(leccion.numero);
     }
 
     function resumenGlobal() {
@@ -318,8 +370,24 @@
             { id: "creador", icono: "bi-stars", nombre: "Creador", descripcion: "Crea una lección personalizada.", obtenida: global_.porCarrera.some((c) => c.personalizadas > 0) },
             { id: "ia", icono: "bi-robot", nombre: "Reto IA", descripcion: "Completa un reto generado con ChatGPT.", obtenida: registros.some((x) => x.fuente === "ia") }
         ];
+        // Una insignia por nivel MCER al aprobar su examen de etapa (en cualquier carrera)
+        const examenes = global_.porCarrera.flatMap((c) => c.examenes);
+        NIVELES_INSIGNIA.forEach(([nivel, nombre]) => {
+            const delNivel = examenes.filter((e) => e.nivel === nivel);
+            if (!delNivel.length) return;
+            lista.push({
+                id: `nivel-${nivel.toLowerCase()}`,
+                icono: nivel === "C1" ? "bi-award-fill" : "bi-patch-check-fill",
+                nombre: `${nivel} · ${nombre}`,
+                descripcion: nivel === "C1" ? "Aprueba el examen final C1 de una ruta." : `Aprueba el examen de la etapa ${nivel}.`,
+                obtenida: delNivel.some((e) => e.aprobado),
+                nivel
+            });
+        });
         return lista;
     }
+
+    const NIVELES_INSIGNIA = [["A1", "Primeros pasos"], ["A2", "Base sólida"], ["B1", "Independiente"], ["B2", "Profesional"], ["C1", "Experto"]];
 
     // ----------------------------------------------------------
     // Diagnóstico → carrera, nivel y lección recomendada
@@ -327,9 +395,10 @@
     function diagnostico() {
         const resultado = leerJSON(DIAGNOSTICO_KEY);
         if (!resultado || !resultado.nivel) return null;
-        const slug = slugDeTexto(resultado.carrera) || "general";
+        const slug = (carreraPorSlug(resultado.carreraSlug) ? resultado.carreraSlug : null)
+            || slugDeTexto(resultado.carrera) || "general";
         const carrera = carreraPorSlug(slug);
-        const numero = Math.min(LECCION_POR_NIVEL[resultado.nivel] || 1, carrera ? carrera.lecciones.length : 1);
+        const numero = Math.min(leccionInicialPorNivel(slug, resultado.nivel), carrera ? carrera.lecciones.length : 1);
         return {
             ...resultado,
             slug,
@@ -343,13 +412,16 @@
         const carrera = carreraPorSlug(slug);
         if (!carrera || numero <= 1) return 0;
         const progreso = leerProgreso(slug);
-        const saltadas = carrera.lecciones.slice(0, numero - 1).map((l) => l.id);
+        // Lecciones anteriores y los exámenes de las etapas que se saltó (cuentan como aprobados)
+        const saltadas = ordenDelCurso(carrera.lecciones, carrera.etapas)
+            .filter((l) => (l.examen ? l.hasta : l.numero) < numero)
+            .map((l) => l.id);
         const nuevas = saltadas.filter((id) => !progreso.completadas.includes(id));
         // Se insertan al inicio para conservar el orden secuencial del árbol
         progreso.completadas = [...saltadas, ...progreso.completadas.filter((id) => !saltadas.includes(id))];
         progreso.ubicacion = { numero, fecha: new Date().toISOString() };
         guardarProgreso(slug, progreso);
-        return nuevas.length;
+        return nuevas.filter((id) => !/-examen-\d+$/.test(id)).length;
     }
 
     function carreraDelUsuario() {
@@ -375,6 +447,8 @@
         leerProgreso,
         guardarProgreso,
         resumenCarrera,
+        ordenDelCurso,
+        parametroDe,
         resumenGlobal,
         registrarActividad,
         registrarPronunciacion,
@@ -385,6 +459,7 @@
         insignias,
         diagnostico,
         aplicarUbicacion,
+        leccionInicialPorNivel,
         carreraDelUsuario,
         formatoTiempo,
         fechaLocal

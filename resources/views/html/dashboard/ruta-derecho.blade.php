@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Estilos exclusivos de la ruta -->
-    <link rel="stylesheet" href="{{ asset('css/ruta-derecho.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ruta-derecho.css') }}?v=4">
 
     <!-- App instalable (PWA) -->
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
@@ -120,14 +120,19 @@
                         <span class="forma-chip"><i class="bi bi-hand-index-thumb"></i> Toca un nodo para abrirlo</span>
                     </div>
 
-                    <div class="arbol-wrapper">
+                    <!-- Etapas del curso (A1 → C1): las dibuja ruta-derecho.js -->
+                    <div class="etapas-ruta mb-3" id="etapasRuta" role="tablist" aria-label="Etapas del curso"></div>
+
+                    <div class="arbol-wrapper" id="panelEtapa" role="tabpanel">
+                        <div class="cabecera-etapa mb-3" id="cabeceraEtapa"></div>
                         <div class="arbol" id="arbolRuta" aria-live="polite"></div>
 
                         <div class="meta-final" id="metaFinal">
-                            <div class="bandera"><i class="bi bi-flag-fill"></i></div>
-                            <p class="fw-bold mb-0">Meta: dominar Derecho</p>
-                            <p class="small texto-suave mb-0">Completa todos los nodos para conquistarla.</p>
+                            <div class="bandera"><i class="bi bi-flag-fill" aria-hidden="true"></i></div>
+                            <p class="fw-bold mb-0" id="metaFinalTitulo">Meta: dominar Derecho</p>
+                            <p class="small texto-suave mb-0" id="metaFinalTexto">Completa todos los nodos para conquistarla.</p>
                         </div>
+                        <div class="siguiente-etapa d-none" id="siguienteEtapa"></div>
                     </div>
                 </section>
             </div>
@@ -211,9 +216,10 @@
                         <span class="forma-chip" id="detalleForma"></span>
                         <span class="badge-estado" id="detalleEstado"></span>
                         <span class="badge rounded-pill text-bg-warning fw-bold" id="detalleXP">+0 XP</span>
+                        <span class="badge rounded-pill text-bg-light border fw-bold d-none" id="detalleNivel"></span>
                     </div>
                     <p class="mb-3" id="detalleDescripcion"></p>
-                    <h4 class="fs-6 fw-bold mb-2"><i class="bi bi-translate me-1" style="color: var(--sh-naranja);"></i>Términos clave</h4>
+                    <h4 class="fs-6 fw-bold mb-2" id="detalleTituloVocab"><i class="bi bi-translate me-1" style="color: var(--sh-naranja);"></i>Términos clave</h4>
                     <div class="d-flex flex-column gap-2" id="detalleVocab"></div>
                     <div class="alert alert-success rounded-4 small fw-semibold mt-3 mb-0 d-none" id="detalleAviso">
                         <i class="bi bi-check-circle-fill me-1"></i> Ya completaste esta lección. Puedes repasarla en Ejercicios.
@@ -226,12 +232,10 @@
                     <button type="button" class="btn btn-claro btn-icono text-danger d-none" id="btnEliminarDesdeDetalle" title="Eliminar lección">
                         <i class="bi bi-trash3"></i>
                     </button>
-                    <a href="{{ url('/ejercicios') }}" class="btn btn-claro ms-auto" id="enlaceEjerciciosDetalle">
-                        <i class="bi bi-pencil me-1"></i> Practicar ejercicios
+                    <!-- Las lecciones solo se completan resolviéndolas en Ejercicios -->
+                    <a href="{{ url('/ejercicios') }}" class="btn btn-verde ms-auto" id="enlaceEjerciciosDetalle">
+                        <i class="bi bi-play-fill me-1"></i> Empezar lección
                     </a>
-                    <button type="button" class="btn btn-verde" id="btnCompletarLeccion">
-                        <i class="bi bi-check2-circle me-1"></i> Completar Lección (+XP)
-                    </button>
                 </div>
             </div>
         </div>
@@ -351,12 +355,12 @@
     <script src="{{ asset('js/voz-femenina.js') }}"></script>
 
     <!-- Catálogo de rutas y progreso global (racha, meta diaria, insignias) -->
-    <script src="{{ asset('js/rutas-catalogo.js') }}"></script>
-    <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
+    <script src="{{ asset('js/rutas-catalogo.js') }}?v=5"></script>
+    <script src="{{ asset('js/shiftly-progreso.js') }}?v=6"></script>
     <script src="{{ asset('js/pwa.js') }}" defer></script>
 
     <!-- JS exclusivo de la ruta -->
-    <script src="{{ asset('js/ruta-derecho.js') }}?v=2"></script>
+    <script src="{{ asset('js/ruta-derecho.js') }}?v=7"></script>
     @include('partials.cumplimiento')
 </body>
 

@@ -76,9 +76,13 @@ document.addEventListener("DOMContentLoaded", () => {
         modalTiempo.textContent = c.segundos ? P.formatoTiempo(c.segundos) : "--";
         modalLecciones.textContent = `${c.completadas}/${c.total}`;
 
-        const filas = c.lecciones.filter((l) => l.resultado).map((l) => `
+        // Lecciones y exámenes de etapa en el orden del curso (los exámenes van tras su última lección)
+        const conResultado = [...c.lecciones, ...(c.examenes || []).map((e) => ({ ...e, numero: e.hasta + 0.5 }))]
+            .filter((l) => l.resultado)
+            .sort((a, b) => (Number(a.numero) || 0) - (Number(b.numero) || 0));
+        const filas = conResultado.map((l) => `
             <div class="d-flex justify-content-between align-items-center p-2 rounded-3" style="background-color: var(--purple-soft);">
-                <span class="fw-semibold" style="color: var(--purple-dark);">${escaparHTML(l.titulo)}</span>
+                <span class="fw-semibold" style="color: var(--purple-dark);">${l.examen ? '<i class="bi bi-patch-check-fill me-1 text-warning"></i>' : ""}${escaparHTML(l.titulo)}${l.examen ? ` · ${Math.round((Number(l.resultado.aciertosPrimerIntento) / Math.max(1, Number(l.resultado.total))) * 100)}%` : ""}</span>
                 <span class="text-muted">${Number(l.resultado.aciertosPrimerIntento)}/${Number(l.resultado.total)} · ${Number(l.resultado.vidas)} <i class="bi bi-heart-fill text-danger"></i></span>
             </div>`);
         modalDetalle.innerHTML = filas.join("") +

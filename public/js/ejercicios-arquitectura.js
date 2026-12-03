@@ -15,7 +15,7 @@ window.SHIFTLY_BANCOS.arquitectura = {
 
     lecciones: [
         {
-            numero: 1, id: "arquitectura-01", titulo: "Leer planos", xp: 10,
+            numero: 1, id: "arquitectura-001", titulo: "Leer planos", xp: 10,
             temas: "planos, plantas arquitectónicas, cortes, escala y orientación",
             consejo: "Floor plan = vista desde arriba; section = corte; elevation = alzado.",
             ejercicios: [
@@ -43,7 +43,7 @@ window.SHIFTLY_BANCOS.arquitectura = {
             ]
         },
         {
-            numero: 2, id: "arquitectura-02", titulo: "Medidas y escalas", xp: 15,
+            numero: 7, id: "arquitectura-007", titulo: "Medidas y escalas", xp: 15,
             temas: "dimensiones, metros cuadrados, alturas, anchos y alzados",
             consejo: "Width = ancho; length = largo; height = alto.",
             ejercicios: [
@@ -71,7 +71,7 @@ window.SHIFTLY_BANCOS.arquitectura = {
             ]
         },
         {
-            numero: 3, id: "arquitectura-03", titulo: "Materiales de construcción", xp: 20,
+            numero: 9, id: "arquitectura-009", titulo: "Materiales de construcción", xp: 20,
             temas: "concreto, acero, ladrillo, madera, tablaroca y materiales sustentables",
             consejo: "Reinforced concrete = concreto armado (con varillas de acero).",
             ejercicios: [
@@ -99,7 +99,7 @@ window.SHIFTLY_BANCOS.arquitectura = {
             ]
         },
         {
-            numero: 4, id: "arquitectura-04", titulo: "Seguridad en obra", xp: 20,
+            numero: 19, id: "arquitectura-019", titulo: "Seguridad en obra", xp: 20,
             temas: "equipo de protección, arnés, andamios, inspecciones y salidas de emergencia",
             consejo: "Work at height = trabajo en alturas; requiere arnés.",
             ejercicios: [
@@ -127,7 +127,7 @@ window.SHIFTLY_BANCOS.arquitectura = {
             ]
         },
         {
-            numero: 5, id: "arquitectura-05", titulo: "Diseño y bocetos", xp: 25,
+            numero: 22, id: "arquitectura-022", titulo: "Diseño y bocetos", xp: 25,
             temas: "bocetos, renders, distribución de espacios, fachadas e iluminación natural",
             consejo: "Sketch = boceto a mano; render = imagen digital realista.",
             ejercicios: [
@@ -155,7 +155,7 @@ window.SHIFTLY_BANCOS.arquitectura = {
             ]
         },
         {
-            numero: 6, id: "arquitectura-06", titulo: "Estructuras", xp: 25,
+            numero: 33, id: "arquitectura-033", titulo: "Estructuras", xp: 25,
             temas: "cimentación, muros de carga, columnas, losas e ingeniería estructural",
             consejo: "Load-bearing = que soporta carga; no se puede demoler sin refuerzo.",
             ejercicios: [
@@ -183,7 +183,7 @@ window.SHIFTLY_BANCOS.arquitectura = {
             ]
         },
         {
-            numero: 7, id: "arquitectura-07", titulo: "Gestión de obra", xp: 30,
+            numero: 39, id: "arquitectura-039", titulo: "Gestión de obra", xp: 30,
             temas: "contratistas, presupuesto, cronograma, retrasos, cotizaciones y suministro de materiales",
             consejo: "Behind schedule = retrasado; ahead of schedule = adelantado.",
             ejercicios: [
@@ -211,7 +211,7 @@ window.SHIFTLY_BANCOS.arquitectura = {
             ]
         },
         {
-            numero: 8, id: "arquitectura-08", titulo: "Presentación al cliente", xp: 50,
+            numero: 50, id: "arquitectura-050", titulo: "Presentación al cliente", xp: 50,
             temas: "propuesta arquitectónica, maqueta, recorrido virtual, retroalimentación y sustentabilidad",
             consejo: "«Let me walk you through…» = permítame mostrarle paso a paso…",
             ejercicios: [

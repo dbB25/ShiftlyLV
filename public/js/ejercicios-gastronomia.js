@@ -15,7 +15,7 @@ window.SHIFTLY_BANCOS.gastronomia = {
 
     lecciones: [
         {
-            numero: 1, id: "gastronomia-01", titulo: "La brigada de cocina", xp: 10,
+            numero: 1, id: "gastronomia-001", titulo: "La brigada de cocina", xp: 10,
             temas: "puestos de la brigada: chef ejecutivo, subchef, cocinero de línea, repostero y lavaloza",
             consejo: "En cocina profesional se responde a las órdenes con «Yes, chef!».",
             ejercicios: [
@@ -43,7 +43,7 @@ window.SHIFTLY_BANCOS.gastronomia = {
             ]
         },
         {
-            numero: 2, id: "gastronomia-02", titulo: "Mise en place", xp: 15,
+            numero: 7, id: "gastronomia-007", titulo: "Mise en place", xp: 15,
             temas: "organización de la estación, lista de preparación, cortes básicos y utensilios",
             consejo: "Dice = cubos; mince = picar muy fino; chop = picar en trozos.",
             ejercicios: [
@@ -71,7 +71,7 @@ window.SHIFTLY_BANCOS.gastronomia = {
             ]
         },
         {
-            numero: 3, id: "gastronomia-03", titulo: "Caldos y salsas", xp: 20,
+            numero: 9, id: "gastronomia-009", titulo: "Caldos y salsas", xp: 20,
             temas: "fondos, caldos, salsas madre, cocción a fuego lento y reducción",
             consejo: "Simmer = hervir suave, con burbujas pequeñas; boil = hervir fuerte.",
             ejercicios: [
@@ -99,7 +99,7 @@ window.SHIFTLY_BANCOS.gastronomia = {
             ]
         },
         {
-            numero: 4, id: "gastronomia-04", titulo: "Técnicas de cocción", xp: 20,
+            numero: 19, id: "gastronomia-019", titulo: "Técnicas de cocción", xp: 20,
             temas: "saltear, sellar, desglasar, brasear y control de temperatura del horno",
             consejo: "Sear = sellar a fuego alto para formar costra dorada.",
             ejercicios: [
@@ -127,7 +127,7 @@ window.SHIFTLY_BANCOS.gastronomia = {
             ]
         },
         {
-            numero: 5, id: "gastronomia-05", titulo: "Ingredientes y despensa", xp: 25,
+            numero: 22, id: "gastronomia-022", titulo: "Ingredientes y despensa", xp: 25,
             temas: "despensa, productos frescos, especias, proveedores, inventario y rotación FIFO",
             consejo: "FIFO = First In, First Out: lo primero que entra es lo primero que se usa.",
             ejercicios: [
@@ -155,7 +155,7 @@ window.SHIFTLY_BANCOS.gastronomia = {
             ]
         },
         {
-            numero: 6, id: "gastronomia-06", titulo: "Seguridad alimentaria", xp: 25,
+            numero: 33, id: "gastronomia-033", titulo: "Seguridad alimentaria", xp: 25,
             temas: "contaminación cruzada, inocuidad, fechas de caducidad, etiquetado y temperaturas seguras",
             consejo: "Raw = crudo; cooked = cocido. Nunca uses la misma tabla para ambos.",
             ejercicios: [
@@ -183,7 +183,7 @@ window.SHIFTLY_BANCOS.gastronomia = {
             ]
         },
         {
-            numero: 7, id: "gastronomia-07", titulo: "Emplatado", xp: 30,
+            numero: 39, id: "gastronomia-039", titulo: "Emplatado", xp: 30,
             temas: "presentación del platillo, guarniciones, porciones y salsas decorativas",
             consejo: "Drizzle = rociar un hilo fino de salsa o aceite.",
             ejercicios: [
@@ -211,7 +211,7 @@ window.SHIFTLY_BANCOS.gastronomia = {
             ]
         },
         {
-            numero: 8, id: "gastronomia-08", titulo: "Servicio al cliente", xp: 50,
+            numero: 50, id: "gastronomia-050", titulo: "Servicio al cliente", xp: 50,
             temas: "comunicación entre cocina y sala, toma de pedidos, alergias, cuenta y reservaciones",
             consejo: "Ante una alergia confirma siempre con cocina antes de servir.",
             ejercicios: [

@@ -135,9 +135,9 @@
     @include('partials.progreso-servidor')
 
     <!-- Script JS para la interactividad -->
-    <script src="{{ asset('js/rutas-catalogo.js') }}"></script>
-    <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
-    <script src="{{ asset('js/resultados-leccion.js') }}?v=2"></script>
+    <script src="{{ asset('js/rutas-catalogo.js') }}?v=5"></script>
+    <script src="{{ asset('js/shiftly-progreso.js') }}?v=6"></script>
+    <script src="{{ asset('js/resultados-leccion.js') }}?v=3"></script>
     @include('partials.cumplimiento')
 </body>
 

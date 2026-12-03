@@ -25,5 +25,5 @@
     <script>
         window.SHIFTLY_SERVIDOR = @json($shiftlyServidor);
     </script>
-    <script src="{{ asset('js/shiftly-servidor.js') }}?v=1"></script>
+    <script src="{{ asset('js/shiftly-servidor.js') }}?v=5"></script>
 @endauth

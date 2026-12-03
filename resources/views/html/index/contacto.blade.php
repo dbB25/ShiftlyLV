@@ -37,8 +37,10 @@
                 <div class="navbar-nav ms-auto gap-2">
                     <a href="{{ url('/') }}" class="nav-link"><i class="bi bi-house-door me-1"></i> Inicio</a>
                     <a href="{{ url('/servicios') }}" class="nav-link"><i class="bi bi-card-checklist me-1"></i> Servicios</a>
-                    <a href="{{ url('/ejercicios') }}" class="nav-link"><i class="bi bi-journal-bookmark me-1"></i> Aprender</a>
-                    <a href="{{ url('/glosario') }}" class="nav-link"><i class="bi bi-book me-1"></i> Glosario</a>
+                    @auth
+                        <a href="{{ url('/ejercicios') }}" class="nav-link"><i class="bi bi-journal-bookmark me-1"></i> Aprender</a>
+                        <a href="{{ url('/glosario') }}" class="nav-link"><i class="bi bi-book me-1"></i> Glosario</a>
+                    @endauth
                     <a href="{{ url('/contacto') }}" class="nav-link active"><i class="bi bi-envelope me-1"></i> Contacto</a>
                 </div>
             </div>

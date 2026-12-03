@@ -26,6 +26,40 @@
         </table>
     </div>
 
+    <h2 class="h5 mt-4" id="fuentes-lecciones">Fuentes abiertas de las lecciones</h2>
+    <p>
+        Algunas lecciones se basan en materiales educativos gratuitos con licencia abierta. Los usamos como referencia
+        del tema y del vocabulario; los ejercicios, explicaciones y audios son originales de Shiftly. El nivel MCER de
+        cada lección es orientativo.
+    </p>
+    @if (empty($fuentesLecciones ?? []))
+        <p class="small text-muted">Todavía no hay lecciones con fuentes externas.</p>
+    @else
+        <div class="table-responsive">
+            <table class="table table-sm align-middle">
+                <caption class="small">Fuentes por lección</caption>
+                <thead>
+                    <tr><th scope="col">Lección</th><th scope="col">Nivel</th><th scope="col">Fuente</th><th scope="col">Licencia</th></tr>
+                </thead>
+                <tbody>
+                    @foreach ($fuentesLecciones as $leccion)
+                        @foreach ($leccion['fuentes'] as $fuente)
+                            <tr>
+                                <td>{{ $leccion['carrera'] }} · Lección {{ $leccion['numero'] }}: {{ $leccion['titulo'] }}</td>
+                                <td>{{ $leccion['nivel'] }}</td>
+                                <td>
+                                    <a href="{{ $fuente['url'] }}" rel="noopener noreferrer" target="_blank">{{ $fuente['titulo'] }}</a>
+                                    <span class="d-block small text-muted">{{ $fuente['autor'] }}</span>
+                                </td>
+                                <td><a href="{{ $fuente['licencia_url'] }}" rel="noopener noreferrer" target="_blank">{{ $fuente['licencia'] }}</a></td>
+                            </tr>
+                        @endforeach
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
+
     <p class="small">
         Las fotografías de Unsplash son de sus respectivos autores; agradecemos su trabajo. Si eres titular de algún
         recurso y crees que se usa sin permiso, escríbenos por el <a href="{{ route('contacto') }}">formulario de contacto</a>

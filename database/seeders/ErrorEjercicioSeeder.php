@@ -14,37 +14,38 @@ class ErrorEjercicioSeeder extends Seeder
     public function run(): void
     {
         $ruta = ProgresoRutaSeeder::ruta('sistemas');
-        $titulo = 'Entrada y salida de datos';
+        $leccion = 'sistemas-003';
+        $titulo = 'Software y aplicaciones';
 
         $ejercicios = [
             [
                 'tipo' => 'opcion',
-                'enunciado' => 'Selecciona la palabra técnica correcta',
-                'frase' => 'The function receives two ___: width and height.',
-                'opciones' => ['parameters', 'outputs', 'servers', 'commits'],
+                'enunciado' => 'Elige el término que completa la frase',
+                'frase' => 'Chrome is a web ___.',
+                'opciones' => ['browser', 'app', 'update', 'operating system'],
                 'correcta' => 0,
-                'explicacion' => 'Los parameters son las variables que declara la función para recibir datos.',
+                'explicacion' => '«Browser» = navegador. Chrome, Firefox y Edge son navegadores web.',
             ],
             [
                 'tipo' => 'completar',
-                'enunciado' => 'Completa la explicación',
-                'antes' => 'When you call sum(2, 3), the values 2 and 3 are the',
-                'despues' => 'of the function.',
-                'respuestas' => ['arguments', 'argument'],
-                'pista' => 'Valores reales enviados al llamar una función: «arg…».',
-                'explicacion' => '2 y 3 son los arguments que recibe sum().',
+                'enunciado' => 'Completa la frase con el término correcto',
+                'antes' => 'There is a new',
+                'despues' => 'today.',
+                'respuestas' => ['update'],
+                'pista' => 'Significa «actualización» y empieza con «up…».',
+                'explicacion' => '«Update» = actualización. Hoy hay una actualización nueva.',
             ],
         ];
 
         foreach ($ejercicios as $ejercicio) {
             // Misma firma que claveEjercicio() en ejercicios-leccion.js
             $firma = $ejercicio['frase'] ?? $ejercicio['antes'];
-            $clave = "sistemas-02|{$ejercicio['tipo']}|{$firma}";
+            $clave = "{$leccion}|{$ejercicio['tipo']}|{$firma}";
 
             ErrorEjercicio::updateOrCreate(
                 ['progreso_ruta_id' => $ruta->id, 'clave_hash' => sha1($clave)],
                 [
-                    'leccion_clave' => 'sistemas-02',
+                    'leccion_clave' => $leccion,
                     'leccion_titulo' => $titulo,
                     'clave' => $clave,
                     'ejercicio' => $ejercicio,

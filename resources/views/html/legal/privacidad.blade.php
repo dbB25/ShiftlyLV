@@ -77,7 +77,7 @@
 
     <h2>7. Tus derechos ARCO (acceso, rectificación, cancelación y oposición)</h2>
     <ul>
-        <li><strong>Acceso / portabilidad:</strong> en <a href="{{ route('perfil') }}">Mi Perfil → Mis datos y privacidad</a> puedes descargar todos tus datos en formato JSON.</li>
+        <li><strong>Acceso / portabilidad:</strong> en @auth<a href="{{ route('perfil') }}">Mi Perfil → Mis datos y privacidad</a>@else<strong>Mi Perfil → Mis datos y privacidad</strong> (después de iniciar sesión)@endauth puedes descargar todos tus datos en formato JSON.</li>
         <li><strong>Rectificación:</strong> edita tu nombre, apellidos y área en Mi Perfil.</li>
         <li><strong>Cancelación (borrado):</strong> en Mi Perfil puedes eliminar tu cuenta y todos tus datos en un paso.</li>
         <li><strong>Oposición y revocación del consentimiento:</strong> escríbenos por el formulario de contacto indicando tu correo de registro. Responderemos en un máximo de 20 días hábiles.</li>

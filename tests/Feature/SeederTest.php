@@ -54,7 +54,7 @@ class SeederTest extends TestCase
 
         $this->getJson('/progreso')
             ->assertOk()
-            ->assertJsonPath('rutas.sistemas.completadas', ['sistemas-01', 'sistemas-02', 'sistemas-03'])
+            ->assertJsonPath('rutas.sistemas.completadas', ['sistemas-001', 'sistemas-002', 'sistemas-003'])
             ->assertJsonCount(2, 'rutas.sistemas.personalizadas')
             ->assertJsonCount(2, 'rutas.sistemas.errores')
             ->assertJsonPath('diagnostico.nivel', 'B1')

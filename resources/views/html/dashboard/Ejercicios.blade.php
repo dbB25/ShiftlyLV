@@ -460,6 +460,12 @@
                         <p id="tip" class="small text-muted mb-0" style="line-height: 1.6;">
                             Después de "I", "You", "We" y "They" usamos el verbo en su forma base sin agregar "-s".
                         </p>
+                        <!-- Fuentes abiertas de la lección (las llena ejercicios-leccion.js) -->
+                        <div id="fuentesLeccion" class="d-none mt-3 pt-3 border-top small">
+                            <p class="fw-bold mb-1" style="color: var(--purple-dark);"><i class="bi bi-journal-bookmark-fill me-1" aria-hidden="true"></i>Basada en fuentes abiertas</p>
+                            <ul id="listaFuentesLeccion" class="list-unstyled mb-1 d-flex flex-column gap-1"></ul>
+                            <a href="{{ url('/creditos') }}" class="fw-semibold">Ver todos los créditos</a>
+                        </div>
                     </aside>
 
                     <!-- Mini Glosario de la Unidad -->
@@ -590,21 +596,22 @@
     <script src="{{ asset('js/voz-femenina.js') }}"></script>
 
     <!-- Bancos locales de ejercicios por carrera -->
-    <script src="{{ asset('js/ejercicios-sistemas.js') }}"></script>
-    <script src="{{ asset('js/ejercicios-medicina.js') }}"></script>
-    <script src="{{ asset('js/ejercicios-gastronomia.js') }}"></script>
-    <script src="{{ asset('js/ejercicios-derecho.js') }}"></script>
-    <script src="{{ asset('js/ejercicios-arquitectura.js') }}"></script>
-    <script src="{{ asset('js/ejercicios-general.js') }}"></script>
+    <script src="{{ asset('js/ejercicios-sistemas.js') }}?v=3"></script>
+    <script src="{{ asset('js/ejercicios-medicina.js') }}?v=2"></script>
+    <script src="{{ asset('js/ejercicios-gastronomia.js') }}?v=2"></script>
+    <script src="{{ asset('js/ejercicios-derecho.js') }}?v=2"></script>
+    <script src="{{ asset('js/ejercicios-arquitectura.js') }}?v=2"></script>
+    <script src="{{ asset('js/ejercicios-general.js') }}?v=2"></script>
 
     <!-- Servicio de IA (ChatGPT / OpenAI) y modo lección -->
-    <script src="{{ asset('js/openai-ejercicios.js') }}"></script>
+    <script src="{{ asset('js/openai-ejercicios.js') }}?v=2"></script>
 
     <!-- Progreso global: racha diaria, meta del día e insignias -->
-    <script src="{{ asset('js/rutas-catalogo.js') }}"></script>
-    <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
+    <script src="{{ asset('js/rutas-catalogo.js') }}?v=5"></script>
+    <script src="{{ asset('js/ejercicios-respaldo.js') }}?v=2"></script>
+    <script src="{{ asset('js/shiftly-progreso.js') }}?v=6"></script>
     <script src="{{ asset('js/pwa.js') }}" defer></script>
-    <script src="{{ asset('js/ejercicios-leccion.js') }}?v=2"></script>
+    <script src="{{ asset('js/ejercicios-leccion.js') }}?v=8"></script>
 
     <!-- Script de Ejercicios Interactivos (práctica general sin parámetros) -->
     <script src="{{ asset('js/ejercicios.js') }}?v=3"></script>

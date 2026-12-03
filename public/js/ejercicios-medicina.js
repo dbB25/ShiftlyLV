@@ -15,7 +15,7 @@ window.SHIFTLY_BANCOS.medicina = {
 
     lecciones: [
         {
-            numero: 1, id: "medicina-01", titulo: "Recepción del paciente", xp: 10,
+            numero: 1, id: "medicina-001", titulo: "Recepción del paciente", xp: 10,
             temas: "ingreso del paciente, registro de datos, expediente médico, sala de espera y triaje",
             consejo: "Para preguntar el motivo de consulta se usa «What brings you in today?».",
             ejercicios: [
@@ -43,7 +43,7 @@ window.SHIFTLY_BANCOS.medicina = {
             ]
         },
         {
-            numero: 2, id: "medicina-02", titulo: "Signos vitales", xp: 15,
+            numero: 7, id: "medicina-007", titulo: "Signos vitales", xp: 15,
             temas: "presión arterial, frecuencia cardiaca, temperatura corporal y frecuencia respiratoria",
             consejo: "La presión 120/80 se dice «one twenty over eighty».",
             ejercicios: [
@@ -71,7 +71,7 @@ window.SHIFTLY_BANCOS.medicina = {
             ]
         },
         {
-            numero: 3, id: "medicina-03", titulo: "Historia clínica", xp: 20,
+            numero: 9, id: "medicina-009", titulo: "Historia clínica", xp: 20,
             temas: "antecedentes médicos y familiares, alergias, enfermedades crónicas y síntomas",
             consejo: "«Allergic to» siempre lleva la preposición «to»: allergic to penicillin.",
             ejercicios: [
@@ -99,7 +99,7 @@ window.SHIFTLY_BANCOS.medicina = {
             ]
         },
         {
-            numero: 4, id: "medicina-04", titulo: "Medicamentos y dosis", xp: 20,
+            numero: 19, id: "medicina-019", titulo: "Medicamentos y dosis", xp: 20,
             temas: "dosis, receta médica, efectos secundarios, tabletas y horarios de administración",
             consejo: "«Every eight hours» = cada ocho horas; «twice a day» = dos veces al día.",
             ejercicios: [
@@ -127,7 +127,7 @@ window.SHIFTLY_BANCOS.medicina = {
             ]
         },
         {
-            numero: 5, id: "medicina-05", titulo: "Bioseguridad e higiene", xp: 25,
+            numero: 22, id: "medicina-022", titulo: "Bioseguridad e higiene", xp: 25,
             temas: "equipo de protección personal, higiene de manos, material estéril, residuos y aislamiento",
             consejo: "Put on = ponerse; take off = quitarse (el equipo de protección).",
             ejercicios: [
@@ -155,7 +155,7 @@ window.SHIFTLY_BANCOS.medicina = {
             ]
         },
         {
-            numero: 6, id: "medicina-06", titulo: "Sistema respiratorio", xp: 25,
+            numero: 33, id: "medicina-033", titulo: "Sistema respiratorio", xp: 25,
             temas: "pulmones, respiración, falta de aire, tos y saturación de oxígeno",
             consejo: "Breath (sustantivo: respiración) vs. breathe (verbo: respirar).",
             ejercicios: [
@@ -183,7 +183,7 @@ window.SHIFTLY_BANCOS.medicina = {
             ]
         },
         {
-            numero: 7, id: "medicina-07", titulo: "Diagnóstico y tratamiento", xp: 30,
+            numero: 39, id: "medicina-039", titulo: "Diagnóstico y tratamiento", xp: 30,
             temas: "diagnóstico, estudios de laboratorio, plan de tratamiento y citas de seguimiento",
             consejo: "«Run tests» = hacer estudios; «lab results» = resultados de laboratorio.",
             ejercicios: [
@@ -211,7 +211,7 @@ window.SHIFTLY_BANCOS.medicina = {
             ]
         },
         {
-            numero: 8, id: "medicina-08", titulo: "Urgencias y código azul", xp: 50,
+            numero: 50, id: "medicina-050", titulo: "Urgencias y código azul", xp: 50,
             temas: "sala de urgencias, código azul, reanimación cardiopulmonar, desfibrilador y estabilización",
             consejo: "En una emergencia las órdenes son cortas e imperativas: «Start compressions!».",
             ejercicios: [

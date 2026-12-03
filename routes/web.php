@@ -38,7 +38,13 @@ Route::view('/privacidad', 'html.legal.privacidad')->name('legal.privacidad');
 Route::view('/terminos', 'html.legal.terminos')->name('legal.terminos');
 Route::view('/cookies', 'html.legal.cookies')->name('legal.cookies');
 Route::view('/reembolsos', 'html.legal.reembolsos')->name('legal.reembolsos');
-Route::view('/creditos', 'html.legal.creditos')->name('legal.creditos');
+// Créditos: incluye las fuentes abiertas de las lecciones (generadas por tools/generar-rutas)
+Route::get('/creditos', function () {
+    $archivo = resource_path('data/fuentes-lecciones.json');
+    $fuentesLecciones = is_file($archivo) ? json_decode(file_get_contents($archivo), true) ?? [] : [];
+
+    return view('html.legal.creditos', ['fuentesLecciones' => $fuentesLecciones]);
+})->name('legal.creditos');
 
 /*
 |--------------------------------------------------------------------------
@@ -46,48 +52,53 @@ Route::view('/creditos', 'html.legal.creditos')->name('legal.creditos');
 |--------------------------------------------------------------------------
 */
 
-// Inicio de sesion
-Route::get('/login', function () {
-    return view('html.login.login');
-})->name('login');
+// Solo para visitantes sin sesión: con la sesión iniciada estas páginas
+// redirigen al dashboard, así nunca se ve "Iniciar sesión" estando dentro.
+Route::middleware('guest')->group(function () {
 
-Route::post('/login', [LoginController::class, 'iniciarSesion'])
-    ->middleware('throttle:20,1') // por IP; el controlador además bloquea por correo + IP
-    ->name('login.autenticar');
+    // Inicio de sesion
+    Route::get('/login', function () {
+        return view('html.login.login');
+    })->name('login');
 
-// Registro
-Route::get('/registro', function () {
-    return view('html.login.registro');
-})->name('registro');
+    Route::post('/login', [LoginController::class, 'iniciarSesion'])
+        ->middleware('throttle:20,1') // por IP; el controlador además bloquea por correo + IP
+        ->name('login.autenticar');
 
-Route::post('/registro', [RegistroController::class, 'registrar'])
-    ->middleware('throttle:5,1')
-    ->name('registro.registrar');
+    // Registro
+    Route::get('/registro', function () {
+        return view('html.login.registro');
+    })->name('registro');
 
-// Recuperacion de contraseña
-Route::get('/recuperar-password', function () {
-    return view('html.login.recuperar-password');
-})->name('recuperar-password');
+    Route::post('/registro', [RegistroController::class, 'registrar'])
+        ->middleware('throttle:5,1')
+        ->name('registro.registrar');
 
-Route::post('/recuperar-password', [
-    RecuperarPasswordController::class,
-    'enviarEnlace'
-])->middleware('throttle:5,1')->name('password.email');
+    // Recuperacion de contraseña
+    Route::get('/recuperar-password', function () {
+        return view('html.login.recuperar-password');
+    })->name('recuperar-password');
 
-// Restablecimiento de contraseña
-Route::get('/new-password/{token}', [
-    RecuperarPasswordController::class,
-    'mostrarFormularioRestablecimiento'
-])->name('password.reset');
+    Route::post('/recuperar-password', [
+        RecuperarPasswordController::class,
+        'enviarEnlace'
+    ])->middleware('throttle:5,1')->name('password.email');
 
-Route::get('/new-password', function () {
-    return redirect('/recuperar-password');
+    // Restablecimiento de contraseña
+    Route::get('/new-password/{token}', [
+        RecuperarPasswordController::class,
+        'mostrarFormularioRestablecimiento'
+    ])->name('password.reset');
+
+    Route::get('/new-password', function () {
+        return redirect('/recuperar-password');
+    });
+
+    Route::post('/new-password', [
+        RecuperarPasswordController::class,
+        'restablecerPassword'
+    ])->middleware('throttle:5,1')->name('password.update');
 });
-
-Route::post('/new-password', [
-    RecuperarPasswordController::class,
-    'restablecerPassword'
-])->middleware('throttle:5,1')->name('password.update');
 
 // Inicio de sesion con Microsoft Entra ID (para el panel de gestion)
 Route::get('/auth/microsoft/redirect', [MicrosoftLoginController::class, 'redirect'])

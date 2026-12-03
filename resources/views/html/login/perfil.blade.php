@@ -24,7 +24,13 @@
 <body class="d-flex flex-column min-vh-100">
 @php
     $usuarioPerfil = Auth::user();
-    $xpTotal = (int) $usuarioPerfil->actividadDiaria()->sum('xp');
+    // Mismo XP que el Dashboard: lecciones y exámenes completados en todas las rutas (incluye la ubicación del diagnóstico)
+    $xpTotal = (int) \App\Models\ProgresoLeccion::whereIn('progreso_ruta_id', $usuarioPerfil->progresoRutas()->select('id'))
+        ->where('completada', true)->sum('xp');
+    // Sin área guardada se propone la de la carrera elegida al registrarse
+    $areaPorCarrera = ['Sistemas y Software' => 'Sistemas y Desarrollo', 'Medicina y Salud' => 'Medicina',
+        'Derecho Corporativo' => 'Derecho', 'Gastronomía' => 'Gastronomía', 'Arquitectura' => 'Arquitectura'];
+    $areaActual = $usuarioPerfil->area_profesional ?: ($areaPorCarrera[$usuarioPerfil->carrera] ?? 'Sistemas y Desarrollo');
     $diasActivos = $usuarioPerfil->actividadDiaria()->count();
     $ultimoDiagnostico = $usuarioPerfil->diagnosticos()->latest('realizado_en')->first();
     $nivelActual = $ultimoDiagnostico?->nivel;
@@ -96,7 +102,7 @@
     {{ Auth::user()->name }} {{ Auth::user()->apellido }}
 </h1>
 <p class="text-muted mb-0 small fw-semibold" id="encabezadoSubtitulo">
-    {{ Auth::user()->area_profesional }} · Estudiante Shiftly
+    {{ $areaActual }} · Estudiante Shiftly
 </p>
                         </div>
 
@@ -207,11 +213,11 @@
                             <div class="input-group-shiftly">
                                 <i class="bi bi-briefcase-fill icon-input"></i>
                                 <select id="area-perfil" name="area_profesional" class="select-auth @error('area_profesional') is-invalid @enderror" required>
-                                    <option value="Sistemas y Desarrollo" @selected(old('area_profesional', $usuarioPerfil->area_profesional ?? 'Sistemas y Desarrollo') === 'Sistemas y Desarrollo')>Sistemas y Desarrollo</option>
-                                    <option value="Medicina" @selected(old('area_profesional', $usuarioPerfil->area_profesional) === 'Medicina')>Medicina</option>
-                                    <option value="Gastronomía" @selected(old('area_profesional', $usuarioPerfil->area_profesional) === 'Gastronomía')>Gastronomía</option>
-                                    <option value="Derecho" @selected(old('area_profesional', $usuarioPerfil->area_profesional) === 'Derecho')>Derecho</option>
-                                    <option value="Arquitectura" @selected(old('area_profesional', $usuarioPerfil->area_profesional) === 'Arquitectura')>Arquitectura</option>
+                                    <option value="Sistemas y Desarrollo" @selected(old('area_profesional', $areaActual) === 'Sistemas y Desarrollo')>Sistemas y Desarrollo</option>
+                                    <option value="Medicina" @selected(old('area_profesional', $areaActual) === 'Medicina')>Medicina</option>
+                                    <option value="Gastronomía" @selected(old('area_profesional', $areaActual) === 'Gastronomía')>Gastronomía</option>
+                                    <option value="Derecho" @selected(old('area_profesional', $areaActual) === 'Derecho')>Derecho</option>
+                                    <option value="Arquitectura" @selected(old('area_profesional', $areaActual) === 'Arquitectura')>Arquitectura</option>
                                 </select>
                             </div>
                             @error('area_profesional')

@@ -36,7 +36,9 @@
                 <ul class="navbar-nav ms-auto gap-2">
                     <li class="nav-item"><a class="nav-link" href="{{ url('/') }}"><i class="bi bi-house-door me-1"></i> Inicio</a></li>
                     <li class="nav-item"><a class="nav-link active" href="{{ url('/servicios') }}"><i class="bi bi-card-checklist me-1"></i> Servicios</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ url('/dashboard') }}"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a></li>
+                    @auth
+                        <li class="nav-item"><a class="nav-link" href="{{ url('/dashboard') }}"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a></li>
+                    @endauth
                     <li class="nav-item"><a class="nav-link" href="{{ url('/contacto') }}"><i class="bi bi-envelope me-1"></i> Contacto</a></li>
                 </ul>
             </div>

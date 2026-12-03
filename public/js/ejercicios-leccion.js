@@ -20,6 +20,8 @@
     const LECCION_PARAM = (params.get("leccion") || "").trim();
     // ?carrera=…&repaso=1 → practica los ejercicios que el alumno falló antes
     const MODO_REPASO = params.get("repaso") === "1";
+    // ?leccion=examen-N&salto=1 → examen para saltar a la etapa siguiente sin hacer sus lecciones
+    const MODO_SALTO = params.get("salto") === "1";
     const MAX_ERRORES = 40;
 
     // Bandera leída por ejercicios.js y el script de sincronización de la vista
@@ -195,10 +197,14 @@
         };
     }
 
-    // Orden del árbol: lecciones base + personalizadas (igual que la ruta)
+    // Orden del árbol: lecciones base con sus exámenes de etapa + personalizadas (igual que la ruta)
     function ordenDeLecciones(banco, progreso) {
+        const base = banco.lecciones.map((l) => ({ id: l.id, titulo: l.titulo, numero: l.numero, xp: Number(l.xp) || 0 }));
+        const conExamenes = window.ShiftlyProgreso && window.ShiftlyProgreso.ordenDelCurso
+            ? window.ShiftlyProgreso.ordenDelCurso(base, banco.etapas || [])
+            : base;
         return [
-            ...banco.lecciones.map((l) => ({ id: l.id, titulo: l.titulo, numero: l.numero })),
+            ...conExamenes,
             ...progreso.personalizadas.map((l) => ({ id: l.id, titulo: l.titulo }))
         ];
     }
@@ -207,7 +213,15 @@
         return orden.find((l) => !completadas.includes(l.id)) || null;
     }
 
+    // Valor de ?leccion= para abrir un elemento de la ruta en /ejercicios
+    function parametroDe(banco, item) {
+        if (!item) return null;
+        if (item.examen) return `examen-${item.etapa}`;
+        return banco.lecciones.some((l) => l.id === item.id) ? item.numero : item.id;
+    }
+
     // Guarda el resultado. Devuelve el estado para el resumen final.
+    // Un examen solo se marca como completado si se aprobó (resumen.aprobado).
     function guardarResultado(banco, leccion, resumen) {
         const { todos, progreso } = leerProgresoUsuario(banco);
         const orden = ordenDeLecciones(banco, progreso);
@@ -217,8 +231,22 @@
         if (!progreso.completadas.includes(leccion.id)) {
             estado = actualAntes && actualAntes.id === leccion.id ? "nueva" : "bloqueada";
         }
+        if (estado === "nueva" && leccion.examen && !resumen.aprobado) estado = "reprobado";
         if (estado === "nueva") {
             progreso.completadas = [...progreso.completadas, leccion.id];
+        }
+        // Examen para saltar: si lo aprueba, todo lo anterior (lecciones y exámenes) queda completado
+        let saltadas = [];
+        if (estado === "bloqueada" && leccion.salto) {
+            if (resumen.aprobado) {
+                const hasta = orden.slice(0, orden.findIndex((l) => l.id === leccion.id) + 1);
+                const ids = hasta.map((l) => l.id);
+                saltadas = hasta.filter((l) => !progreso.completadas.includes(l.id));
+                progreso.completadas = [...ids, ...progreso.completadas.filter((id) => !ids.includes(id))];
+                estado = "salto";
+            } else {
+                estado = "reprobado";
+            }
         }
 
         progreso.ejercicios = {
@@ -241,6 +269,7 @@
         return {
             estado,
             actualAntes,
+            saltadas,
             siguiente: leccionActual(orden, progreso.completadas)
         };
     }
@@ -267,7 +296,9 @@
         return progreso;
     }
 
+    // En un examen, el error se guarda en la lección de donde salió la pregunta
     function registrarError(banco, leccion, ej) {
+        if (ej.origen) leccion = ej.origen;
         const clave = claveEjercicio(leccion.id, ej);
         modificarProgreso(banco, (progreso) => {
             if (progreso.errores.some((e) => e.clave === clave)) return;
@@ -332,8 +363,12 @@
             return;
         }
 
+        completarConCatalogo(banco);
         const urlRuta = `${ui.urlRuta}${banco.slug}`;
-        const leccion = MODO_REPASO ? leccionDeRepaso(banco) : resolverLeccion(banco);
+        const examen = /^(?:[a-z]+-)?examen-(\d+)$/.exec(LECCION_PARAM);
+        const leccion = MODO_REPASO ? leccionDeRepaso(banco)
+            : examen ? leccionDeExamen(banco, Number(examen[1]))
+            : resolverLeccion(banco);
         if (MODO_REPASO && !leccion) {
             mostrarError(ui, "¡No tienes errores pendientes en esta ruta! Sigue practicando lecciones nuevas.", urlRuta);
             ui.badge.innerHTML = '<i class="bi bi-check2-circle"></i> Repaso al día';
@@ -341,7 +376,9 @@
             return;
         }
         if (!leccion) {
-            mostrarError(ui, "No encontramos esa lección en tu ruta. Puede que la lección personalizada se haya eliminado.", urlRuta);
+            mostrarError(ui, examen
+                ? "Esta ruta todavía no tiene examen para esa etapa."
+                : "No encontramos esa lección en tu ruta. Puede que la lección personalizada se haya eliminado.", urlRuta);
             return;
         }
 
@@ -354,9 +391,14 @@
         const errores = Array.isArray(progreso.errores) ? progreso.errores : [];
         if (!errores.length) return null;
         const seleccion = errores.slice(0, 5);
-        const terminos = seleccion
-            .flatMap((e) => (e.ejercicio.tipo === "emparejar" ? e.ejercicio.pares : []))
-            .slice(0, 6);
+        // Términos de los retos fallados: pares de "emparejar" y, si no hay, el vocabulario
+        // de las lecciones donde se cometieron los errores (catálogo de la ruta)
+        const catalogo = ((window.SHIFTLY_CATALOGO || []).find((c) => c.slug === banco.slug) || {}).lecciones || [];
+        const vistos = new Set();
+        const terminos = [
+            ...seleccion.flatMap((e) => (e.ejercicio.tipo === "emparejar" ? e.ejercicio.pares : [])),
+            ...seleccion.flatMap((e) => (catalogo.find((l) => l.id === e.leccionId) || {}).vocab || [])
+        ].filter((t) => t && t.en && !vistos.has(t.en.toLowerCase()) && vistos.add(t.en.toLowerCase())).slice(0, 6);
         return {
             id: "repaso",
             numero: 0,
@@ -373,7 +415,78 @@
         };
     }
 
-    // Lección base por número (1-8) o ID; si no, lección personalizada del usuario
+    // Examen obligatorio de una etapa: 10 preguntas mezcladas de sus lecciones
+    function leccionDeExamen(banco, numeroEtapa) {
+        const etapa = (banco.etapas || []).find((e) => e.numero === numeroEtapa && e.examen);
+        if (!etapa || !window.ShiftlyRespaldo) return null;
+        const lecciones = banco.lecciones.filter((l) => l.etapa === numeroEtapa);
+        const { examen } = etapa;
+        // Es salto solo si el examen todavía está más adelante en la ruta
+        const { progreso } = leerProgresoUsuario(banco);
+        const actual = leccionActual(ordenDeLecciones(banco, progreso), progreso.completadas);
+        const salto = MODO_SALTO && !progreso.completadas.includes(examen.id) && !(actual && actual.id === examen.id);
+        const aprobar = salto ? Number(examen.aprobarSalto) || 80 : examen.aprobar;
+        const siguienteEtapa = (banco.etapas || []).find((e) => e.numero === numeroEtapa + 1);
+        const armar = () => window.ShiftlyRespaldo.crearExamen(lecciones, { cantidad: examen.preguntas });
+        const ejercicios = armar();
+        if (!ejercicios.length) return null;
+        const terminos = barajar(lecciones.flatMap((l) => terminosDe(l))).slice(0, 8);
+        return {
+            id: examen.id,
+            numero: 0,
+            titulo: examen.titulo,
+            xp: examen.xp,
+            nivel: etapa.nivel,
+            etapa: etapa.numero,
+            objetivo: etapa.practica || "",
+            textoFuente: etapa.textoFuente || "",
+            consejo: (salto
+                ? `Examen para saltar a la Etapa ${siguienteEtapa ? siguienteEtapa.numero : etapa.numero + 1}: evalúa el nivel ${etapa.nivel}. `
+                : `Examen obligatorio de la Etapa ${etapa.numero} (${etapa.nivel}). `)
+                + `Cuentan las respuestas correctas al primer intento: necesitas ${aprobar}% para aprobar. ${window.ShiftlyRespaldo.CONSEJOS[etapa.nivel] || ""}`.trim(),
+            terminos,
+            ejercicios,
+            armar,
+            examen: true,
+            salto,
+            siguienteEtapa: siguienteEtapa || null,
+            aprobar,
+            preguntas: ejercicios.length,
+            desde: etapa.desde,
+            hasta: etapa.hasta,
+            personalizada: false,
+            etiqueta: salto ? "Examen para saltar" : "Examen de etapa"
+        };
+    }
+
+    // El catálogo manda: orden, título, XP, nivel y etapa de cada lección.
+    // Las lecciones con ejercicios escritos a mano los conservan; el resto
+    // usa los de respaldo (ejercicios-respaldo.js), armados con sus frases.
+    function completarConCatalogo(banco) {
+        const carrera = (window.SHIFTLY_CATALOGO || []).find((c) => c.slug === banco.slug);
+        if (!carrera) return;
+        const etapas = Array.isArray(carrera.etapas) ? carrera.etapas : [];
+        banco.etapas = etapas;
+        banco.lecciones = carrera.lecciones.map((l) => {
+            const etapa = etapas.find((e) => e.numero === l.etapa) || {};
+            const escrita = banco.lecciones.find((b) => b.id === l.id);
+            if (escrita) {
+                return {
+                    ...escrita,
+                    numero: l.numero,
+                    titulo: l.titulo,
+                    xp: l.xp,
+                    nivel: l.nivel,
+                    etapa: l.etapa,
+                    objetivo: etapa.practica || "",
+                    textoFuente: etapa.textoFuente || ""
+                };
+            }
+            return window.ShiftlyRespaldo ? window.ShiftlyRespaldo.crearLeccion(l, etapa) : null;
+        }).filter(Boolean);
+    }
+
+    // Lección base por número (1, 2, …) o ID; si no, lección personalizada del usuario
     function resolverLeccion(banco) {
         const numero = Number(LECCION_PARAM);
         const base = banco.lecciones.find((l) =>
@@ -462,12 +575,40 @@
         pintarCabecera() {
             const { ui, banco, leccion } = this;
             document.title = `Shiftly | ${banco.nombre} · ${leccion.titulo}`;
-            ui.badge.innerHTML = `<i class="bi ${escaparHTML(banco.icono || "bi-mortarboard-fill")}"></i> ${escaparHTML(banco.nombre)} · ${escaparHTML(leccion.etiqueta)}: ${escaparHTML(leccion.titulo)}`;
+            ui.badge.innerHTML = leccion.examen
+                ? `<i class="bi ${leccion.salto ? "bi-skip-forward-fill" : "bi-patch-check-fill"}"></i> ${escaparHTML(banco.nombre)} · ${escaparHTML(leccion.titulo)} · ${leccion.salto ? "Para saltar" : "Obligatorio"}`
+                : `<i class="bi ${escaparHTML(banco.icono || "bi-mortarboard-fill")}"></i> ${escaparHTML(banco.nombre)} · ${escaparHTML(leccion.etiqueta)}: ${escaparHTML(leccion.titulo)}`;
             ui.titulo.textContent = leccion.titulo;
             ui.descripcion.textContent = leccion.repaso
                 ? `Vuelve a resolver ${leccion.ejercicios.length} ejercicio${leccion.ejercicios.length === 1 ? "" : "s"} que fallaste. Si aciertas a la primera, sale de tu lista de errores.`
-                : `Completa los ${Math.min(leccion.ejercicios.length, 5)} retos para ganar +${leccion.xp} XP y desbloquear la siguiente lección de tu ruta.`;
+                : leccion.salto
+                    ? `Responde ${leccion.preguntas} preguntas de las lecciones ${leccion.desde} a ${leccion.hasta}. Con ${leccion.aprobar}% de aciertos a la primera saltas a la Etapa ${leccion.siguienteEtapa ? leccion.siguienteEtapa.numero : ""}: las lecciones anteriores se marcan como completadas y ganas su XP.`
+                : leccion.examen
+                    ? `Responde ${leccion.preguntas} preguntas de las lecciones ${leccion.desde} a ${leccion.hasta}. Con ${leccion.aprobar}% de aciertos a la primera apruebas, ganas +${leccion.xp} XP y desbloqueas la siguiente etapa.`
+                    : `Completa los ${Math.min(leccion.ejercicios.length, 5)} retos para ganar +${leccion.xp} XP y desbloquear la siguiente lección de tu ruta.`;
             ui.consejo.textContent = leccion.consejo || "";
+
+            // Nivel MCER y fuentes abiertas: vienen del catálogo (tools/generar-rutas)
+            const info = this.infoDelCatalogo();
+            if (info && info.nivel && !leccion.repaso) {
+                const etapa = info.etapa ? ` · Etapa ${Number(info.etapa)}` : "";
+                ui.badge.insertAdjacentHTML("beforeend",
+                    ` <span class="badge rounded-pill bg-light text-dark ms-1" title="Nivel MCER orientativo">${escaparHTML(info.nivel)}${etapa}</span>`);
+            }
+            const fuentes = info && !leccion.repaso && Array.isArray(info.fuentes) ? info.fuentes : [];
+            const bloque = $("fuentesLeccion");
+            if (bloque) {
+                bloque.classList.toggle("d-none", fuentes.length === 0);
+                $("listaFuentesLeccion").innerHTML = fuentes.map((f) => `
+                    <li><a href="${escaparHTML(f.url)}" target="_blank" rel="noopener noreferrer">${escaparHTML(f.titulo)}</a>
+                        <span class="text-muted">· ${escaparHTML(f.autor)} · ${escaparHTML(f.licencia)}</span></li>`).join("");
+            }
+        }
+
+        infoDelCatalogo() {
+            if (this.leccion.examen) return { nivel: this.leccion.nivel, etapa: this.leccion.etapa, fuentes: [] };
+            const carrera = (window.SHIFTLY_CATALOGO || []).find((c) => c.slug === this.banco.slug);
+            return carrera ? carrera.lecciones.find((l) => l.id === this.leccion.id) || null : null;
         }
 
         pintarPalabrasClave() {
@@ -550,7 +691,8 @@
 
         actualizarBotonIA() {
             // En el repaso se practican los errores guardados, no retos nuevos
-            const disponible = Boolean(window.ServicioIA && window.ServicioIA.tieneApiKey()) && !this.leccion.repaso;
+            // En el examen tampoco: se evalúa lo que se practicó en la etapa
+            const disponible = Boolean(window.ServicioIA && window.ServicioIA.tieneApiKey()) && !this.leccion.repaso && !this.leccion.examen;
             $("btnGenerarIA").classList.toggle("d-none", !disponible);
         }
 
@@ -559,6 +701,8 @@
             fuente.className = `fuente-badge ${this.fuente}`;
             fuente.innerHTML = this.fuente === "ia"
                 ? '<i class="bi bi-stars"></i> Reto generado con ChatGPT'
+                : this.leccion.examen
+                    ? `<i class="bi bi-patch-check-fill"></i> ${this.leccion.salto ? "Examen para saltar" : "Examen"} · ${this.ejercicios.length} preguntas · apruebas con ${this.leccion.aprobar}%`
                 : this.leccion.repaso
                     ? `<i class="bi bi-arrow-repeat"></i> Repaso · ${this.ejercicios.length} de ${this.leccion.totalErrores} errores`
                     : `<i class="bi bi-hdd-stack-fill"></i> Banco local · ${this.leccion.personalizada ? "práctica general" : `${this.ejercicios.length} retos de la lección`}`;
@@ -576,7 +720,9 @@
 
         // ---------------- Carga de ejercicios ----------------
         cargarEjercicios(lista, fuente) {
-            this.ejercicios = lista.slice(0, 5);
+            // Lección: 5 retos · examen de etapa: todas sus preguntas (10)
+            this.ejercicios = lista.slice(0, this.leccion.examen ? lista.length : 5);
+            this.falladas = [];
             this.fuente = fuente;
             this.indice = 0;
             this.resueltos = new Set();
@@ -607,7 +753,10 @@
                     carrera: this.banco.nombre,
                     leccion: this.leccion.titulo,
                     temas: this.leccion.temas,
-                    nivel: obtenerNivel(),
+                    // Nivel MCER de la lección (su etapa); si es personalizada, el del alumno
+                    nivel: this.leccion.nivel || obtenerNivel(),
+                    objetivo: this.leccion.objetivo || "",
+                    textoFuente: this.leccion.textoFuente || "",
                     cantidad: 5
                 });
                 // Si ChatGPT devolvió menos de 5 válidos, se completa con el banco local
@@ -664,7 +813,7 @@
                 : 'Siguiente ejercicio <i class="bi bi-arrow-right ms-1"></i>';
             $("btnComprobar").classList.toggle("d-none", ej.tipo === "emparejar");
             $("btnComprobar").disabled = false;
-            $("btnPista").classList.toggle("d-none", ej.tipo !== "completar");
+            $("btnPista").classList.toggle("d-none", ej.tipo !== "completar" || Boolean(this.leccion.examen));
 
             const zona = $("zonaEjercicio");
             zona.innerHTML = `
@@ -956,7 +1105,9 @@
             this.fallosEnActual++;
             // El primer fallo de cada ejercicio se guarda para el repaso
             if (this.fallosEnActual === 1 && !this.leccion.repaso) {
-                registrarError(this.banco, this.leccion, this.ejercicios[this.indice]);
+                const ej = this.ejercicios[this.indice];
+                registrarError(this.banco, this.leccion, ej);
+                if (ej.origen) this.falladas.push(ej.origen);
             }
             this.racha = 0;
             if (this.vidas > 0) this.vidas--;
@@ -990,6 +1141,10 @@
                 this.finalizarRepaso();
                 return;
             }
+            if (this.leccion.examen) {
+                this.finalizarExamen();
+                return;
+            }
             const total = this.ejercicios.length;
             const resultado = guardarResultado(this.banco, this.leccion, {
                 aciertosPrimerIntento: this.primerIntento,
@@ -1018,10 +1173,7 @@
                 texto = `Esta lección todavía está bloqueada en tu ruta, así que no se marcó como completada. Primero completa «${escaparHTML(resultado.actualAntes ? resultado.actualAntes.titulo : "la lección anterior")}».`;
             }
 
-            const siguienteEsBase = resultado.siguiente && this.banco.lecciones.some((l) => l.id === resultado.siguiente.id);
-            const parametroSiguiente = resultado.siguiente
-                ? (siguienteEsBase ? resultado.siguiente.numero : resultado.siguiente.id)
-                : null;
+            const parametroSiguiente = parametroDe(this.banco, resultado.siguiente);
             const urlSiguiente = parametroSiguiente
                 ? `${this.ui.urlEjercicios}?carrera=${encodeURIComponent(this.banco.slug)}&leccion=${encodeURIComponent(parametroSiguiente)}`
                 : null;
@@ -1068,7 +1220,7 @@
                         </a>
                         ${urlSiguiente && resultado.estado === "nueva" ? `
                         <a href="${escaparHTML(urlSiguiente)}" class="btn btn-3d-purple">
-                            Siguiente lección <i class="bi bi-arrow-right-circle-fill ms-1"></i>
+                            ${resultado.siguiente.examen ? "Presentar examen" : "Siguiente lección"} <i class="bi bi-arrow-right-circle-fill ms-1"></i>
                         </a>` : ""}
                         <button type="button" class="btn btn-3d-ghost" id="btnRepetirLeccion">
                             <i class="bi bi-arrow-repeat me-1"></i> Practicar de nuevo
@@ -1082,6 +1234,145 @@
             this.ui.contador.textContent = "Resultados";
             this.ui.tipoIcono.textContent = "🏆";
             this.ui.tipoNombre.textContent = "Lección terminada";
+        }
+
+        // ---------------- Final del examen de etapa ----------------
+        finalizarExamen() {
+            const { leccion, banco } = this;
+            const total = this.ejercicios.length;
+            const nota = total ? Math.round((this.primerIntento / total) * 100) : 0;
+            const aprobado = nota >= leccion.aprobar;
+            const resultado = guardarResultado(banco, leccion, {
+                aciertosPrimerIntento: this.primerIntento,
+                total,
+                vidas: this.vidas,
+                fuente: "local",
+                duracionSeg: Math.round((Date.now() - this.inicio) / 1000),
+                aprobado
+            });
+            const xp = resultado.estado === "nueva" ? leccion.xp
+                : resultado.estado === "salto" ? resultado.saltadas.reduce((t, l) => t + (Number(l.xp) || 0), 0)
+                : 0;
+            registrarActividadDiaria(xp);
+            this.ui.xp.textContent = xp; // si no aprueba, no gana XP
+
+            const nombreRuta = `Ruta de ${banco.nombre}`;
+            const etapas = banco.etapas || [];
+            const siguienteEtapa = etapas.find((e) => e.numero === leccion.etapa + 1);
+            const urlLeccion = (param) => `${this.ui.urlEjercicios}?carrera=${encodeURIComponent(banco.slug)}&leccion=${encodeURIComponent(param)}`;
+
+            let icono = "bi-patch-check-fill";
+            let titulo;
+            let texto;
+            if (resultado.estado === "bloqueada") {
+                icono = "bi-lock-fill";
+                titulo = "Examen todavía bloqueado";
+                texto = `Obtuviste ${nota}%, pero el examen aún no está disponible en tu ruta. Primero completa «${escaparHTML(resultado.actualAntes ? resultado.actualAntes.titulo : "la lección anterior")}».`;
+            } else if (leccion.salto && !aprobado) {
+                icono = "bi-arrow-repeat";
+                titulo = "Todavía no puedes saltar";
+                texto = `Obtuviste <strong>${nota}%</strong> (${this.primerIntento} de ${total} a la primera) y para saltar necesitas <strong>${leccion.aprobar}%</strong>. `
+                    + "Sigue con tus lecciones en orden o inténtalo de nuevo con preguntas distintas.";
+            } else if (resultado.estado === "salto") {
+                const lecciones = resultado.saltadas.filter((l) => !l.examen).length;
+                icono = "bi-skip-forward-fill";
+                titulo = siguienteEtapa ? `¡Saltaste a la Etapa ${siguienteEtapa.numero}!` : "¡Saltaste al final del curso!";
+                texto = `Aprobaste con <strong>${nota}%</strong>: se marcaron como completadas <strong>${lecciones} lecciones</strong> `
+                    + `y los exámenes hasta el nivel ${escaparHTML(leccion.nivel)}. Ganaste <strong>+${xp} XP</strong>.`
+                    + (siguienteEtapa ? ` Continúas en la Etapa ${siguienteEtapa.numero} (${escaparHTML(siguienteEtapa.nivel)}).` : "");
+            } else if (!aprobado) {
+                icono = "bi-arrow-repeat";
+                titulo = "Aún no apruebas";
+                texto = `Obtuviste <strong>${nota}%</strong> (${this.primerIntento} de ${total} a la primera) y necesitas <strong>${leccion.aprobar}%</strong>. `
+                    + "Repasa las lecciones de abajo y vuelve a intentarlo: cada intento trae preguntas distintas.";
+            } else if (resultado.estado === "repaso") {
+                titulo = "¡Examen aprobado otra vez!";
+                texto = `Obtuviste <strong>${nota}%</strong>. Ya lo habías aprobado, así que tu XP no cambió.`;
+            } else {
+                titulo = siguienteEtapa ? `¡Etapa ${escaparHTML(leccion.nivel)} completada!` : `¡Curso de ${escaparHTML(banco.nombre)} completado!`;
+                texto = `Aprobaste con <strong>${nota}%</strong> y ganaste <strong>+${leccion.xp} XP</strong> y la insignia <strong>${escaparHTML(leccion.nivel)}</strong>. `
+                    + (siguienteEtapa
+                        ? `Se desbloquearon las lecciones de la Etapa ${siguienteEtapa.numero} (${escaparHTML(siguienteEtapa.nivel)}): de la ${siguienteEtapa.desde} a la ${siguienteEtapa.hasta}.`
+                        : "Aprobaste el examen final: dominaste las 5 etapas de la ruta.");
+            }
+
+            // Lecciones de las preguntas falladas (sin repetir), para repasar
+            const vistas = new Set();
+            const repasar = this.falladas.filter((o) => !vistas.has(o.id) && vistas.add(o.id));
+            const listaRepaso = !aprobado && repasar.length ? `
+                <div class="text-start mx-auto mb-4 p-3 rounded-4" style="max-width: 520px; background-color: var(--purple-light);">
+                    <p class="fw-bold small mb-2" style="color: var(--purple-dark);"><i class="bi bi-journal-text me-1"></i> Lecciones para repasar</p>
+                    <ul class="small mb-0 ps-3">
+                        ${repasar.map((o) => `<li><a href="${escaparHTML(urlLeccion(o.numero))}">Lección ${Number(o.numero)}: ${escaparHTML(o.titulo)}</a></li>`).join("")}
+                    </ul>
+                    <p class="small text-muted mb-0 mt-2">Las preguntas que fallaste ya están en tu lista de «Repasar mis errores».</p>
+                </div>` : "";
+
+            const parametroSiguiente = aprobado && ["nueva", "salto"].includes(resultado.estado) ? parametroDe(banco, resultado.siguiente) : null;
+            const color = aprobado ? "var(--green-soft)" : "var(--orange-light)";
+
+            $("zonaEjercicio").classList.add("d-none");
+            $("accionesLeccion").classList.add("d-none");
+            this.mostrarFeedback(null);
+            this.avisoIA(null);
+
+            const resumen = $("resumenLeccion");
+            resumen.classList.remove("d-none");
+            resumen.innerHTML = `
+                <div class="text-center py-3">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 90px; height: 90px; background: ${aprobado ? "linear-gradient(135deg, #22C55E, #16A34A)" : "linear-gradient(135deg, var(--orange-bright), #FF9642)"}; color: var(--white); font-size: 2.8rem; box-shadow: 0 8px 20px rgba(0,0,0,0.18);">
+                        <i class="bi ${icono}"></i>
+                    </div>
+                    <h2 class="display-6 fw-extrabold mb-2" style="color: var(--purple-dark);" id="tituloResultadoExamen" tabindex="-1">${titulo}</h2>
+                    <p class="text-muted mb-4 mx-auto" style="max-width: 520px;" role="status">${texto}</p>
+
+                    <div class="row g-3 justify-content-center mb-4 mx-auto" style="max-width: 480px;">
+                        <div class="col-4">
+                            <div class="p-3 rounded-4" style="background-color: ${color};">
+                                <div class="fw-extrabold fs-4 ${aprobado ? "text-success" : ""}" style="${aprobado ? "" : "color: #C2410C;"}">${nota}%</div>
+                                <div class="small fw-bold text-muted">Calificación</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 rounded-4" style="background-color: var(--orange-light);">
+                                <div class="fw-extrabold fs-4" style="color: #C2410C;">${this.primerIntento}/${total}</div>
+                                <div class="small fw-bold text-muted">A la primera</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 rounded-4" style="background-color: var(--purple-soft);">
+                                <div class="fw-extrabold fs-4" style="color: var(--purple-main);">+${xp}</div>
+                                <div class="small fw-bold text-muted">XP ganados</div>
+                            </div>
+                        </div>
+                    </div>
+                    ${listaRepaso}
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        ${parametroSiguiente ? `
+                        <a href="${escaparHTML(urlLeccion(parametroSiguiente))}" class="btn btn-3d-purple">
+                            ${resultado.siguiente && resultado.siguiente.examen ? "Presentar examen" : `Empezar la Etapa ${siguienteEtapa ? siguienteEtapa.numero : ""}`} <i class="bi bi-arrow-right-circle-fill ms-1"></i>
+                        </a>` : ""}
+                        ${!aprobado ? `
+                        <button type="button" class="btn btn-3d-orange" id="btnRepetirExamen">
+                            <i class="bi bi-arrow-repeat me-1"></i> Intentar de nuevo
+                        </button>` : ""}
+                        <a href="${escaparHTML(this.urlRuta)}" class="btn ${aprobado ? "btn-3d-orange" : "btn-3d-ghost"}">
+                            <i class="bi bi-diagram-3-fill me-1"></i> Volver a ${escaparHTML(nombreRuta)}
+                        </a>
+                    </div>
+                </div>`;
+
+            const repetir = $("btnRepetirExamen");
+            if (repetir) {
+                repetir.addEventListener("click", () => {
+                    this.leccion.ejercicios = this.leccion.armar();
+                    this.cargarEjercicios(this.leccion.ejercicios, "local");
+                });
+            }
+            $("tituloResultadoExamen").focus({ preventScroll: false });
+            this.ui.contador.textContent = "Resultados";
+            this.ui.tipoIcono.textContent = aprobado ? "🏅" : "📝";
+            this.ui.tipoNombre.textContent = "Examen terminado";
         }
 
         // ---------------- Final del repaso de errores ----------------

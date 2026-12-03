@@ -17,7 +17,89 @@ document.addEventListener("DOMContentLoaded", () => {
         "slug": "gastronomia",
         "nombre": "Gastronomía",
         "icono": "bi-cup-hot",
-        "ejercicios": true
+        "ejercicios": true,
+        "etapas": [
+            {
+                "numero": 1,
+                "nivel": "A1",
+                "practica": "Presentarse, 15–20 palabras clave esenciales del área.",
+                "textoFuente": "Simple English Wikipedia, MedlinePlus Easy-to-Read, glosarios iniciales",
+                "desde": 1,
+                "hasta": 6,
+                "examen": {
+                    "id": "gastronomia-examen-1",
+                    "titulo": "Examen de etapa A1",
+                    "xp": 20,
+                    "preguntas": 10,
+                    "aprobar": 70,
+                    "aprobarSalto": 80
+                }
+            },
+            {
+                "numero": 2,
+                "nivel": "A2",
+                "practica": "Frases cortas, presente simple, instrucciones paso a paso.",
+                "textoFuente": "Recetas simples, guías rápidas, glosarios básicos",
+                "desde": 7,
+                "hasta": 18,
+                "examen": {
+                    "id": "gastronomia-examen-2",
+                    "titulo": "Examen de etapa A2",
+                    "xp": 30,
+                    "preguntas": 10,
+                    "aprobar": 70,
+                    "aprobarSalto": 80
+                }
+            },
+            {
+                "numero": 3,
+                "nivel": "B1",
+                "practica": "Explicar un proceso, tiempo pasado, verbos modales (must / should).",
+                "textoFuente": "Secciones introductorias de OpenStax, MDN y manuales operativos",
+                "desde": 19,
+                "hasta": 31,
+                "examen": {
+                    "id": "gastronomia-examen-3",
+                    "titulo": "Examen de etapa B1",
+                    "xp": 40,
+                    "preguntas": 10,
+                    "aprobar": 70,
+                    "aprobarSalto": 80
+                }
+            },
+            {
+                "numero": 4,
+                "nivel": "B2",
+                "practica": "Condicionales, voz pasiva, reportar problemas e incidencias.",
+                "textoFuente": "Documentación técnica oficial, guías clínicas, especificaciones",
+                "desde": 32,
+                "hasta": 38,
+                "examen": {
+                    "id": "gastronomia-examen-4",
+                    "titulo": "Examen de etapa B2",
+                    "xp": 50,
+                    "preguntas": 10,
+                    "aprobar": 70,
+                    "aprobarSalto": 80
+                }
+            },
+            {
+                "numero": 5,
+                "nivel": "C1",
+                "practica": "Matices profesionales, lenguaje formal, debatir y argumentar.",
+                "textoFuente": "Textos completos de libros, leyes, normas internacionales y artículos especializados",
+                "desde": 39,
+                "hasta": 50,
+                "examen": {
+                    "id": "gastronomia-examen-5",
+                    "titulo": "Examen final C1",
+                    "xp": 100,
+                    "preguntas": 10,
+                    "aprobar": 70,
+                    "aprobarSalto": 80
+                }
+            }
+        ]
     };
 
     // Formas SVG propias de la carrera (viewBox 0 0 120 92).
@@ -60,126 +142,912 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    const ICONOS = ["bi-people", "bi-basket", "bi-cup-hot", "bi-egg-fried", "bi-basket2", "bi-shield-check", "bi-egg", "bi-bell-fill", "bi-fire"];
+    const ICONOS = ["bi-people", "bi-tools", "bi-apple", "bi-house", "bi-speedometer", "bi-emoji-smile", "bi-basket", "bi-fire", "bi-cup-hot", "bi-journal-text", "bi-egg", "bi-water", "bi-basket3", "bi-cake2", "bi-cup", "bi-droplet", "bi-pencil-square", "bi-clock", "bi-egg-fried", "bi-scissors", "bi-flower1", "bi-basket2", "bi-star", "bi-exclamation-octagon", "bi-calculator", "bi-globe", "bi-truck", "bi-heart", "bi-cup-straw", "bi-wrench", "bi-calendar-check", "bi-chat-square-text", "bi-shield-check", "bi-clipboard-check", "bi-layout-text-window", "bi-balloon", "bi-snow", "bi-person-badge", "bi-palette", "bi-recycle", "bi-briefcase", "bi-star-half", "bi-lightbulb", "bi-people-fill", "bi-bank", "bi-clipboard-data", "bi-trophy", "bi-shop", "bi-bell-fill"];
 
     const LECCIONES_BASE = [
         {
-            "id": "gastronomia-01",
+            "id": "gastronomia-001",
+            "nivel": "A1",
+            "etapa": 1,
             "titulo": "La brigada de cocina",
-            "forma": "gorro",
             "icono": "bi-people",
-            "xp": 10,
-            "descripcion": "Conoce los puestos de la cocina profesional y quién da las órdenes.",
+            "descripcion": "Preséntate y conoce los puestos de la brigada.",
             "vocab": [
                 {
-                    "en": "head chef",
-                    "es": "chef ejecutivo"
+                    "en": "chef",
+                    "es": "chef"
                 },
                 {
-                    "en": "sous chef",
-                    "es": "subchef"
+                    "en": "cook",
+                    "es": "cocinero(a)"
                 },
                 {
-                    "en": "line cook",
-                    "es": "cocinero de línea"
+                    "en": "dishwasher",
+                    "es": "lavaplatos"
+                },
+                {
+                    "en": "waiter",
+                    "es": "mesero"
                 }
-            ]
+            ],
+            "forma": "gorro",
+            "xp": 10
         },
         {
-            "id": "gastronomia-02",
-            "titulo": "Mise en place",
+            "id": "gastronomia-002",
+            "nivel": "A1",
+            "etapa": 1,
+            "titulo": "Utensilios de cocina",
+            "icono": "bi-tools",
+            "descripcion": "Nombra los utensilios básicos de la cocina.",
+            "vocab": [
+                {
+                    "en": "knife",
+                    "es": "cuchillo"
+                },
+                {
+                    "en": "pan",
+                    "es": "sartén"
+                },
+                {
+                    "en": "spoon",
+                    "es": "cuchara"
+                },
+                {
+                    "en": "cutting board",
+                    "es": "tabla de picar"
+                }
+            ],
+            "forma": "olla",
+            "xp": 10
+        },
+        {
+            "id": "gastronomia-003",
+            "nivel": "A1",
+            "etapa": 1,
+            "titulo": "Frutas y verduras",
+            "icono": "bi-apple",
+            "descripcion": "Nombra frutas y verduras frescas del mercado.",
+            "vocab": [
+                {
+                    "en": "tomato",
+                    "es": "jitomate"
+                },
+                {
+                    "en": "onion",
+                    "es": "cebolla"
+                },
+                {
+                    "en": "lemon",
+                    "es": "limón"
+                },
+                {
+                    "en": "carrot",
+                    "es": "zanahoria"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 10
+        },
+        {
+            "id": "gastronomia-004",
+            "nivel": "A1",
+            "etapa": 1,
+            "titulo": "La cocina y sus áreas",
+            "icono": "bi-house",
+            "descripcion": "Ubica las zonas y equipos de una cocina profesional.",
+            "vocab": [
+                {
+                    "en": "fridge",
+                    "es": "refrigerador"
+                },
+                {
+                    "en": "oven",
+                    "es": "horno"
+                },
+                {
+                    "en": "sink",
+                    "es": "fregadero"
+                },
+                {
+                    "en": "pantry",
+                    "es": "despensa"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 10
+        },
+        {
+            "id": "gastronomia-005",
+            "nivel": "A1",
+            "etapa": 1,
+            "titulo": "Números, pesos y medidas",
+            "icono": "bi-speedometer",
+            "descripcion": "Usa números y medidas para las cantidades.",
+            "vocab": [
+                {
+                    "en": "cup",
+                    "es": "taza"
+                },
+                {
+                    "en": "gram",
+                    "es": "gramo"
+                },
+                {
+                    "en": "liter",
+                    "es": "litro"
+                },
+                {
+                    "en": "teaspoon",
+                    "es": "cucharadita"
+                }
+            ],
             "forma": "plato",
+            "xp": 10
+        },
+        {
+            "id": "gastronomia-006",
+            "nivel": "A1",
+            "etapa": 1,
+            "titulo": "Sabores y texturas",
+            "icono": "bi-emoji-smile",
+            "descripcion": "Describe sabores y texturas básicos.",
+            "vocab": [
+                {
+                    "en": "sweet",
+                    "es": "dulce"
+                },
+                {
+                    "en": "salty",
+                    "es": "salado"
+                },
+                {
+                    "en": "sour",
+                    "es": "ácido"
+                },
+                {
+                    "en": "crunchy",
+                    "es": "crujiente"
+                }
+            ],
+            "forma": "olla",
+            "xp": 10
+        },
+        {
+            "id": "gastronomia-007",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Mise en place",
             "icono": "bi-basket",
-            "xp": 15,
             "descripcion": "Organiza tu estación de trabajo antes del servicio.",
             "vocab": [
+                {
+                    "en": "chop",
+                    "es": "picar"
+                },
                 {
                     "en": "prep list",
                     "es": "lista de preparación"
                 },
                 {
-                    "en": "cutting board",
-                    "es": "tabla de cortar"
-                },
-                {
                     "en": "station",
                     "es": "estación"
+                },
+                {
+                    "en": "peel",
+                    "es": "pelar"
                 }
-            ]
+            ],
+            "forma": "gorro",
+            "xp": 15
         },
         {
-            "id": "gastronomia-03",
-            "titulo": "Caldos y salsas",
+            "id": "gastronomia-008",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Verbos de cocina",
+            "icono": "bi-fire",
+            "descripcion": "Sigue y da instrucciones con verbos de cocina.",
+            "vocab": [
+                {
+                    "en": "boil",
+                    "es": "hervir"
+                },
+                {
+                    "en": "mix",
+                    "es": "mezclar"
+                },
+                {
+                    "en": "fry",
+                    "es": "freír"
+                },
+                {
+                    "en": "bake",
+                    "es": "hornear"
+                }
+            ],
             "forma": "olla",
+            "xp": 15
+        },
+        {
+            "id": "gastronomia-009",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Caldos y salsas",
             "icono": "bi-cup-hot",
-            "xp": 20,
-            "descripcion": "Describe la preparación de fondos, caldos y salsas madre.",
+            "descripcion": "Prepara caldos base y salsas madre.",
             "vocab": [
                 {
                     "en": "stock",
-                    "es": "fondo / caldo"
+                    "es": "caldo"
+                },
+                {
+                    "en": "sauce",
+                    "es": "salsa"
                 },
                 {
                     "en": "simmer",
-                    "es": "hervir a fuego lento"
+                    "es": "cocer a fuego lento"
                 },
                 {
-                    "en": "reduce",
-                    "es": "reducir"
+                    "en": "strain",
+                    "es": "colar"
                 }
-            ]
-        },
-        {
-            "id": "gastronomia-04",
-            "titulo": "Técnicas de cocción",
+            ],
             "forma": "sarten",
-            "icono": "bi-egg-fried",
-            "xp": 20,
-            "descripcion": "Explica técnicas de sartén y control de temperatura.",
-            "vocab": [
-                {
-                    "en": "sauté",
-                    "es": "saltear"
-                },
-                {
-                    "en": "sear",
-                    "es": "sellar"
-                },
-                {
-                    "en": "deglaze",
-                    "es": "desglasar"
-                }
-            ]
+            "xp": 15
         },
         {
-            "id": "gastronomia-05",
-            "titulo": "Ingredientes y despensa",
+            "id": "gastronomia-010",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Seguir una receta",
+            "icono": "bi-journal-text",
+            "descripcion": "Lee una receta y sigue sus pasos en orden.",
+            "vocab": [
+                {
+                    "en": "recipe",
+                    "es": "receta"
+                },
+                {
+                    "en": "ingredients",
+                    "es": "ingredientes"
+                },
+                {
+                    "en": "step",
+                    "es": "paso"
+                },
+                {
+                    "en": "serving",
+                    "es": "porción"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 15
+        },
+        {
+            "id": "gastronomia-011",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Carnes y aves",
+            "icono": "bi-egg",
+            "descripcion": "Identifica cortes de carne y aves.",
+            "vocab": [
+                {
+                    "en": "beef",
+                    "es": "res"
+                },
+                {
+                    "en": "chicken breast",
+                    "es": "pechuga de pollo"
+                },
+                {
+                    "en": "pork",
+                    "es": "cerdo"
+                },
+                {
+                    "en": "lamb",
+                    "es": "cordero"
+                }
+            ],
             "forma": "plato",
-            "icono": "bi-basket2",
-            "xp": 25,
-            "descripcion": "Haz inventario y pide ingredientes a proveedores.",
-            "vocab": [
-                {
-                    "en": "pantry",
-                    "es": "despensa"
-                },
-                {
-                    "en": "fresh produce",
-                    "es": "productos frescos"
-                },
-                {
-                    "en": "spices",
-                    "es": "especias"
-                }
-            ]
+            "xp": 15
         },
         {
-            "id": "gastronomia-06",
-            "titulo": "Seguridad alimentaria",
+            "id": "gastronomia-012",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Pescados y mariscos",
+            "icono": "bi-water",
+            "descripcion": "Reconoce pescados y mariscos frescos.",
+            "vocab": [
+                {
+                    "en": "salmon",
+                    "es": "salmón"
+                },
+                {
+                    "en": "shrimp",
+                    "es": "camarón"
+                },
+                {
+                    "en": "fillet",
+                    "es": "filete"
+                },
+                {
+                    "en": "oyster",
+                    "es": "ostión"
+                }
+            ],
             "forma": "olla",
+            "xp": 15
+        },
+        {
+            "id": "gastronomia-013",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Panadería básica",
+            "icono": "bi-basket3",
+            "descripcion": "Usa el vocabulario básico de la panadería.",
+            "vocab": [
+                {
+                    "en": "dough",
+                    "es": "masa"
+                },
+                {
+                    "en": "flour",
+                    "es": "harina"
+                },
+                {
+                    "en": "yeast",
+                    "es": "levadura"
+                },
+                {
+                    "en": "knead",
+                    "es": "amasar"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 15
+        },
+        {
+            "id": "gastronomia-014",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Postres y repostería",
+            "icono": "bi-cake2",
+            "descripcion": "Prepara y describe postres sencillos.",
+            "vocab": [
+                {
+                    "en": "whisk",
+                    "es": "batir"
+                },
+                {
+                    "en": "cream",
+                    "es": "crema"
+                },
+                {
+                    "en": "chocolate",
+                    "es": "chocolate"
+                },
+                {
+                    "en": "icing",
+                    "es": "betún"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 15
+        },
+        {
+            "id": "gastronomia-015",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Bebidas y café",
+            "icono": "bi-cup",
+            "descripcion": "Prepara y ofrece bebidas calientes y frías.",
+            "vocab": [
+                {
+                    "en": "espresso",
+                    "es": "espresso"
+                },
+                {
+                    "en": "juice",
+                    "es": "jugo"
+                },
+                {
+                    "en": "tea",
+                    "es": "té"
+                },
+                {
+                    "en": "smoothie",
+                    "es": "licuado"
+                }
+            ],
+            "forma": "plato",
+            "xp": 15
+        },
+        {
+            "id": "gastronomia-016",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Limpieza de la cocina",
+            "icono": "bi-droplet",
+            "descripcion": "Sigue la rutina de limpieza y desinfección.",
+            "vocab": [
+                {
+                    "en": "sanitize",
+                    "es": "desinfectar"
+                },
+                {
+                    "en": "apron",
+                    "es": "mandil"
+                },
+                {
+                    "en": "trash",
+                    "es": "basura"
+                },
+                {
+                    "en": "mop",
+                    "es": "trapear"
+                }
+            ],
+            "forma": "olla",
+            "xp": 15
+        },
+        {
+            "id": "gastronomia-017",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Tomar la orden",
+            "icono": "bi-pencil-square",
+            "descripcion": "Toma la orden en sala y la pasa a cocina.",
+            "vocab": [
+                {
+                    "en": "order",
+                    "es": "orden"
+                },
+                {
+                    "en": "menu",
+                    "es": "menú"
+                },
+                {
+                    "en": "table",
+                    "es": "mesa"
+                },
+                {
+                    "en": "bill",
+                    "es": "cuenta"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 15
+        },
+        {
+            "id": "gastronomia-018",
+            "nivel": "A2",
+            "etapa": 2,
+            "titulo": "Horarios y turnos",
+            "icono": "bi-clock",
+            "descripcion": "Habla de turnos, horarios y descansos del equipo.",
+            "vocab": [
+                {
+                    "en": "lunch service",
+                    "es": "servicio de comida"
+                },
+                {
+                    "en": "day off",
+                    "es": "día de descanso"
+                },
+                {
+                    "en": "break",
+                    "es": "descanso"
+                },
+                {
+                    "en": "closing time",
+                    "es": "hora de cierre"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 15
+        },
+        {
+            "id": "gastronomia-019",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Técnicas de cocción",
+            "icono": "bi-egg-fried",
+            "descripcion": "Explica técnicas de cocción y cuándo usarlas.",
+            "vocab": [
+                {
+                    "en": "roast",
+                    "es": "rostizar"
+                },
+                {
+                    "en": "steam",
+                    "es": "cocer al vapor"
+                },
+                {
+                    "en": "grill",
+                    "es": "asar a la parrilla"
+                },
+                {
+                    "en": "braise",
+                    "es": "brasear"
+                }
+            ],
+            "forma": "gorro",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-020",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Cortes con cuchillo",
+            "icono": "bi-scissors",
+            "descripcion": "Describe los cortes clásicos de la cocina.",
+            "vocab": [
+                {
+                    "en": "dice",
+                    "es": "cortar en cubos"
+                },
+                {
+                    "en": "slice",
+                    "es": "rebanar"
+                },
+                {
+                    "en": "julienne",
+                    "es": "juliana"
+                },
+                {
+                    "en": "mince",
+                    "es": "picar finamente"
+                }
+            ],
+            "forma": "olla",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-021",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Especias y hierbas",
+            "icono": "bi-flower1",
+            "descripcion": "Usa especias y hierbas para dar sabor.",
+            "vocab": [
+                {
+                    "en": "cumin",
+                    "es": "comino"
+                },
+                {
+                    "en": "basil",
+                    "es": "albahaca"
+                },
+                {
+                    "en": "pepper",
+                    "es": "pimienta"
+                },
+                {
+                    "en": "oregano",
+                    "es": "orégano"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-022",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Ingredientes y despensa",
+            "icono": "bi-basket2",
+            "descripcion": "Controla el inventario y la rotación de la despensa.",
+            "vocab": [
+                {
+                    "en": "inventory",
+                    "es": "inventario"
+                },
+                {
+                    "en": "supplier",
+                    "es": "proveedor"
+                },
+                {
+                    "en": "expiry date",
+                    "es": "fecha de caducidad"
+                },
+                {
+                    "en": "stock rotation",
+                    "es": "rotación de existencias"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-023",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Cocina mexicana",
+            "icono": "bi-star",
+            "descripcion": "Explica platillos y técnicas de la cocina mexicana.",
+            "vocab": [
+                {
+                    "en": "tortilla",
+                    "es": "tortilla"
+                },
+                {
+                    "en": "chili",
+                    "es": "chile"
+                },
+                {
+                    "en": "corn",
+                    "es": "maíz"
+                },
+                {
+                    "en": "mole",
+                    "es": "mole"
+                }
+            ],
+            "forma": "plato",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-024",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Alergias e intolerancias",
+            "icono": "bi-exclamation-octagon",
+            "descripcion": "Atiende alergias alimentarias con seguridad.",
+            "vocab": [
+                {
+                    "en": "allergy",
+                    "es": "alergia"
+                },
+                {
+                    "en": "gluten",
+                    "es": "gluten"
+                },
+                {
+                    "en": "peanuts",
+                    "es": "cacahuates"
+                },
+                {
+                    "en": "dairy",
+                    "es": "lácteos"
+                }
+            ],
+            "forma": "olla",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-025",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Costos y porciones",
+            "icono": "bi-calculator",
+            "descripcion": "Calcula el costo de un platillo y controla las porciones.",
+            "vocab": [
+                {
+                    "en": "food cost",
+                    "es": "costo de alimentos"
+                },
+                {
+                    "en": "portion",
+                    "es": "porción"
+                },
+                {
+                    "en": "profit",
+                    "es": "ganancia"
+                },
+                {
+                    "en": "waste",
+                    "es": "merma"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-026",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Cocina internacional",
+            "icono": "bi-globe",
+            "descripcion": "Describe platillos famosos de otros países.",
+            "vocab": [
+                {
+                    "en": "pasta",
+                    "es": "pasta"
+                },
+                {
+                    "en": "sushi",
+                    "es": "sushi"
+                },
+                {
+                    "en": "curry",
+                    "es": "curry"
+                },
+                {
+                    "en": "paella",
+                    "es": "paella"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-027",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Recibir mercancía",
+            "icono": "bi-truck",
+            "descripcion": "Revisa entregas y reporta faltantes al proveedor.",
+            "vocab": [
+                {
+                    "en": "delivery",
+                    "es": "entrega"
+                },
+                {
+                    "en": "invoice",
+                    "es": "factura"
+                },
+                {
+                    "en": "damaged",
+                    "es": "dañado"
+                },
+                {
+                    "en": "shortage",
+                    "es": "faltante"
+                }
+            ],
+            "forma": "plato",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-028",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Cocina saludable",
+            "icono": "bi-heart",
+            "descripcion": "Adapta platillos a dietas saludables.",
+            "vocab": [
+                {
+                    "en": "vegan",
+                    "es": "vegano"
+                },
+                {
+                    "en": "low-fat",
+                    "es": "bajo en grasa"
+                },
+                {
+                    "en": "whole grain",
+                    "es": "grano entero"
+                },
+                {
+                    "en": "protein",
+                    "es": "proteína"
+                }
+            ],
+            "forma": "olla",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-029",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Vinos y maridaje",
+            "icono": "bi-cup-straw",
+            "descripcion": "Recomienda vinos y bebidas para cada platillo.",
+            "vocab": [
+                {
+                    "en": "pairing",
+                    "es": "maridaje"
+                },
+                {
+                    "en": "red wine",
+                    "es": "vino tinto"
+                },
+                {
+                    "en": "sommelier",
+                    "es": "sumiller"
+                },
+                {
+                    "en": "dry",
+                    "es": "seco"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-030",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Equipos y mantenimiento",
+            "icono": "bi-wrench",
+            "descripcion": "Reporta fallas en los equipos de cocina.",
+            "vocab": [
+                {
+                    "en": "freezer",
+                    "es": "congelador"
+                },
+                {
+                    "en": "blender",
+                    "es": "licuadora"
+                },
+                {
+                    "en": "repair",
+                    "es": "reparación"
+                },
+                {
+                    "en": "broken",
+                    "es": "descompuesto"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-031",
+            "nivel": "B1",
+            "etapa": 3,
+            "titulo": "Reservaciones y recepción",
+            "icono": "bi-calendar-check",
+            "descripcion": "Atiende reservaciones por teléfono y en la entrada.",
+            "vocab": [
+                {
+                    "en": "reservation",
+                    "es": "reservación"
+                },
+                {
+                    "en": "host",
+                    "es": "anfitrión"
+                },
+                {
+                    "en": "guest",
+                    "es": "invitado"
+                },
+                {
+                    "en": "waiting list",
+                    "es": "lista de espera"
+                }
+            ],
+            "forma": "plato",
+            "xp": 20
+        },
+        {
+            "id": "gastronomia-032",
+            "nivel": "B2",
+            "etapa": 4,
+            "titulo": "Quejas de clientes",
+            "icono": "bi-chat-square-text",
+            "descripcion": "Atiende quejas con cortesía y ofrece soluciones.",
+            "vocab": [
+                {
+                    "en": "complaint",
+                    "es": "queja"
+                },
+                {
+                    "en": "refund",
+                    "es": "reembolso"
+                },
+                {
+                    "en": "apologize",
+                    "es": "disculparse"
+                },
+                {
+                    "en": "compensation",
+                    "es": "compensación"
+                }
+            ],
+            "forma": "gorro",
+            "xp": 25
+        },
+        {
+            "id": "gastronomia-033",
+            "nivel": "B2",
+            "etapa": 4,
+            "titulo": "Seguridad alimentaria",
             "icono": "bi-shield-check",
-            "xp": 25,
-            "descripcion": "Aplica normas de higiene y evita la contaminación cruzada.",
+            "descripcion": "Aplica las normas de higiene y temperatura de los alimentos.",
             "vocab": [
                 {
                     "en": "cross-contamination",
@@ -190,18 +1058,164 @@ document.addEventListener("DOMContentLoaded", () => {
                     "es": "inocuidad alimentaria"
                 },
                 {
-                    "en": "expiration date",
-                    "es": "fecha de caducidad"
+                    "en": "thermometer",
+                    "es": "termómetro"
+                },
+                {
+                    "en": "hairnet",
+                    "es": "cofia"
                 }
-            ]
+            ],
+            "forma": "olla",
+            "xp": 25
         },
         {
-            "id": "gastronomia-07",
-            "titulo": "Emplatado",
+            "id": "gastronomia-034",
+            "nivel": "B2",
+            "etapa": 4,
+            "titulo": "Sistema HACCP",
+            "icono": "bi-clipboard-check",
+            "descripcion": "Explica puntos críticos de control y registros.",
+            "vocab": [
+                {
+                    "en": "critical control point",
+                    "es": "punto crítico de control"
+                },
+                {
+                    "en": "log",
+                    "es": "bitácora"
+                },
+                {
+                    "en": "corrective action",
+                    "es": "acción correctiva"
+                },
+                {
+                    "en": "hazard",
+                    "es": "peligro"
+                }
+            ],
             "forma": "sarten",
+            "xp": 25
+        },
+        {
+            "id": "gastronomia-035",
+            "nivel": "B2",
+            "etapa": 4,
+            "titulo": "Diseño de menú",
+            "icono": "bi-layout-text-window",
+            "descripcion": "Diseña un menú equilibrado y atractivo.",
+            "vocab": [
+                {
+                    "en": "seasonal",
+                    "es": "de temporada"
+                },
+                {
+                    "en": "starter",
+                    "es": "entrada"
+                },
+                {
+                    "en": "main course",
+                    "es": "plato fuerte"
+                },
+                {
+                    "en": "tasting menu",
+                    "es": "menú degustación"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 25
+        },
+        {
+            "id": "gastronomia-036",
+            "nivel": "B2",
+            "etapa": 4,
+            "titulo": "Eventos y banquetes",
+            "icono": "bi-balloon",
+            "descripcion": "Coordina eventos, banquetes y servicios de catering.",
+            "vocab": [
+                {
+                    "en": "catering",
+                    "es": "servicio de banquetes"
+                },
+                {
+                    "en": "buffet",
+                    "es": "bufé"
+                },
+                {
+                    "en": "headcount",
+                    "es": "número de invitados"
+                },
+                {
+                    "en": "venue",
+                    "es": "sede"
+                }
+            ],
+            "forma": "plato",
+            "xp": 25
+        },
+        {
+            "id": "gastronomia-037",
+            "nivel": "B2",
+            "etapa": 4,
+            "titulo": "Conservación de alimentos",
+            "icono": "bi-snow",
+            "descripcion": "Explica métodos para conservar los alimentos.",
+            "vocab": [
+                {
+                    "en": "vacuum-sealed",
+                    "es": "empacado al vacío"
+                },
+                {
+                    "en": "thaw",
+                    "es": "descongelar"
+                },
+                {
+                    "en": "shelf life",
+                    "es": "vida útil"
+                },
+                {
+                    "en": "pickle",
+                    "es": "encurtir"
+                }
+            ],
+            "forma": "olla",
+            "xp": 25
+        },
+        {
+            "id": "gastronomia-038",
+            "nivel": "B2",
+            "etapa": 4,
+            "titulo": "Liderar la cocina",
+            "icono": "bi-person-badge",
+            "descripcion": "Asigna tareas y da retroalimentación a la brigada.",
+            "vocab": [
+                {
+                    "en": "sous chef",
+                    "es": "subchef"
+                },
+                {
+                    "en": "feedback",
+                    "es": "retroalimentación"
+                },
+                {
+                    "en": "delegate",
+                    "es": "delegar"
+                },
+                {
+                    "en": "training",
+                    "es": "capacitación"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 25
+        },
+        {
+            "id": "gastronomia-039",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Emplatado",
             "icono": "bi-egg",
-            "xp": 30,
-            "descripcion": "Describe la presentación de un platillo antes de servirlo.",
+            "descripcion": "Presenta un plato con técnica y criterio estético.",
             "vocab": [
                 {
                     "en": "plating",
@@ -209,35 +1223,327 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
                 {
                     "en": "garnish",
-                    "es": "guarnición / decoración"
+                    "es": "guarnición"
                 },
                 {
-                    "en": "portion",
-                    "es": "porción"
+                    "en": "drizzle",
+                    "es": "rociar"
+                },
+                {
+                    "en": "negative space",
+                    "es": "espacio vacío"
                 }
-            ]
+            ],
+            "forma": "gorro",
+            "xp": 30
         },
         {
-            "id": "gastronomia-08",
-            "titulo": "Servicio al cliente",
-            "forma": "cloche",
-            "icono": "bi-bell-fill",
-            "xp": 50,
-            "descripcion": "El platillo final: comunica pedidos entre cocina y sala.",
+            "id": "gastronomia-040",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Cocina de autor",
+            "icono": "bi-palette",
+            "descripcion": "Defiende tu propuesta culinaria y tu identidad como chef.",
             "vocab": [
                 {
-                    "en": "order up!",
-                    "es": "¡orden lista!"
+                    "en": "signature dish",
+                    "es": "platillo insignia"
                 },
                 {
-                    "en": "table service",
-                    "es": "servicio a la mesa"
+                    "en": "fusion",
+                    "es": "fusión"
                 },
                 {
-                    "en": "the check, please",
-                    "es": "la cuenta, por favor"
+                    "en": "terroir",
+                    "es": "terruño"
+                },
+                {
+                    "en": "concept",
+                    "es": "concepto"
                 }
-            ]
+            ],
+            "forma": "olla",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-041",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Gastronomía sostenible",
+            "icono": "bi-recycle",
+            "descripcion": "Debate prácticas sostenibles en la cocina profesional.",
+            "vocab": [
+                {
+                    "en": "sustainable",
+                    "es": "sostenible"
+                },
+                {
+                    "en": "food waste",
+                    "es": "desperdicio de alimentos"
+                },
+                {
+                    "en": "locally sourced",
+                    "es": "de origen local"
+                },
+                {
+                    "en": "compost",
+                    "es": "composta"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-042",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Gestión de restaurante",
+            "icono": "bi-briefcase",
+            "descripcion": "Analiza la rentabilidad y la operación de un restaurante.",
+            "vocab": [
+                {
+                    "en": "revenue",
+                    "es": "ingresos"
+                },
+                {
+                    "en": "overhead",
+                    "es": "gastos fijos"
+                },
+                {
+                    "en": "margin",
+                    "es": "margen"
+                },
+                {
+                    "en": "forecast",
+                    "es": "pronóstico"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-043",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Crítica gastronómica",
+            "icono": "bi-star-half",
+            "descripcion": "Responde a reseñas y críticas con profesionalismo.",
+            "vocab": [
+                {
+                    "en": "review",
+                    "es": "reseña"
+                },
+                {
+                    "en": "critic",
+                    "es": "crítico(a)"
+                },
+                {
+                    "en": "rating",
+                    "es": "calificación"
+                },
+                {
+                    "en": "reputation",
+                    "es": "reputación"
+                }
+            ],
+            "forma": "plato",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-044",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Innovación y técnicas modernas",
+            "icono": "bi-lightbulb",
+            "descripcion": "Discute técnicas de vanguardia y su aplicación.",
+            "vocab": [
+                {
+                    "en": "sous vide",
+                    "es": "al vacío a baja temperatura"
+                },
+                {
+                    "en": "foam",
+                    "es": "espuma"
+                },
+                {
+                    "en": "fermentation",
+                    "es": "fermentación"
+                },
+                {
+                    "en": "gel",
+                    "es": "gel"
+                }
+            ],
+            "forma": "olla",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-045",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Negociar con proveedores",
+            "icono": "bi-people-fill",
+            "descripcion": "Negocia precios, calidad y condiciones con proveedores.",
+            "vocab": [
+                {
+                    "en": "negotiate",
+                    "es": "negociar"
+                },
+                {
+                    "en": "contract",
+                    "es": "contrato"
+                },
+                {
+                    "en": "bulk",
+                    "es": "al mayoreo"
+                },
+                {
+                    "en": "lead time",
+                    "es": "tiempo de entrega"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-046",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Gastronomía y cultura",
+            "icono": "bi-bank",
+            "descripcion": "Analiza la cocina como patrimonio cultural.",
+            "vocab": [
+                {
+                    "en": "heritage",
+                    "es": "patrimonio"
+                },
+                {
+                    "en": "tradition",
+                    "es": "tradición"
+                },
+                {
+                    "en": "authenticity",
+                    "es": "autenticidad"
+                },
+                {
+                    "en": "ritual",
+                    "es": "ritual"
+                }
+            ],
+            "forma": "cloche",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-047",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Consultoría gastronómica",
+            "icono": "bi-clipboard-data",
+            "descripcion": "Presenta recomendaciones para mejorar un negocio de alimentos.",
+            "vocab": [
+                {
+                    "en": "benchmark",
+                    "es": "punto de referencia"
+                },
+                {
+                    "en": "streamline",
+                    "es": "simplificar"
+                },
+                {
+                    "en": "bottleneck",
+                    "es": "cuello de botella"
+                },
+                {
+                    "en": "workflow",
+                    "es": "flujo de trabajo"
+                }
+            ],
+            "forma": "plato",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-048",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Concursos culinarios",
+            "icono": "bi-trophy",
+            "descripcion": "Prepárate para concursos y presenta tu propuesta al jurado.",
+            "vocab": [
+                {
+                    "en": "judge",
+                    "es": "juez"
+                },
+                {
+                    "en": "competition",
+                    "es": "concurso"
+                },
+                {
+                    "en": "presentation",
+                    "es": "presentación"
+                },
+                {
+                    "en": "criteria",
+                    "es": "criterios"
+                }
+            ],
+            "forma": "olla",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-049",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Abrir tu propio restaurante",
+            "icono": "bi-shop",
+            "descripcion": "Expón un plan de negocio para un restaurante nuevo.",
+            "vocab": [
+                {
+                    "en": "business plan",
+                    "es": "plan de negocio"
+                },
+                {
+                    "en": "investor",
+                    "es": "inversionista"
+                },
+                {
+                    "en": "permit",
+                    "es": "permiso"
+                },
+                {
+                    "en": "launch",
+                    "es": "lanzamiento"
+                }
+            ],
+            "forma": "sarten",
+            "xp": 30
+        },
+        {
+            "id": "gastronomia-050",
+            "nivel": "C1",
+            "etapa": 5,
+            "titulo": "Servicio al cliente",
+            "icono": "bi-bell-fill",
+            "descripcion": "Meta final: ofrece una experiencia de servicio impecable en inglés.",
+            "vocab": [
+                {
+                    "en": "hospitality",
+                    "es": "hospitalidad"
+                },
+                {
+                    "en": "guest experience",
+                    "es": "experiencia del cliente"
+                },
+                {
+                    "en": "upsell",
+                    "es": "venta sugerida"
+                },
+                {
+                    "en": "loyalty",
+                    "es": "lealtad"
+                }
+            ],
+            "forma": "gorro",
+            "xp": 50
         }
     ];
 
@@ -260,6 +1566,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================================
     const arbol = document.getElementById("arbolRuta");
     const metaFinal = document.getElementById("metaFinal");
+    const metaFinalTitulo = document.getElementById("metaFinalTitulo");
+    const metaFinalTexto = document.getElementById("metaFinalTexto");
+    const etapasRuta = document.getElementById("etapasRuta");
+    const panelEtapa = document.getElementById("panelEtapa");
+    const cabeceraEtapa = document.getElementById("cabeceraEtapa");
+    const siguienteEtapaEl = document.getElementById("siguienteEtapa");
     const statXP = document.getElementById("statXP");
     const statLecciones = document.getElementById("statLecciones");
     const statNivel = document.getElementById("statNivel");
@@ -287,10 +1599,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const detalleForma = document.getElementById("detalleForma");
     const detalleEstado = document.getElementById("detalleEstado");
     const detalleXP = document.getElementById("detalleXP");
+    const detalleNivel = document.getElementById("detalleNivel");
     const detalleDescripcion = document.getElementById("detalleDescripcion");
     const detalleVocab = document.getElementById("detalleVocab");
+    const detalleTituloVocab = document.getElementById("detalleTituloVocab");
     const detalleAviso = document.getElementById("detalleAviso");
-    const btnCompletar = document.getElementById("btnCompletarLeccion");
     const btnEditarDetalle = document.getElementById("btnEditarDesdeDetalle");
     const btnEliminarDetalle = document.getElementById("btnEliminarDesdeDetalle");
 
@@ -420,12 +1733,22 @@ document.addEventListener("DOMContentLoaded", () => {
     let progreso = leerProgreso();
     let recienCompletada = null;
 
+    // Etapas del curso (A1 → C1) y etapa que se está viendo en el árbol
+    const ETAPAS = Array.isArray(AREA.etapas) ? AREA.etapas : [];
+    const ULTIMA_ETAPA = ETAPAS.length ? ETAPAS[ETAPAS.length - 1].numero : null;
+    const CLAVE_ETAPAS = `shiftly_etapas_${AREA.slug}`; // etapas ya anunciadas (solo en este navegador)
+    let etapaVista = null; // número de etapa o "p" (lecciones personalizadas)
+
     // ==========================================================
     // 5. LÓGICA DEL ÁRBOL
     // ==========================================================
+    // Curso base con el examen obligatorio al final de cada etapa (shiftly-progreso.js)
     function obtenerLecciones() {
+        const base = window.ShiftlyProgreso && window.ShiftlyProgreso.ordenDelCurso
+            ? window.ShiftlyProgreso.ordenDelCurso(LECCIONES_BASE, ETAPAS)
+            : LECCIONES_BASE;
         return [
-            ...LECCIONES_BASE,
+            ...base,
             ...progreso.personalizadas.map((l) => ({ ...l, personalizada: true }))
         ];
     }
@@ -445,24 +1768,38 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Los exámenes suman XP y avance, pero el contador muestra solo lecciones (31/50)
     function calcularResumen(items) {
         const completadas = items.filter((i) => i.estado === "completado");
         const xp = completadas.reduce((total, i) => total + Number(i.leccion.xp || 0), 0);
         const xpTotal = items.reduce((total, i) => total + Number(i.leccion.xp || 0), 0);
         const porcentaje = items.length ? Math.round((completadas.length / items.length) * 100) : 0;
+        const lecciones = items.filter((i) => !i.leccion.examen);
         let nivel = "Principiante";
         if (porcentaje === 100) nivel = "Dominado";
         else if (porcentaje >= 60) nivel = "Avanzado";
         else if (porcentaje >= 25) nivel = "En progreso";
-        return { completadas: completadas.length, total: items.length, xp, xpTotal, porcentaje, nivel };
+        return {
+            completadas: lecciones.filter((i) => i.estado === "completado").length,
+            total: lecciones.length,
+            xp, xpTotal, porcentaje, nivel
+        };
     }
 
-    // Enlace a /ejercicios con la lección exacta: número 1-8 para las base, ID para las personalizadas
+    // Enlace a /ejercicios con la lección exacta: número (1, 2…) para las base, ID para las personalizadas
     function urlEjercicios(leccion) {
         if (!AREA.ejercicios || !leccion) return URL_EJERCICIOS;
+        if (leccion.examen) {
+            return `${URL_EJERCICIOS}?carrera=${encodeURIComponent(AREA.slug)}&leccion=examen-${leccion.etapa}`;
+        }
         const indiceBase = LECCIONES_BASE.findIndex((l) => l.id === leccion.id);
         const parametro = indiceBase >= 0 ? String(indiceBase + 1) : leccion.id;
         return `${URL_EJERCICIOS}?carrera=${encodeURIComponent(AREA.slug)}&leccion=${encodeURIComponent(parametro)}`;
+    }
+
+    // Examen para saltar: el de la etapa anterior a la que se quiere llegar (aprobarSalto %)
+    function urlSalto(etapa) {
+        return `${URL_EJERCICIOS}?carrera=${encodeURIComponent(AREA.slug)}&leccion=examen-${etapa.numero}&salto=1`;
     }
 
     function textoEstado(estado) {
@@ -476,12 +1813,14 @@ document.addEventListener("DOMContentLoaded", () => {
     function dibujarNodo(item, x, ancho) {
         const { leccion, estado } = item;
         const forma = formaDe(leccion);
-        const icono = estado === "bloqueado" ? "bi-lock-fill" : (ICONOS.includes(leccion.icono) ? leccion.icono : AREA.icono);
+        const iconoPropio = leccion.examen ? "bi-patch-check-fill" : (ICONOS.includes(leccion.icono) ? leccion.icono : AREA.icono);
+        const icono = estado === "bloqueado" ? "bi-lock-fill" : iconoPropio;
         const izquierdaEtiqueta = Math.min(Math.max(x - ANCHO_ETIQUETA / 2, 0), ancho - ANCHO_ETIQUETA);
         const clases = [
             "nodo",
             `nodo-${estado}`,
             leccion.personalizada ? "nodo-personal" : "",
+            leccion.examen ? "nodo-examen" : "",
             recienCompletada === leccion.id ? "nodo-recien" : ""
         ].join(" ");
 
@@ -490,7 +1829,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <button type="button" class="${clases}" style="left:${x - ANCHO_NODO / 2}px"
                         data-id="${escaparHTML(leccion.id)}"
                         aria-label="${escaparHTML(leccion.titulo)} (${textoEstado(estado)})">
-                    ${estado === "actual" ? `<span class="burbuja-inicio ${x >= ancho / 2 ? "izquierda" : ""}">¡Aquí!</span>` : ""}
+                    ${estado === "actual" ? `<span class="burbuja-inicio ${x >= ancho / 2 ? "izquierda" : ""}">${leccion.examen ? "¡Examen!" : "¡Aquí!"}</span>` : ""}
                     <svg viewBox="0 0 120 92" aria-hidden="true">
                         <g class="sombra" transform="translate(0 8)">${forma.els}</g>
                         <g class="cuerpo">${forma.els}</g>
@@ -503,16 +1842,220 @@ document.addEventListener("DOMContentLoaded", () => {
                 </button>
                 <div class="nodo-etiqueta ${estado === "bloqueado" ? "etiqueta-bloqueada" : ""}" style="left:${izquierdaEtiqueta}px">
                     ${escaparHTML(leccion.titulo)}
-                    <small>+${Number(leccion.xp)} XP ${leccion.personalizada ? '<span class="pill-personal">Personal</span>' : ""}</small>
+                    <small>${leccion.examen ? `<span class="pill-examen">Obligatorio</span> ${Number(leccion.preguntas)} preguntas · ` : ""}${leccion.nivel && !leccion.examen ? `${escaparHTML(leccion.nivel)} · ` : ""}+${Number(leccion.xp)} XP ${leccion.personalizada ? '<span class="pill-personal">Personal</span>' : ""}</small>
                 </div>
             </div>`;
+    }
+
+    // ---------------- Etapas ----------------
+    function etapaDe(leccion) {
+        return leccion.personalizada ? "p" : leccion.etapa;
+    }
+
+    // Una etapa está completa cuando terminó sus lecciones y aprobó su examen
+    function resumenEtapas(items) {
+        return ETAPAS.map((etapa) => {
+            const propios = items.filter((i) => !i.leccion.personalizada && i.leccion.etapa === etapa.numero);
+            const lecciones = propios.filter((i) => !i.leccion.examen);
+            const examen = propios.find((i) => i.leccion.examen) || null;
+            const hechas = lecciones.filter((i) => i.estado === "completado").length;
+            let estado = "bloqueada";
+            if (propios.length && propios.every((i) => i.estado === "completado")) estado = "completa";
+            else if (hechas > 0 || propios.some((i) => i.estado === "actual")) estado = "en-curso";
+            const resultado = examen && progreso.ejercicios ? progreso.ejercicios[examen.leccion.id] : null;
+            return {
+                ...etapa, hechas, total: lecciones.length, estado,
+                examenEstado: examen ? examen.estado : null,
+                examenItem: examen ? examen.leccion : null,
+                examenResultado: resultado || null
+            };
+        });
+    }
+
+    function textoExamen(e) {
+        if (!e.examenItem) return "";
+        if (e.examenEstado === "completado") return "examen aprobado";
+        return e.examenEstado === "actual" ? "examen pendiente" : "examen bloqueado";
+    }
+
+    // Etapa de la lección en curso (o la última si ya terminó todo)
+    function etapaEnCurso(items) {
+        const actual = items.find((i) => i.estado === "actual");
+        if (actual) return etapaDe(actual.leccion) ?? ULTIMA_ETAPA;
+        return ULTIMA_ETAPA;
+    }
+
+    function etapasCompletas(etapas) {
+        let n = 0;
+        for (const etapa of etapas) {
+            if (etapa.estado !== "completa") break;
+            n++;
+        }
+        return n;
+    }
+
+    function renderEtapas(items, etapas) {
+        if (!ETAPAS.length) {
+            etapasRuta.classList.add("d-none");
+            cabeceraEtapa.classList.add("d-none");
+            return;
+        }
+        const iconos = { completa: "bi-check-circle-fill", "en-curso": "bi-play-circle-fill", bloqueada: "bi-lock-fill" };
+        const textos = { completa: "completada", "en-curso": "en curso", bloqueada: "bloqueada" };
+        const personales = items.filter((i) => i.leccion.personalizada);
+
+        let html = etapas.map((e) => {
+            const pct = e.total ? Math.round((e.hechas / e.total) * 100) : 0;
+            return `
+                <button type="button" class="etapa-tab ${e.estado}" role="tab" id="tab-etapa-${e.numero}"
+                        aria-controls="panelEtapa" aria-selected="${etapaVista === e.numero}" tabindex="${etapaVista === e.numero ? 0 : -1}"
+                        data-etapa="${e.numero}" aria-label="Etapa ${e.numero}, nivel ${e.nivel}: ${e.hechas} de ${e.total} lecciones${e.examenItem ? `, ${textoExamen(e)}` : ""}, ${textos[e.estado]}">
+                    <span class="etapa-nombre"><i class="bi ${iconos[e.estado]}" aria-hidden="true"></i>Etapa ${e.numero} · ${escaparHTML(e.nivel)}</span>
+                    <span class="etapa-conteo">${e.hechas}/${e.total} lecciones${e.examenItem ? ` · <i class="bi ${e.examenEstado === "completado" ? "bi-patch-check-fill text-success" : "bi-patch-question"}" aria-hidden="true"></i> examen` : ""}</span>
+                    <span class="etapa-barra" aria-hidden="true"><span style="width:${pct}%"></span></span>
+                </button>`;
+        }).join("");
+
+        if (personales.length) {
+            const hechas = personales.filter((i) => i.estado === "completado").length;
+            html += `
+                <button type="button" class="etapa-tab ${hechas === personales.length ? "completa" : ""}" role="tab" id="tab-etapa-p"
+                        aria-controls="panelEtapa" aria-selected="${etapaVista === "p"}" tabindex="${etapaVista === "p" ? 0 : -1}" data-etapa="p">
+                    <span class="etapa-nombre"><i class="bi bi-stars" aria-hidden="true"></i>Mis lecciones</span>
+                    <span class="etapa-conteo">${hechas}/${personales.length} lecciones</span>
+                    <span class="etapa-barra" aria-hidden="true"><span style="width:${Math.round((hechas / personales.length) * 100)}%"></span></span>
+                </button>`;
+        }
+        etapasRuta.innerHTML = html;
+        panelEtapa.setAttribute("aria-labelledby", `tab-etapa-${etapaVista}`);
+    }
+
+    function renderCabeceraEtapa(etapas) {
+        if (!ETAPAS.length) return;
+        if (etapaVista === "p") {
+            cabeceraEtapa.className = "cabecera-etapa mb-3";
+            cabeceraEtapa.innerHTML = `
+                <div class="d-flex gap-3 align-items-center">
+                    <span class="nivel-etapa"><i class="bi bi-stars" aria-hidden="true"></i></span>
+                    <div><p class="fw-bold mb-0">Mis lecciones personalizadas</p>
+                    <p class="small texto-suave mb-0">Se desbloquean al terminar el curso base, una tras otra.</p></div>
+                </div>`;
+            return;
+        }
+        const e = etapas.find((x) => x.numero === etapaVista);
+        if (!e) return;
+        const pct = e.total ? Math.round((e.hechas / e.total) * 100) : 0;
+        const estado = {
+            completa: "¡Etapa completada!",
+            "en-curso": "Etapa en curso",
+            bloqueada: ETAPAS.some((x) => x.examen) ? "Se desbloquea al aprobar el examen de la etapa anterior" : "Se desbloquea al terminar la etapa anterior"
+        }[e.estado];
+        let examen = "";
+        if (e.examenItem) {
+            const r = e.examenResultado;
+            const nota = r && r.total ? Math.round((Number(r.aciertosPrimerIntento) / Number(r.total)) * 100) : null;
+            const detalle = {
+                completado: `Aprobado${nota !== null ? ` con ${nota}%` : ""}.`,
+                actual: `Pendiente: ${Number(e.examenItem.preguntas)} preguntas, apruebas con ${Number(e.examenItem.aprobar)}%.`
+                    + (nota !== null ? ` Último intento: ${nota}%.` : ""),
+                bloqueado: `Se presenta al terminar las lecciones ${e.desde} a ${e.hasta}.`
+            }[e.examenEstado];
+            examen = `<p class="small mb-1"><i class="bi bi-patch-check-fill me-1" style="color: var(--sh-naranja-texto, #C2410C);" aria-hidden="true"></i><strong>${escaparHTML(e.examenItem.titulo)} (obligatorio):</strong> ${escaparHTML(detalle)}</p>`;
+        }
+        // Etapa bloqueada: se puede saltar a ella aprobando el examen de la anterior
+        const anterior = etapas.find((x) => x.numero === e.numero - 1);
+        let salto = "";
+        if (e.estado === "bloqueada" && AREA.ejercicios && anterior && anterior.examen) {
+            salto = `
+                <div class="salto-etapa mt-3">
+                    <p class="small mb-2"><i class="bi bi-lightning-charge-fill me-1" aria-hidden="true"></i>
+                        <strong>¿Ya dominas el nivel ${escaparHTML(anterior.nivel)}?</strong> Presenta el examen de la Etapa ${anterior.numero} y apruébalo con
+                        ${Number(anterior.examen.aprobarSalto)}%: las lecciones que te saltes se marcan como completadas.</p>
+                    <a class="btn btn-shiftly btn-sm" href="${escaparHTML(urlSalto(anterior))}">
+                        <i class="bi bi-skip-forward-fill me-1" aria-hidden="true"></i> Saltar a la Etapa ${e.numero} con un examen
+                    </a>
+                </div>`;
+        }
+        cabeceraEtapa.className = `cabecera-etapa mb-3 ${e.estado}`;
+        cabeceraEtapa.innerHTML = `
+            <div class="d-flex gap-3 align-items-start">
+                <span class="nivel-etapa" aria-hidden="true">${escaparHTML(e.nivel)}</span>
+                <div class="flex-grow-1 min-w-0">
+                    <p class="fw-bold mb-0">Etapa ${e.numero} · Nivel ${escaparHTML(e.nivel)}
+                        <span class="small texto-suave fw-semibold">· Lecciones ${e.desde} a ${e.hasta}</span></p>
+                    <p class="small mb-1"><strong>Qué practicas:</strong> ${escaparHTML(e.practica)}</p>
+                    <p class="small texto-suave mb-2"><strong>Textos de referencia:</strong> ${escaparHTML(e.textoFuente)}</p>
+                    ${examen}
+                    <div class="progress" style="height: 7px;" role="progressbar" aria-label="Progreso de la etapa ${e.numero}"
+                         aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
+                        <div class="progress-bar" style="width: ${pct}%; background-color: ${e.estado === "completa" ? "var(--sh-verde)" : "var(--sh-naranja)"};"></div>
+                    </div>
+                    <p class="small fw-semibold mb-0 mt-1">${e.hechas} de ${e.total} lecciones · ${estado}</p>
+                    ${salto}
+                </div>
+            </div>`;
+    }
+
+    function renderSiguienteEtapa(etapas) {
+        const indice = etapas.findIndex((x) => x.numero === etapaVista);
+        const siguiente = indice >= 0 ? etapas[indice + 1] : null;
+        siguienteEtapaEl.classList.toggle("d-none", !siguiente);
+        if (!siguiente) return;
+        const actual = etapas[indice];
+        const texto = actual.estado === "completa"
+            ? "Ya está desbloqueada"
+            : actual.examenItem
+                ? `Se desbloquea al aprobar el ${actual.examenItem.titulo}`
+                : `Se desbloquea al completar la Lección ${actual.hasta}`;
+        siguienteEtapaEl.innerHTML = `
+            <button type="button" class="btn btn-claro" data-ver-etapa="${siguiente.numero}">
+                Siguiente: Etapa ${siguiente.numero} · ${escaparHTML(siguiente.nivel)} <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+            </button>
+            <p class="small texto-suave mb-0 mt-1">${texto} · lecciones ${siguiente.desde} a ${siguiente.hasta}</p>
+            ${actual.estado !== "completa" && actual.examen && AREA.ejercicios ? `
+            <a class="small fw-bold d-inline-block mt-1 enlace-salto" href="${escaparHTML(urlSalto(actual))}">
+                <i class="bi bi-skip-forward-fill me-1" aria-hidden="true"></i>¿Ya dominas el nivel ${escaparHTML(actual.nivel)}? Salta con un examen (${Number(actual.examen.aprobarSalto)}%)
+            </a>` : ""}`;
+    }
+
+    function verEtapa(valor, enfocar = false) {
+        etapaVista = valor === "p" ? "p" : Number(valor);
+        render();
+        if (enfocar) {
+            const tab = document.getElementById(`tab-etapa-${etapaVista}`);
+            if (tab) tab.focus();
+        }
+    }
+
+    // Aviso al completar una etapa (en la ruta o desde /ejercicios)
+    function anunciarEtapas(etapas, forzar = false) {
+        if (!ETAPAS.length) return;
+        const completas = etapasCompletas(etapas);
+        let vistas = {};
+        try { vistas = JSON.parse(localStorage.getItem(CLAVE_ETAPAS) || "{}") || {}; } catch (e) { vistas = {}; }
+        const antes = vistas[usuario.id];
+        vistas[usuario.id] = completas;
+        try { localStorage.setItem(CLAVE_ETAPAS, JSON.stringify(vistas)); } catch (e) { /* almacenamiento bloqueado */ }
+        if (!forzar && (antes === undefined || completas <= antes)) return;
+        if (completas <= (antes || 0)) return;
+
+        const ultima = etapas[completas - 1];
+        const siguiente = etapas[completas];
+        const primera = etapas[antes || 0];
+        const logradas = completas - (antes || 0) > 1 ? `¡Etapas ${primera.nivel} a ${ultima.nivel} completadas!` : `¡Etapa ${ultima.nivel} completada!`;
+        mostrarToast(siguiente
+            ? `${logradas} Se desbloquearon las lecciones de la Etapa ${siguiente.numero} (${siguiente.nivel}).`
+            : `${logradas} Conquistaste las ${LECCIONES_BASE.length} lecciones de ${AREA.nombre}.`, "xp");
+        if (siguiente && etapaVista === ultima.numero) etapaVista = siguiente.numero;
     }
 
     function renderArbol(items) {
         const ancho = Math.max(Math.min(arbol.clientWidth || 320, 440), 280);
         let html = "";
+        // Solo se dibujan las lecciones de la etapa elegida
+        const visibles = ETAPAS.length ? items.filter((i) => etapaDe(i.leccion) === etapaVista) : items;
 
-        items.forEach((item, i) => {
+        visibles.forEach((item, i) => {
             const x = Math.round(PATRON_X[i % PATRON_X.length] * ancho);
             if (i > 0) {
                 const xAnterior = Math.round(PATRON_X[(i - 1) % PATRON_X.length] * ancho);
@@ -524,7 +2067,7 @@ document.addEventListener("DOMContentLoaded", () => {
             html += dibujarNodo(item, x, ancho);
         });
 
-        arbol.innerHTML = html;
+        arbol.innerHTML = html || '<p class="text-center small texto-suave my-4">No hay lecciones en esta etapa.</p>';
         recienCompletada = null;
     }
 
@@ -532,11 +2075,25 @@ document.addEventListener("DOMContentLoaded", () => {
         statXP.textContent = `${resumen.xp} XP`;
         statLecciones.textContent = `${resumen.completadas}/${resumen.total}`;
         statNivel.textContent = resumen.nivel;
+        if (ETAPAS.length) {
+            const etapas = resumenEtapas(items);
+            const baseCompleta = etapas.every((e) => e.estado === "completa");
+            const enCurso = etapas.find((e) => e.estado !== "completa");
+            statNivel.textContent = baseCompleta ? `${etapas[etapas.length - 1].nivel} · Dominado` : `${enCurso.nivel} · Etapa ${enCurso.numero}`;
+            metaFinal.classList.toggle("d-none", etapaVista !== ULTIMA_ETAPA);
+            metaFinal.classList.toggle("lograda", baseCompleta);
+            metaFinalTitulo.textContent = baseCompleta ? `¡Meta lograda: dominaste ${AREA.nombre}!` : `Meta: dominar ${AREA.nombre}`;
+            const totalBase = LECCIONES_BASE.length;
+            const conExamenes = ETAPAS.some((e) => e.examen);
+            metaFinalTexto.textContent = baseCompleta
+                ? `Completaste las ${totalBase} lecciones${conExamenes ? " y los exámenes" : ""} de las ${etapas.length} etapas. Repite el diagnóstico para medir tu avance.`
+                : `Completa las ${totalBase} lecciones${conExamenes ? " y aprueba el examen final" : ""} para conquistarla.`;
+        }
         barraProgreso.style.width = `${resumen.porcentaje}%`;
         barraProgreso.setAttribute("aria-valuenow", resumen.porcentaje);
         textoPorcentaje.textContent = `${resumen.porcentaje}% · ${resumen.xp} de ${resumen.xpTotal} XP`;
 
-        metaFinal.classList.toggle("lograda", resumen.porcentaje === 100);
+        if (!ETAPAS.length) metaFinal.classList.toggle("lograda", resumen.porcentaje === 100);
 
         // Repaso de errores guardados por /ejercicios
         const errores = Array.isArray(progreso.errores) ? progreso.errores.length : 0;
@@ -550,7 +2107,9 @@ document.addEventListener("DOMContentLoaded", () => {
             siguienteDescripcion.textContent = actual.leccion.descripcion || "Lección personalizada de tu ruta.";
             btnSiguiente.dataset.id = actual.leccion.id;
             btnSiguiente.disabled = false;
-            btnSiguiente.innerHTML = '<i class="bi bi-play-fill me-1"></i> Abrir lección';
+            btnSiguiente.innerHTML = actual.leccion.examen
+                ? '<i class="bi bi-patch-check-fill me-1"></i> Ver examen'
+                : '<i class="bi bi-play-fill me-1"></i> Abrir lección';
             enlacePracticarSiguiente.href = urlEjercicios(actual.leccion);
         } else {
             enlacePracticarSiguiente.href = urlEjercicios(items.length ? items[items.length - 1].leccion : null);
@@ -595,6 +2154,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function render() {
         const items = calcularEstados();
+        const etapas = resumenEtapas(items);
+        const hayPersonales = items.some((i) => i.leccion.personalizada);
+        if (etapaVista === null || (etapaVista === "p" && !hayPersonales)) etapaVista = etapaEnCurso(items);
+        if (ETAPAS.length && etapaVista === null) etapaVista = ETAPAS[0].numero;
+        renderEtapas(items, etapas);
+        renderCabeceraEtapa(etapas);
+        renderSiguienteEtapa(etapas);
         renderArbol(items);
         renderResumen(items, calcularResumen(items));
         renderPersonalizadas(items);
@@ -613,7 +2179,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const item = buscarItem(id);
         if (!item) return;
 
-        if (item.estado === "bloqueado") {
+        // Las personalizadas bloqueadas sí se abren: así se pueden editar o eliminar
+        if (item.estado === "bloqueado" && !item.leccion.personalizada) {
             const actual = calcularEstados().find((i) => i.estado === "actual");
             mostrarToast(`Lección bloqueada. Completa primero «${actual ? actual.leccion.titulo : "la lección anterior"}».`, "warning");
             return;
@@ -621,17 +2188,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const { leccion, estado } = item;
         idEnModal = leccion.id;
+        if (ETAPAS.length && etapaDe(leccion) !== etapaVista) verEtapa(etapaDe(leccion));
 
         detalleTitulo.textContent = leccion.titulo;
-        detalleIcono.className = `bi ${ICONOS.includes(leccion.icono) ? leccion.icono : AREA.icono}`;
+        detalleIcono.className = `bi ${leccion.examen ? "bi-patch-check-fill" : (ICONOS.includes(leccion.icono) ? leccion.icono : AREA.icono)}`;
         detalleForma.innerHTML = `<i class="bi bi-bounding-box-circles"></i> ${escaparHTML(formaDe(leccion).nombre)}`;
+        detalleForma.classList.toggle("d-none", Boolean(leccion.examen));
         detalleEstado.className = `badge-estado ${estado}`;
         detalleEstado.textContent = textoEstado(estado);
         detalleXP.textContent = `+${Number(leccion.xp)} XP`;
+        detalleNivel.classList.toggle("d-none", !leccion.nivel);
+        detalleNivel.textContent = leccion.nivel ? `Nivel ${leccion.nivel} · MCER orientativo` : "";
         detalleDescripcion.textContent = leccion.descripcion || "Lección personalizada sin descripción.";
+        detalleTituloVocab.innerHTML = leccion.examen
+            ? '<i class="bi bi-journal-check me-1" style="color: var(--sh-naranja);"></i>Lecciones que evalúa'
+            : '<i class="bi bi-translate me-1" style="color: var(--sh-naranja);"></i>Términos clave';
+        // Única forma de avanzar: resolver la lección (o el examen) en /ejercicios
+        enlaceEjerciciosDetalle.innerHTML = leccion.examen
+            ? `<i class="bi bi-patch-check-fill me-1"></i> ${estado === "completado" ? "Repetir examen" : "Presentar examen"}`
+            : estado === "completado"
+                ? '<i class="bi bi-arrow-repeat me-1"></i> Repasar lección'
+                : '<i class="bi bi-play-fill me-1"></i> Empezar lección';
+        const bloqueada = estado === "bloqueado";
+        detalleAviso.innerHTML = bloqueada
+            ? '<i class="bi bi-lock-fill me-1"></i> Tus lecciones personalizadas se desbloquean al terminar el curso base, una tras otra. Mientras tanto puedes editarla o eliminarla.'
+            : leccion.examen
+                ? '<i class="bi bi-check-circle-fill me-1"></i> Ya aprobaste este examen. Puedes repetirlo para practicar.'
+                : '<i class="bi bi-check-circle-fill me-1"></i> Ya completaste esta lección. Puedes repasarla en Ejercicios.';
 
         const vocab = Array.isArray(leccion.vocab) ? leccion.vocab : [];
-        detalleVocab.innerHTML = vocab.length
+        if (leccion.examen) {
+            detalleVocab.innerHTML = LECCIONES_BASE.slice(leccion.desde - 1, leccion.hasta).map((l, i) => `
+                <div class="vocab-item"><div>
+                    <div class="en">${leccion.desde + i}. ${escaparHTML(l.titulo)}</div>
+                </div></div>`).join("");
+        } else detalleVocab.innerHTML = vocab.length
             ? vocab.map((v) => `
                 <div class="vocab-item">
                     <div>
@@ -647,32 +2238,12 @@ document.addEventListener("DOMContentLoaded", () => {
         enlaceEjerciciosDetalle.href = urlEjercicios(leccion);
 
         const completada = estado === "completado";
-        btnCompletar.classList.toggle("d-none", completada);
-        detalleAviso.classList.toggle("d-none", !completada);
+        detalleAviso.classList.toggle("d-none", !completada && !bloqueada);
+        enlaceEjerciciosDetalle.classList.toggle("d-none", bloqueada);
         btnEditarDetalle.classList.toggle("d-none", !leccion.personalizada);
         btnEliminarDetalle.classList.toggle("d-none", !leccion.personalizada);
 
         modalLeccion.show();
-    }
-
-    function completarLeccion() {
-        const item = buscarItem(idEnModal);
-        if (!item || item.estado !== "actual") return;
-
-        progreso.completadas = [...new Set([...progreso.completadas, item.leccion.id])];
-        guardarProgreso();
-        // Racha diaria, meta del día e insignias (shiftly-progreso.js)
-        if (window.ShiftlyProgreso) window.ShiftlyProgreso.registrarActividad({ xp: Number(item.leccion.xp) || 0 });
-        recienCompletada = item.leccion.id;
-        modalLeccion.hide();
-        render();
-
-        const resumen = calcularResumen(calcularEstados());
-        if (resumen.porcentaje === 100) {
-            mostrarToast(`¡Ruta de ${AREA.nombre} completada! Total: ${resumen.xp} XP`, "xp");
-        } else {
-            mostrarToast(`¡Lección completada! +${Number(item.leccion.xp)} XP. Se desbloqueó la siguiente.`, "xp");
-        }
     }
 
     // ==========================================================
@@ -775,7 +2346,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 // CREATE: POST /lecciones-personalizadas
                 const creada = await window.ShiftlyServidor.crearLeccion(AREA.slug, datos);
                 progreso.personalizadas.push(creada);
-                mostrarToast("Lección agregada al final de tu árbol.", "success");
+                if (ETAPAS.length) etapaVista = "p";
+                mostrarToast(ETAPAS.length ? "Lección agregada en «Mis lecciones»." : "Lección agregada al final de tu árbol.", "success");
             }
 
             guardarProgreso();
@@ -857,7 +2429,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     ...estadoInicial(),
                     personalizadas: borrarPersonalizadas ? [] : progreso.personalizadas
                 };
+                etapaVista = null;
                 guardarProgreso();
+                anunciarEtapas([]);
                 render();
                 mostrarToast("Ruta reiniciada. ¡A empezar de nuevo!", "info");
             }
@@ -872,11 +2446,32 @@ document.addEventListener("DOMContentLoaded", () => {
         if (nodo) abrirLeccion(nodo.dataset.id);
     });
 
+    etapasRuta.addEventListener("click", (evento) => {
+        const tab = evento.target.closest("[data-etapa]");
+        if (tab) verEtapa(tab.dataset.etapa, true);
+    });
+
+    // Flechas, Inicio y Fin para moverse entre etapas (patrón de pestañas accesible)
+    etapasRuta.addEventListener("keydown", (evento) => {
+        const tabs = [...etapasRuta.querySelectorAll("[data-etapa]")];
+        const indice = tabs.indexOf(document.activeElement);
+        if (indice < 0) return;
+        const destino = { ArrowRight: indice + 1, ArrowLeft: indice - 1, Home: 0, End: tabs.length - 1 }[evento.key];
+        if (destino === undefined) return;
+        evento.preventDefault();
+        const tab = tabs[(destino + tabs.length) % tabs.length];
+        verEtapa(tab.dataset.etapa, true);
+    });
+
+    siguienteEtapaEl.addEventListener("click", (evento) => {
+        const boton = evento.target.closest("[data-ver-etapa]");
+        if (boton) verEtapa(boton.dataset.verEtapa);
+    });
+
     btnSiguiente.addEventListener("click", () => {
         if (btnSiguiente.dataset.id) abrirLeccion(btnSiguiente.dataset.id);
     });
 
-    btnCompletar.addEventListener("click", completarLeccion);
 
     btnEditarDetalle.addEventListener("click", () => {
         const id = idEnModal;
@@ -942,5 +2537,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================================
     nombreUsuario.textContent = usuario.nombre;
     llenarSelects();
+    render();
+    // Etapas terminadas desde /ejercicios o con el diagnóstico desde la última visita
+    anunciarEtapas(resumenEtapas(calcularEstados()));
     render();
 });

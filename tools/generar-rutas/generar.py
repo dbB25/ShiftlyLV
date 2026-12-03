@@ -5,6 +5,7 @@ Genera las 6 rutas de carrera de Shiftly a partir de areas.py:
   - public/css/ruta-<carrera>.css
   - public/js/ruta-<carrera>.js
   - public/js/rutas-catalogo.js (catálogo compartido de carreras y lecciones)
+  - resources/data/fuentes-lecciones.json (fuentes abiertas, página /creditos)
 
 Uso (desde la raíz del proyecto):
     python tools/generar-rutas/generar.py
@@ -41,7 +42,7 @@ BLADE = r"""<!DOCTYPE html>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Estilos exclusivos de la ruta -->
-    <link rel="stylesheet" href="{{ asset('css/ruta-__SLUG__.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ruta-__SLUG__.css') }}?v=4">
 
     <!-- App instalable (PWA) -->
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
@@ -145,14 +146,19 @@ BLADE = r"""<!DOCTYPE html>
                         <span class="forma-chip"><i class="bi bi-hand-index-thumb"></i> Toca un nodo para abrirlo</span>
                     </div>
 
-                    <div class="arbol-wrapper">
+                    <!-- Etapas del curso (A1 → C1): las dibuja ruta-__SLUG__.js -->
+                    <div class="etapas-ruta mb-3" id="etapasRuta" role="tablist" aria-label="Etapas del curso"></div>
+
+                    <div class="arbol-wrapper" id="panelEtapa" role="tabpanel">
+                        <div class="cabecera-etapa mb-3" id="cabeceraEtapa"></div>
                         <div class="arbol" id="arbolRuta" aria-live="polite"></div>
 
                         <div class="meta-final" id="metaFinal">
-                            <div class="bandera"><i class="bi bi-flag-fill"></i></div>
-                            <p class="fw-bold mb-0">Meta: dominar __NOMBRE__</p>
-                            <p class="small texto-suave mb-0">Completa todos los nodos para conquistarla.</p>
+                            <div class="bandera"><i class="bi bi-flag-fill" aria-hidden="true"></i></div>
+                            <p class="fw-bold mb-0" id="metaFinalTitulo">Meta: dominar __NOMBRE__</p>
+                            <p class="small texto-suave mb-0" id="metaFinalTexto">Completa todos los nodos para conquistarla.</p>
                         </div>
+                        <div class="siguiente-etapa d-none" id="siguienteEtapa"></div>
                     </div>
                 </section>
             </div>
@@ -232,9 +238,10 @@ __OTRAS_RUTAS__
                         <span class="forma-chip" id="detalleForma"></span>
                         <span class="badge-estado" id="detalleEstado"></span>
                         <span class="badge rounded-pill text-bg-warning fw-bold" id="detalleXP">+0 XP</span>
+                        <span class="badge rounded-pill text-bg-light border fw-bold d-none" id="detalleNivel"></span>
                     </div>
                     <p class="mb-3" id="detalleDescripcion"></p>
-                    <h4 class="fs-6 fw-bold mb-2"><i class="bi bi-translate me-1" style="color: var(--sh-naranja);"></i>Términos clave</h4>
+                    <h4 class="fs-6 fw-bold mb-2" id="detalleTituloVocab"><i class="bi bi-translate me-1" style="color: var(--sh-naranja);"></i>Términos clave</h4>
                     <div class="d-flex flex-column gap-2" id="detalleVocab"></div>
                     <div class="alert alert-success rounded-4 small fw-semibold mt-3 mb-0 d-none" id="detalleAviso">
                         <i class="bi bi-check-circle-fill me-1"></i> Ya completaste esta lección. Puedes repasarla en Ejercicios.
@@ -247,12 +254,10 @@ __OTRAS_RUTAS__
                     <button type="button" class="btn btn-claro btn-icono text-danger d-none" id="btnEliminarDesdeDetalle" title="Eliminar lección">
                         <i class="bi bi-trash3"></i>
                     </button>
-                    <a href="{{ url('/ejercicios') }}" class="btn btn-claro ms-auto" id="enlaceEjerciciosDetalle">
-                        <i class="bi bi-pencil me-1"></i> Practicar ejercicios
+                    <!-- Las lecciones solo se completan resolviéndolas en Ejercicios -->
+                    <a href="{{ url('/ejercicios') }}" class="btn btn-verde ms-auto" id="enlaceEjerciciosDetalle">
+                        <i class="bi bi-play-fill me-1"></i> Empezar lección
                     </a>
-                    <button type="button" class="btn btn-verde" id="btnCompletarLeccion">
-                        <i class="bi bi-check2-circle me-1"></i> Completar Lección (+XP)
-                    </button>
                 </div>
             </div>
         </div>
@@ -359,6 +364,7 @@ __OTRAS_RUTAS__
         <div class="container-xl text-center">
             <p class="mb-0 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
         </div>
+        @include('partials.enlaces-legales')
     </footer>
 
     <!-- Bootstrap Bundle JS -->
@@ -371,12 +377,13 @@ __OTRAS_RUTAS__
     <script src="{{ asset('js/voz-femenina.js') }}"></script>
 
     <!-- Catálogo de rutas y progreso global (racha, meta diaria, insignias) -->
-    <script src="{{ asset('js/rutas-catalogo.js') }}"></script>
-    <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
+    <script src="{{ asset('js/rutas-catalogo.js') }}?v=5"></script>
+    <script src="{{ asset('js/shiftly-progreso.js') }}?v=6"></script>
     <script src="{{ asset('js/pwa.js') }}" defer></script>
 
     <!-- JS exclusivo de la ruta -->
-    <script src="{{ asset('js/ruta-__SLUG__.js') }}?v=2"></script>
+    <script src="{{ asset('js/ruta-__SLUG__.js') }}?v=7"></script>
+    @include('partials.cumplimiento')
 </body>
 
 </html>
@@ -392,20 +399,85 @@ EJEMPLOS = {
 }
 
 
+# ---------------------------------------------------------------------------
+# ETAPAS DEL CURSO (A1 → C1). Cada carrera dice cuántas lecciones tiene cada
+# etapa ("etapas" en areas.py). Por defecto, 8 lecciones: 1 · 2 · 2 · 1 · 2.
+# El diagnóstico ubica al alumno en la primera lección de su nivel.
+# ---------------------------------------------------------------------------
+ETAPAS = [
+    {"nivel": "A1", "practica": "Presentarse, 15–20 palabras clave esenciales del área.",
+     "textoFuente": "Simple English Wikipedia, MedlinePlus Easy-to-Read, glosarios iniciales"},
+    {"nivel": "A2", "practica": "Frases cortas, presente simple, instrucciones paso a paso.",
+     "textoFuente": "Recetas simples, guías rápidas, glosarios básicos"},
+    {"nivel": "B1", "practica": "Explicar un proceso, tiempo pasado, verbos modales (must / should).",
+     "textoFuente": "Secciones introductorias de OpenStax, MDN y manuales operativos"},
+    {"nivel": "B2", "practica": "Condicionales, voz pasiva, reportar problemas e incidencias.",
+     "textoFuente": "Documentación técnica oficial, guías clínicas, especificaciones"},
+    {"nivel": "C1", "practica": "Matices profesionales, lenguaje formal, debatir y argumentar.",
+     "textoFuente": "Textos completos de libros, leyes, normas internacionales y artículos especializados"},
+]
+ETAPAS_POR_DEFECTO = [1, 2, 2, 1, 2]
+
+# Examen obligatorio al final de cada etapa ("examenes": True en areas.py):
+# 10 preguntas de las lecciones de la etapa; con 70% se desbloquea la siguiente.
+# Se activa en las carreras con el curso completo (etapas de varias lecciones).
+XP_EXAMEN = [20, 30, 40, 50, 100]
+PREGUNTAS_EXAMEN = 10
+APROBAR_EXAMEN = 70
+# Saltar etapas con el examen (como la prueba para saltar de Duolingo): más exigente
+APROBAR_SALTO = 80
+
+
+def etapas_de(area):
+    """Lista de etapas de la carrera con su rango de lecciones (1-based)."""
+    cantidades = area.get("etapas", ETAPAS_POR_DEFECTO)
+    assert len(cantidades) == len(ETAPAS) and all(c > 0 for c in cantidades), area["slug"]
+    assert sum(cantidades) == len(area["lecciones"]), (area["slug"], sum(cantidades), len(area["lecciones"]))
+    salida, desde = [], 1
+    for i, (etapa, cantidad) in enumerate(zip(ETAPAS, cantidades)):
+        info = {"numero": i + 1, **etapa, "desde": desde, "hasta": desde + cantidad - 1}
+        if area.get("examenes"):
+            final = i == len(ETAPAS) - 1
+            info["examen"] = {
+                "id": f'{area["slug"]}-examen-{i + 1}',
+                "titulo": f'Examen final {etapa["nivel"]}' if final else f'Examen de etapa {etapa["nivel"]}',
+                "xp": XP_EXAMEN[i],
+                "preguntas": PREGUNTAS_EXAMEN,
+                "aprobar": APROBAR_EXAMEN,
+                "aprobarSalto": APROBAR_SALTO,
+            }
+        salida.append(info)
+        desde += cantidad
+    return salida
+
+
+def id_leccion(area, numero):
+    return area.get("formato_id", "{slug}-{n:02d}").format(slug=area["slug"], n=numero)
+
+
+def info_etapa(etapas, numero):
+    return next(e for e in etapas if e["desde"] <= numero <= e["hasta"])
+
+
 def js_json(valor):
     return json.dumps(valor, ensure_ascii=False, indent=4).replace("\n", "\n    ")
 
 
 for area in AREAS:
     slug = area["slug"]
-    lecciones = [dict(id=f"{slug}-{i + 1:02d}", **l) for i, l in enumerate(area["lecciones"])]
+    etapas = etapas_de(area)
+    # Las fuentes y las frases van al catálogo (ejercicios, /creditos), no al árbol de la ruta
+    lecciones = [dict(id=id_leccion(area, i + 1), nivel=info_etapa(etapas, i + 1)["nivel"],
+                      etapa=info_etapa(etapas, i + 1)["numero"],
+                      **{k: v for k, v in l.items() if k not in ("fuentes", "frases")})
+                 for i, l in enumerate(area["lecciones"])]
 
     # ---------- JS ----------
     js = (JS_BASE
           .replace("__NOMBRE_MAYUS__", area["nombre"].upper())
           .replace("__CLAVE__", area["clave"])
           .replace("__AREA__", js_json({"slug": slug, "nombre": area["nombre"], "icono": area["icono"],
-                                        "ejercicios": area.get("ejercicios", True)}))
+                                        "ejercicios": area.get("ejercicios", True), "etapas": etapas}))
           .replace("__FORMAS__", js_json(area["formas"]))
           .replace("__ICONOS__", json.dumps(area["iconos"]))
           .replace("__LECCIONES__", js_json(lecciones))
@@ -453,9 +525,13 @@ catalogo = [
         "nombre": a["nombre"],
         "icono": a["icono"],
         "clave": a["clave"],
+        "etapas": etapas_de(a),
         "lecciones": [
-            {"id": f"{a['slug']}-{i + 1:02d}", "numero": i + 1, "titulo": l["titulo"], "xp": l["xp"],
-             "descripcion": l["descripcion"]}
+            {"id": id_leccion(a, i + 1), "numero": i + 1, "titulo": l["titulo"], "xp": l["xp"],
+             "nivel": info_etapa(etapas_de(a), i + 1)["nivel"], "etapa": info_etapa(etapas_de(a), i + 1)["numero"],
+             "descripcion": l["descripcion"],
+             **({"vocab": l["vocab"], "frases": l["frases"]} if l.get("frases") else {}),
+             **({"fuentes": l["fuentes"]} if l.get("fuentes") else {})}
             for i, l in enumerate(a["lecciones"])
         ],
     }
@@ -469,3 +545,17 @@ with open(ruta_catalogo, "w", encoding="utf-8", newline="\r\n") as f:
             "   ========================================================== */\n"
             "window.SHIFTLY_CATALOGO = " + json.dumps(catalogo, ensure_ascii=False, indent=4) + ";\n")
 print("OK", ruta_catalogo)
+
+# ---------------------------------------------------------------------------
+# Fuentes abiertas por lección (la lee la página /creditos)
+# ---------------------------------------------------------------------------
+fuentes = [
+    {"carrera": a["nombre"], "slug": a["slug"], "numero": i + 1, "titulo": l["titulo"],
+     "nivel": info_etapa(etapas_de(a), i + 1)["nivel"], "fuentes": l["fuentes"]}
+    for a in AREAS for i, l in enumerate(a["lecciones"]) if l.get("fuentes")
+]
+ruta_fuentes = os.path.join(RAIZ, "resources", "data", "fuentes-lecciones.json")
+os.makedirs(os.path.dirname(ruta_fuentes), exist_ok=True)
+with open(ruta_fuentes, "w", encoding="utf-8", newline="\n") as f:
+    f.write(json.dumps(fuentes, ensure_ascii=False, indent=4) + "\n")
+print("OK", ruta_fuentes)

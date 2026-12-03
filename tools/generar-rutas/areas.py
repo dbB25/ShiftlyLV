@@ -12,9 +12,52 @@ def estrella(cx=60, cy=46, r1=42, r2=18):
     return " ".join(pts)
 
 
-def L(titulo, forma, icono, xp, descripcion, vocab):
-    return {"titulo": titulo, "forma": forma, "icono": icono, "xp": xp,
-            "descripcion": descripcion, "vocab": [{"en": e, "es": s} for e, s in vocab]}
+from curso_sistemas import ETAPAS_SISTEMAS, LECCIONES_SISTEMAS  # noqa: E402
+from cursos import CURSOS  # noqa: E402
+
+
+def L(titulo, forma, icono, xp, descripcion, vocab, fuentes=None):
+    leccion = {"titulo": titulo, "forma": forma, "icono": icono, "xp": xp,
+               "descripcion": descripcion, "vocab": [{"en": e, "es": s} for e, s in vocab]}
+    if fuentes:
+        leccion["fuentes"] = fuentes
+    return leccion
+
+
+# ---------------------------------------------------------------------------
+# FUENTES ABIERTAS de las lecciones (página /creditos)
+# Solo contenidos de dominio público o con licencia que permita reutilizarlos
+# (CC BY, CC BY-SA). Los ejercicios son originales de Shiftly: la fuente se usa
+# como referencia del tema y del vocabulario, sin copiar sus textos.
+# ---------------------------------------------------------------------------
+MDN = {"autor": "Colaboradores de MDN (Mozilla)", "licencia": "CC BY-SA 2.5",
+       "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/"}
+
+
+def F(titulo, url, base):
+    return {"titulo": titulo, "url": url, **base}
+
+
+def curso_por_etapas(lecciones, etapas, formas_ciclo, forma_inicio):
+    """Asigna forma y XP según la etapa: la primera lección de cada etapa y la
+    última del curso usan la forma de inicio; el XP sube con el nivel."""
+    xp_por_etapa = [10, 15, 20, 25, 30]
+    salida, numero = [], 0
+    for etapa, cantidad in enumerate(etapas):
+        for j in range(cantidad):
+            leccion = dict(lecciones[numero])
+            numero += 1
+            final = numero == len(lecciones)
+            leccion["forma"] = forma_inicio if j == 0 or final else formas_ciclo[(j - 1) % len(formas_ciclo)]
+            leccion["xp"] = 50 if final else xp_por_etapa[etapa]
+            salida.append(leccion)
+    return salida
+
+
+CURSO_SISTEMAS = curso_por_etapas(LECCIONES_SISTEMAS, ETAPAS_SISTEMAS, ["proceso", "io", "decision"], "inicio")
+ICONOS_SISTEMAS = list(dict.fromkeys(
+    ["bi-terminal", "bi-cpu", "bi-code-slash", "bi-diagram-3", "bi-git", "bi-bug", "bi-database", "bi-cloud-upload"]
+    + [l["icono"] for l in LECCIONES_SISTEMAS]))
 
 
 # ---------------------------------------------------------------------------
@@ -250,33 +293,13 @@ AREAS = [
                    "els": '<polygon points="28,12 118,12 92,74 2,74"/>',
                    "det": '<polygon points="31,18 109,18 106,25 28,25"/>', "cx": 60, "cy": 45},
         },
-        "iconos": ["bi-terminal", "bi-cpu", "bi-code-slash", "bi-diagram-3", "bi-git", "bi-bug", "bi-database", "bi-cloud-upload"],
-        "lecciones": [
-            L("Hello, World: tu equipo de TI", "inicio", "bi-terminal", 10,
-              "Preséntate en un equipo de desarrollo y conoce los roles más comunes.",
-              [("developer", "desarrollador"), ("team lead", "líder de equipo"), ("stand-up meeting", "reunión diaria")]),
-            L("Entrada y salida de datos", "io", "bi-cloud-upload", 15,
-              "Describe en inglés qué datos recibe un programa y qué devuelve.",
-              [("input", "entrada"), ("output", "salida"), ("user prompt", "solicitud al usuario")]),
-            L("Variables y funciones", "proceso", "bi-code-slash", 20,
-              "Explica tu código: nombra variables, funciones y valores de retorno.",
-              [("variable", "variable"), ("function", "función"), ("return value", "valor de retorno")]),
-            L("Condicionales if / else", "decision", "bi-diagram-3", 20,
-              "Habla de decisiones lógicas y ramas de ejecución.",
-              [("condition", "condición"), ("branch", "rama"), ("true / false", "verdadero / falso")]),
-            L("Control de versiones con Git", "proceso", "bi-git", 25,
-              "Comunica cambios con tu equipo usando el vocabulario de Git.",
-              [("commit", "confirmar cambios"), ("pull request", "solicitud de integración"), ("merge conflict", "conflicto de fusión")]),
-            L("Debugging y reporte de errores", "decision", "bi-bug", 25,
-              "Reporta un bug con claridad y propone una solución temporal.",
-              [("bug report", "reporte de error"), ("stack trace", "traza de pila"), ("workaround", "solución temporal")]),
-            L("Bases de datos y consultas", "io", "bi-database", 30,
-              "Describe tablas, llaves y consultas en una reunión técnica.",
-              [("query", "consulta"), ("table", "tabla"), ("primary key", "llave primaria")]),
-            L("Deploy a producción", "inicio", "bi-cloud-upload", 50,
-              "Fin del diagrama: coordina un despliegue y comunica incidentes.",
-              [("deploy", "desplegar"), ("rollback", "revertir"), ("downtime", "tiempo fuera de servicio")]),
-        ],
+        "iconos": ICONOS_SISTEMAS,
+        # Curso completo de 50 lecciones en 5 etapas (curso_sistemas.py)
+        "etapas": ETAPAS_SISTEMAS,
+        # Examen obligatorio al terminar cada etapa (generar.py → XP_EXAMEN)
+        "examenes": True,
+        "formato_id": "{slug}-{n:03d}",
+        "lecciones": CURSO_SISTEMAS,
     },
     {
         "slug": "medicina", "nombre": "Medicina", "titulo_html": "Medicina <span>Clínica</span>",
@@ -302,33 +325,6 @@ AREAS = [
                              "det": '<rect x="34" y="62" width="52" height="5" rx="2.5"/><rect x="34" y="71" width="36" height="5" rx="2.5"/>',
                              "cx": 60, "cy": 39},
         },
-        "iconos": ["bi-hospital", "bi-heart-pulse", "bi-clipboard2-pulse", "bi-capsule", "bi-shield-plus", "bi-lungs", "bi-prescription2", "bi-bandaid", "bi-thermometer-half"],
-        "lecciones": [
-            L("Recepción del paciente", "cruz", "bi-hospital", 10,
-              "Recibe a un paciente, registra sus datos y clasifica la urgencia.",
-              [("admission", "ingreso"), ("medical chart", "expediente"), ("triage", "clasificación de urgencia")]),
-            L("Signos vitales", "corazon", "bi-heart-pulse", 15,
-              "Toma y comunica los signos vitales con precisión.",
-              [("blood pressure", "presión arterial"), ("heart rate", "frecuencia cardiaca"), ("body temperature", "temperatura corporal")]),
-            L("Historia clínica", "portapapeles", "bi-clipboard2-pulse", 20,
-              "Pregunta por antecedentes, alergias y síntomas actuales.",
-              [("medical history", "antecedentes médicos"), ("allergy", "alergia"), ("symptoms", "síntomas")]),
-            L("Medicamentos y dosis", "capsula", "bi-capsule", 20,
-              "Explica una receta, la dosis y los posibles efectos secundarios.",
-              [("dosage", "dosis"), ("prescription", "receta"), ("side effect", "efecto secundario")]),
-            L("Bioseguridad e higiene", "escudo", "bi-shield-plus", 25,
-              "Da instrucciones de protección y control de infecciones.",
-              [("gloves", "guantes"), ("sterile", "estéril"), ("hand hygiene", "higiene de manos")]),
-            L("Sistema respiratorio", "corazon", "bi-lungs", 25,
-              "Evalúa la respiración y comunica la saturación de oxígeno.",
-              [("shortness of breath", "falta de aire"), ("oxygen saturation", "saturación de oxígeno"), ("inhale / exhale", "inhalar / exhalar")]),
-            L("Diagnóstico y tratamiento", "portapapeles", "bi-prescription2", 30,
-              "Comunica un diagnóstico y acuerda un plan de tratamiento.",
-              [("diagnosis", "diagnóstico"), ("treatment plan", "plan de tratamiento"), ("follow-up", "seguimiento")]),
-            L("Urgencias y código azul", "cruz", "bi-bandaid", 50,
-              "Coordina una emergencia con el equipo médico en inglés.",
-              [("emergency room", "sala de urgencias"), ("CPR", "reanimación cardiopulmonar"), ("stable condition", "condición estable")]),
-        ],
     },
     {
         "slug": "gastronomia", "nombre": "Gastronomía", "titulo_html": "Gastro<span>nomía</span>",
@@ -352,33 +348,6 @@ AREAS = [
                       "els": '<circle cx="60" cy="44" r="38"/><rect x="4" y="12" width="8" height="64" rx="4"/><rect x="108" y="12" width="8" height="64" rx="4"/>',
                       "det": '<circle class="trazo" cx="60" cy="44" r="27"/>', "cx": 60, "cy": 44},
         },
-        "iconos": ["bi-people", "bi-basket", "bi-cup-hot", "bi-egg-fried", "bi-basket2", "bi-shield-check", "bi-egg", "bi-bell-fill", "bi-fire"],
-        "lecciones": [
-            L("La brigada de cocina", "gorro", "bi-people", 10,
-              "Conoce los puestos de la cocina profesional y quién da las órdenes.",
-              [("head chef", "chef ejecutivo"), ("sous chef", "subchef"), ("line cook", "cocinero de línea")]),
-            L("Mise en place", "plato", "bi-basket", 15,
-              "Organiza tu estación de trabajo antes del servicio.",
-              [("prep list", "lista de preparación"), ("cutting board", "tabla de cortar"), ("station", "estación")]),
-            L("Caldos y salsas", "olla", "bi-cup-hot", 20,
-              "Describe la preparación de fondos, caldos y salsas madre.",
-              [("stock", "fondo / caldo"), ("simmer", "hervir a fuego lento"), ("reduce", "reducir")]),
-            L("Técnicas de cocción", "sarten", "bi-egg-fried", 20,
-              "Explica técnicas de sartén y control de temperatura.",
-              [("sauté", "saltear"), ("sear", "sellar"), ("deglaze", "desglasar")]),
-            L("Ingredientes y despensa", "plato", "bi-basket2", 25,
-              "Haz inventario y pide ingredientes a proveedores.",
-              [("pantry", "despensa"), ("fresh produce", "productos frescos"), ("spices", "especias")]),
-            L("Seguridad alimentaria", "olla", "bi-shield-check", 25,
-              "Aplica normas de higiene y evita la contaminación cruzada.",
-              [("cross-contamination", "contaminación cruzada"), ("food safety", "inocuidad alimentaria"), ("expiration date", "fecha de caducidad")]),
-            L("Emplatado", "sarten", "bi-egg", 30,
-              "Describe la presentación de un platillo antes de servirlo.",
-              [("plating", "emplatado"), ("garnish", "guarnición / decoración"), ("portion", "porción")]),
-            L("Servicio al cliente", "cloche", "bi-bell-fill", 50,
-              "El platillo final: comunica pedidos entre cocina y sala.",
-              [("order up!", "¡orden lista!"), ("table service", "servicio a la mesa"), ("the check, please", "la cuenta, por favor")]),
-        ],
     },
     {
         "slug": "derecho", "nombre": "Derecho", "titulo_html": "Derecho <span>Corporativo</span>",
@@ -404,33 +373,6 @@ AREAS = [
                         "det": '<line class="trazo" x1="40" y1="22" x2="40" y2="64"/><line class="trazo" x1="80" y1="22" x2="80" y2="64"/>',
                         "cx": 60, "cy": 43},
         },
-        "iconos": ["bi-bank", "bi-file-earmark-text", "bi-briefcase", "bi-hammer", "bi-journal-text", "bi-shield-check", "bi-people", "bi-award"],
-        "lecciones": [
-            L("El sistema legal", "columna", "bi-bank", 10,
-              "Presenta tu despacho y los roles dentro de un caso.",
-              [("law firm", "despacho jurídico"), ("attorney", "abogado"), ("client", "cliente")]),
-            L("Contratos básicos", "pergamino", "bi-file-earmark-text", 15,
-              "Lee y explica las partes esenciales de un contrato.",
-              [("agreement", "acuerdo / convenio"), ("clause", "cláusula"), ("signature", "firma")]),
-            L("Derechos y obligaciones", "balanza", "bi-briefcase", 20,
-              "Equilibra derechos, deberes y responsabilidades legales.",
-              [("rights", "derechos"), ("obligations", "obligaciones"), ("liability", "responsabilidad legal")]),
-            L("En la corte", "mazo", "bi-hammer", 20,
-              "Participa en una audiencia y entiende el veredicto.",
-              [("judge", "juez"), ("hearing", "audiencia"), ("verdict", "veredicto")]),
-            L("Documentos legales", "pergamino", "bi-journal-text", 25,
-              "Identifica documentos procesales y su propósito.",
-              [("affidavit", "declaración jurada"), ("subpoena", "citatorio"), ("notary", "notario")]),
-            L("Propiedad intelectual", "escudo", "bi-shield-check", 25,
-              "Protege marcas, obras e inventos de tus clientes.",
-              [("trademark", "marca registrada"), ("copyright", "derechos de autor"), ("patent", "patente")]),
-            L("Negociación y acuerdos", "balanza", "bi-people", 30,
-              "Negocia términos y llega a un acuerdo extrajudicial.",
-              [("settlement", "acuerdo / arreglo"), ("mediation", "mediación"), ("terms", "términos")]),
-            L("Derecho corporativo", "mazo", "bi-award", 50,
-              "Asesora a una empresa en cumplimiento y fusiones.",
-              [("compliance", "cumplimiento normativo"), ("board of directors", "consejo de administración"), ("merger", "fusión")]),
-        ],
     },
     {
         "slug": "arquitectura", "nombre": "Arquitectura", "titulo_html": "Arqui<span>tectura</span>",
@@ -458,33 +400,6 @@ AREAS = [
                          "det": '<rect x="38" y="62" width="10" height="9" rx="1.5"/><rect x="55" y="62" width="10" height="9" rx="1.5"/><rect x="72" y="62" width="10" height="9" rx="1.5"/><rect x="38" y="14" width="10" height="9" rx="1.5"/><rect x="72" y="14" width="10" height="9" rx="1.5"/>',
                          "cx": 60, "cy": 41},
         },
-        "iconos": ["bi-map", "bi-rulers", "bi-bricks", "bi-cone-striped", "bi-vector-pen", "bi-bounding-box", "bi-tools", "bi-building", "bi-house-gear"],
-        "lecciones": [
-            L("Leer planos", "plano", "bi-map", 10,
-              "Interpreta un plano arquitectónico y su escala.",
-              [("blueprint", "plano"), ("floor plan", "planta arquitectónica"), ("scale", "escala")]),
-            L("Medidas y escalas", "escuadra", "bi-rulers", 15,
-              "Comunica dimensiones, superficies y alturas.",
-              [("dimensions", "dimensiones"), ("square meters", "metros cuadrados"), ("elevation", "alzado")]),
-            L("Materiales de construcción", "bloque", "bi-bricks", 20,
-              "Describe materiales y sus propiedades en obra.",
-              [("concrete", "concreto"), ("steel beam", "viga de acero"), ("brick", "ladrillo")]),
-            L("Seguridad en obra", "casco", "bi-cone-striped", 20,
-              "Da indicaciones de seguridad a tu equipo de construcción.",
-              [("hard hat", "casco"), ("safety harness", "arnés de seguridad"), ("site inspection", "inspección de obra")]),
-            L("Diseño y bocetos", "plano", "bi-vector-pen", 25,
-              "Presenta tus ideas con bocetos y renders.",
-              [("sketch", "boceto"), ("render", "render / visualización"), ("layout", "distribución")]),
-            L("Estructuras", "bloque", "bi-bounding-box", 25,
-              "Explica cimientos, muros de carga y columnas.",
-              [("foundation", "cimentación"), ("load-bearing wall", "muro de carga"), ("column", "columna")]),
-            L("Gestión de obra", "casco", "bi-tools", 30,
-              "Coordina contratistas, presupuesto y calendario.",
-              [("contractor", "contratista"), ("budget", "presupuesto"), ("timeline", "cronograma")]),
-            L("Presentación al cliente", "edificio", "bi-building", 50,
-              "El edificio terminado: presenta el proyecto final a tu cliente.",
-              [("proposal", "propuesta"), ("scale model", "maqueta"), ("walkthrough", "recorrido")]),
-        ],
     },
     {
         "slug": "general", "nombre": "Inglés General", "titulo_html": "Inglés <span>General</span>",
@@ -509,32 +424,28 @@ AREAS = [
                          "els": f'<polygon points="{estrella()}"/>',
                          "det": '<circle cx="60" cy="48" r="9"/>', "cx": 60, "cy": 50},
         },
-        "iconos": ["bi-chat-dots", "bi-globe-americas", "bi-airplane", "bi-compass", "bi-headset", "bi-journal-text", "bi-briefcase", "bi-mic", "bi-translate", "bi-trophy"],
-        "lecciones": [
-            L("Saludos profesionales", "burbuja", "bi-chat-dots", 10,
-              "Preséntate y saluda a colegas de forma profesional.",
-              [("nice to meet you", "mucho gusto"), ("colleague", "colega"), ("let me introduce…", "permíteme presentar…")]),
-            L("Inglés en el trabajo", "globo", "bi-globe-americas", 15,
-              "Habla de tu horario, tus tareas y fechas límite.",
-              [("workplace", "lugar de trabajo"), ("schedule", "horario"), ("deadline", "fecha límite")]),
-            L("Viajes de negocios", "ticket", "bi-airplane", 20,
-              "Resuelve un viaje de trabajo: aeropuerto, hotel y escalas.",
-              [("boarding pass", "pase de abordar"), ("check-in", "registro"), ("layover", "escala")]),
-            L("Dar indicaciones", "brujula", "bi-compass", 20,
-              "Pide y da direcciones dentro y fuera de la oficina.",
-              [("turn left", "gira a la izquierda"), ("across from", "enfrente de"), ("next to", "junto a")]),
-            L("Llamadas y videollamadas", "burbuja", "bi-headset", 25,
-              "Maneja una llamada o reunión en línea sin perder el hilo.",
-              [("hold on", "espera un momento"), ("can you hear me?", "¿me escuchas?"), ("you're on mute", "estás en silencio")]),
-            L("Correos formales", "ticket", "bi-journal-text", 25,
-              "Redacta un correo formal con saludo, cuerpo y cierre.",
-              [("Dear…", "Estimado/a…"), ("please find attached", "adjunto encontrará"), ("best regards", "saludos cordiales")]),
-            L("Entrevista de trabajo", "globo", "bi-briefcase", 30,
-              "Responde preguntas clave en una entrevista en inglés.",
-              [("strengths", "fortalezas"), ("work experience", "experiencia laboral"), ("salary expectations", "expectativas salariales")]),
-            L("Presentaciones en público", "estrella", "bi-mic", 50,
-              "Estrella de dominio: presenta un tema y responde preguntas.",
-              [("slide", "diapositiva"), ("audience", "audiencia"), ("Q&A session", "sesión de preguntas")]),
-        ],
     },
 ]
+
+
+# ---------------------------------------------------------------------------
+# CURSOS COMPLETOS DE LAS DEMÁS CARRERAS (curso_<carrera>.py → cursos.py)
+# Mismo formato que Sistemas: 50 lecciones en 5 etapas, examen al final de
+# cada etapa e IDs de 3 dígitos ("medicina-001" … "-050"). La primera lección
+# de cada etapa y la meta final usan la forma de inicio de la ruta.
+# ---------------------------------------------------------------------------
+FORMA_INICIO = {"medicina": "cruz", "gastronomia": "gorro", "derecho": "columna",
+                "arquitectura": "plano", "general": "burbuja"}
+
+for _area in AREAS:
+    _slug = _area["slug"]
+    if _slug == "sistemas" or _slug not in CURSOS:
+        continue
+    _curso = CURSOS[_slug]
+    _inicio = FORMA_INICIO[_slug]
+    _ciclo = [f for f in _area["formas"] if f != _inicio]
+    _area["etapas"] = _curso["etapas"]
+    _area["examenes"] = True
+    _area["formato_id"] = "{slug}-{n:03d}"
+    _area["lecciones"] = curso_por_etapas(_curso["lecciones"], _curso["etapas"], _ciclo, _inicio)
+    _area["iconos"] = list(dict.fromkeys(l["icono"] for l in _curso["lecciones"]))

@@ -1,6 +1,8 @@
 /* ==========================================================
    SHIFTLY · BANCO DE EJERCICIOS · SISTEMAS Y TI
-   5 ejercicios por cada una de las 8 lecciones de /ruta-sistemas
+   Ejercicios escritos a mano para 8 de las 50 lecciones de /ruta-sistemas
+   (1, 7, 9, 19, 22, 33, 39 y 50). El resto se arma con ejercicios-respaldo.js
+   a partir de rutas-catalogo.js (vocab + frases de tools/generar-rutas/curso_sistemas.py)
    + un set general para lecciones personalizadas.
 
    Tipos de ejercicio:
@@ -27,7 +29,7 @@ window.SHIFTLY_BANCOS.sistemas = {
         // ------------------------------------------------------------------
         {
             numero: 1,
-            id: "sistemas-01",
+            id: "sistemas-001",
             titulo: "Hello, World: tu equipo de TI",
             xp: 10,
             temas: "roles de desarrollo (frontend, backend, fullstack, QA, tech lead), daily standups y presentaciones en equipo",
@@ -92,8 +94,8 @@ window.SHIFTLY_BANCOS.sistemas = {
         },
         // ------------------------------------------------------------------
         {
-            numero: 2,
-            id: "sistemas-02",
+            numero: 7,
+            id: "sistemas-007",
             titulo: "Entrada y salida de datos",
             xp: 15,
             temas: "input/output, parámetros, argumentos, retorno de valores (return), peticiones y respuestas (request/response)",
@@ -157,8 +159,8 @@ window.SHIFTLY_BANCOS.sistemas = {
         },
         // ------------------------------------------------------------------
         {
-            numero: 3,
-            id: "sistemas-03",
+            numero: 9,
+            id: "sistemas-009",
             titulo: "Variables y funciones",
             xp: 20,
             temas: "declaración, asignación, alcance (scope), constantes, tipos de datos (string, boolean, array) y llamadas a funciones",
@@ -222,8 +224,8 @@ window.SHIFTLY_BANCOS.sistemas = {
         },
         // ------------------------------------------------------------------
         {
-            numero: 4,
-            id: "sistemas-04",
+            numero: 19,
+            id: "sistemas-019",
             titulo: "Condicionales if / else",
             xp: 20,
             temas: "operadores lógicos (AND, OR, NOT), evaluación de condiciones true/false, validaciones de formularios y control de flujo",
@@ -287,8 +289,8 @@ window.SHIFTLY_BANCOS.sistemas = {
         },
         // ------------------------------------------------------------------
         {
-            numero: 5,
-            id: "sistemas-05",
+            numero: 22,
+            id: "sistemas-022",
             titulo: "Control de versiones con Git",
             xp: 25,
             temas: "repositorios, commit, branch, pull request, merge y resolución de conflictos (merge conflicts)",
@@ -352,72 +354,79 @@ window.SHIFTLY_BANCOS.sistemas = {
         },
         // ------------------------------------------------------------------
         {
-            numero: 6,
-            id: "sistemas-06",
+            // Lección piloto por nivel (B2). Temas tomados de MDN Web Docs (CC BY-SA 2.5):
+            // «What went wrong? Troubleshooting JavaScript» y «HTTP response status codes».
+            // Los ejercicios son originales de Shiftly; las fuentes se listan en /creditos.
+            numero: 33,
+            id: "sistemas-033",
             titulo: "Debugging y reporte de errores",
             xp: 25,
-            temas: "stack trace, logs, breakpoints, reproducción de bugs y redacción de tickets o issues en inglés",
-            consejo: "Un buen issue incluye: steps to reproduce, expected result y actual result.",
+            temas: "tipos de error (syntax, runtime y logic errors), consola del navegador, códigos de estado HTTP (4xx y 5xx), reproducción de bugs y redacción de issues; gramática B2: voz pasiva en presente perfecto y tercer condicional",
+            consejo: "Un syntax error impide que el código se ejecute; un runtime error aparece mientras se ejecuta; un logic error no muestra ningún mensaje, pero el resultado es incorrecto. En HTTP, los códigos 4xx son errores del cliente y los 5xx, del servidor.",
             terminos: [
-                { en: "stack trace", es: "traza de pila" },
-                { en: "breakpoint", es: "punto de interrupción" },
-                { en: "root cause", es: "causa raíz" },
-                { en: "issue", es: "incidencia / ticket" }
+                { en: "syntax error", es: "error de sintaxis" },
+                { en: "runtime error", es: "error en tiempo de ejecución" },
+                { en: "logic error", es: "error de lógica" },
+                { en: "status code", es: "código de estado" },
+                { en: "steps to reproduce", es: "pasos para reproducir" },
+                { en: "workaround", es: "solución temporal" }
             ],
             ejercicios: [
                 {
                     tipo: "opcion",
-                    enunciado: "Elige la herramienta de depuración",
-                    frase: "Add a ___ on line 42 to pause the code and inspect the variables.",
-                    opciones: ["breakpoint", "branch", "deploy", "response"],
+                    enunciado: "Identifica el tipo de error",
+                    frase: "The code runs without any error message, but the total is wrong: it's a ___ error.",
+                    opciones: ["logic", "syntax", "runtime", "network"],
                     correcta: 0,
-                    explicacion: "Un breakpoint pausa la ejecución en una línea concreta."
+                    explicacion: "Un logic error no muestra mensaje: el programa se ejecuta, pero da un resultado incorrecto. Por eso suele ser el más difícil de encontrar."
                 },
                 {
                     tipo: "emparejar",
-                    enunciado: "Conecta las partes de un reporte de bug",
+                    enunciado: "Conecta cada código HTTP con su significado",
                     pares: [
-                        { en: "stack trace", es: "traza de pila" },
-                        { en: "log", es: "registro" },
-                        { en: "steps to reproduce", es: "pasos para reproducir" },
-                        { en: "expected result", es: "resultado esperado" }
+                        { en: "404 Not Found", es: "El recurso no existe" },
+                        { en: "401 Unauthorized", es: "Falta iniciar sesión" },
+                        { en: "500 Internal Server Error", es: "Falla inesperada del servidor" },
+                        { en: "503 Service Unavailable", es: "Servidor sin servicio temporalmente" }
                     ],
-                    explicacion: "Estas secciones hacen que un ticket sea fácil de resolver."
+                    explicacion: "Los códigos 4xx indican un error del cliente (la petición) y los 5xx, un error del servidor."
                 },
                 {
                     tipo: "completar",
-                    enunciado: "Completa el mensaje a QA",
-                    antes: "I can't",
-                    despues: "the bug on my computer. Can you share the steps?",
-                    respuestas: ["reproduce"],
-                    pista: "Reproducir: «rep…».",
-                    explicacion: "«Reproduce a bug» = hacer que el error vuelva a ocurrir."
+                    enunciado: "Completa la conclusión del análisis del bug (tercer condicional)",
+                    antes: "If we had written a test for this function, we",
+                    despues: "have caught the bug before the release.",
+                    respuestas: ["would", "could", "might"],
+                    pista: "Tercer condicional: If + had + participio, ___ have + participio.",
+                    explicacion: "El tercer condicional habla de un pasado que no ocurrió: «would have caught» = lo habríamos detectado."
                 },
                 {
                     tipo: "ordenar",
-                    enunciado: "Ordena el título del issue",
-                    palabras: ["The", "app", "crashes", "when", "the", "user", "clicks", "save"],
-                    distractores: ["crash", "clicked"],
-                    explicacion: "Los títulos de issues suelen ir en presente simple."
+                    enunciado: "Ordena la actualización del issue (voz pasiva)",
+                    prefijo: "Update:",
+                    palabras: ["the", "bug", "has", "been", "fixed", "in", "version", "2.3"],
+                    sufijo: ".",
+                    distractores: ["was", "fix"],
+                    explicacion: "«Has been fixed» es voz pasiva en presente perfecto: importa que el bug ya quedó corregido, no quién lo corrigió."
                 },
                 {
                     tipo: "escuchar",
-                    enunciado: "Escucha la recomendación",
-                    audio: "Check the error logs to find the root cause.",
+                    enunciado: "Escucha el reporte del equipo",
+                    audio: "The error only happens when the user is offline, so we added a temporary workaround.",
                     opciones: [
-                        "Revisa los registros de errores para encontrar la causa raíz.",
-                        "Borra los registros para liberar espacio en el servidor.",
-                        "Crea un ticket nuevo y asígnalo al líder técnico."
+                        "El error solo ocurre cuando el usuario no tiene conexión, así que agregamos una solución temporal.",
+                        "El error ocurre con todos los usuarios, así que revertimos la última versión.",
+                        "El usuario reportó el error sin conexión y cerramos el ticket."
                     ],
                     correcta: 0,
-                    explicacion: "«Root cause» = el origen real del problema."
+                    explicacion: "«Offline» = sin conexión; «workaround» = solución temporal mientras se corrige la causa raíz."
                 }
             ]
         },
         // ------------------------------------------------------------------
         {
-            numero: 7,
-            id: "sistemas-07",
+            numero: 39,
+            id: "sistemas-039",
             titulo: "Bases de datos y consultas",
             xp: 30,
             temas: "tablas, llaves primarias y foráneas (primary/foreign key), consultas (queries), índices y migraciones",
@@ -481,8 +490,8 @@ window.SHIFTLY_BANCOS.sistemas = {
         },
         // ------------------------------------------------------------------
         {
-            numero: 8,
-            id: "sistemas-08",
+            numero: 50,
+            id: "sistemas-050",
             titulo: "Deploy a producción",
             xp: 50,
             temas: "entornos (staging, production), CI/CD, servidores, variables de entorno y monitoreo post-despliegue",

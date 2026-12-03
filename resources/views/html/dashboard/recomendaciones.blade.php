@@ -318,8 +318,8 @@
     @include('partials.progreso-servidor')
 
     <!-- Progreso real del usuario y recomendaciones -->
-    <script src="{{ asset('js/rutas-catalogo.js') }}"></script>
-    <script src="{{ asset('js/shiftly-progreso.js') }}?v=2"></script>
+    <script src="{{ asset('js/rutas-catalogo.js') }}?v=5"></script>
+    <script src="{{ asset('js/shiftly-progreso.js') }}?v=6"></script>
     <script src="{{ asset('js/recomendaciones.js') }}"></script>
     @include('partials.cumplimiento')
 </body>

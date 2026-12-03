@@ -24,6 +24,10 @@
 </head>
 
 <body class="d-flex flex-column min-vh-100">
+    @php
+        // Los módulos de aprendizaje requieren cuenta: sin sesión, sus botones llevan al registro
+        $enlacePrivado = fn (string $ruta) => auth()->check() ? url($ruta) : url('/registro');
+    @endphp
     @if (session('cuenta_eliminada'))
         <div class="alert alert-success rounded-0 mb-0 text-center fw-bold" role="status">
             Tu cuenta y todos tus datos se eliminaron de forma permanente.
@@ -113,12 +117,14 @@
                     </p>
 
                     <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
-                        <a href="{{ url('/diagnostico') }}" class="btn btn-3d-orange fs-6">
+                        <a href="{{ $enlacePrivado('/diagnostico') }}" class="btn btn-3d-orange fs-6">
                             <i class="bi bi-lightning-charge-fill"></i> Hacer Test de Nivel Gratis
                         </a>
-                        <a href="{{ url('/dashboard') }}" class="btn btn-3d-glass fs-6">
-                            <i class="bi bi-grid-fill me-1"></i> Ir al Dashboard
-                        </a>
+                        @auth
+                            <a href="{{ url('/dashboard') }}" class="btn btn-3d-glass fs-6">
+                                <i class="bi bi-grid-fill me-1"></i> Ir al Dashboard
+                            </a>
+                        @endauth
                     </div>
 
                     <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-4 mt-4 pt-2 text-white-50 small fw-bold">
@@ -211,7 +217,7 @@
                             <h3 class="h5 fw-extrabold mb-1">Examen Diagnóstico</h3>
                             <p class="small text-white-50 mb-3">Gratis · Ubicación A1 – C1</p>
 
-                            <a href="{{ url('/diagnostico') }}" class="btn btn-3d-orange w-100 py-3">
+                            <a href="{{ $enlacePrivado('/diagnostico') }}" class="btn btn-3d-orange w-100 py-3">
                                 <span>Hacer Diagnóstico</span>
                                 <i class="bi bi-arrow-right-circle-fill fs-5"></i>
                             </a>
@@ -241,7 +247,7 @@
                 
                 <!-- 1. Sistemas y Software -->
                 <div class="col">
-                    <a href="{{ url('/ruta-sistemas') }}" class="career-card-img">
+                    <a href="{{ $enlacePrivado('/ruta-sistemas') }}" class="career-card-img">
                         <div class="career-img-wrapper">
                             <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Sistemas y Software">
                             <span class="career-img-badge"><i class="bi bi-laptop me-1 text-warning"></i> TI</span>
@@ -255,7 +261,7 @@
 
                 <!-- 2. Medicina y Salud -->
                 <div class="col">
-                    <a href="{{ url('/ruta-medicina') }}" class="career-card-img">
+                    <a href="{{ $enlacePrivado('/ruta-medicina') }}" class="career-card-img">
                         <div class="career-img-wrapper">
                             <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Medicina y Salud">
                             <span class="career-img-badge"><i class="bi bi-heart-pulse-fill me-1 text-danger"></i> Salud</span>
@@ -269,7 +275,7 @@
 
                 <!-- 3. Gastronomía -->
                 <div class="col">
-                    <a href="{{ url('/ruta-gastronomia') }}" class="career-card-img">
+                    <a href="{{ $enlacePrivado('/ruta-gastronomia') }}" class="career-card-img">
                         <div class="career-img-wrapper">
                             <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="Gastronomía">
                             <span class="career-img-badge"><i class="bi bi-cup-hot-fill me-1 text-warning"></i> Chef</span>
@@ -283,7 +289,7 @@
 
                 <!-- 4. Derecho Corporativo -->
                 <div class="col">
-                    <a href="{{ url('/ruta-derecho') }}" class="career-card-img">
+                    <a href="{{ $enlacePrivado('/ruta-derecho') }}" class="career-card-img">
                         <div class="career-img-wrapper">
                             <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80" alt="Derecho Corporativo">
                             <span class="career-img-badge"><i class="bi bi-bank2 me-1 text-info"></i> Legal</span>
@@ -297,7 +303,7 @@
 
                 <!-- 5. Arquitectura -->
                 <div class="col">
-                    <a href="{{ url('/ruta-arquitectura') }}" class="career-card-img">
+                    <a href="{{ $enlacePrivado('/ruta-arquitectura') }}" class="career-card-img">
                         <div class="career-img-wrapper">
                             <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Arquitectura">
                             <span class="career-img-badge"><i class="bi bi-building me-1 text-primary"></i> Diseño</span>
@@ -311,7 +317,7 @@
 
                 <!-- 6. Inglés General -->
                 <div class="col">
-                    <a href="{{ url('/ruta-general') }}" class="career-card-img">
+                    <a href="{{ $enlacePrivado('/ruta-general') }}" class="career-card-img">
                         <div class="career-img-wrapper">
                             <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="Inglés General">
                             <span class="career-img-badge"><i class="bi bi-globe-americas me-1 text-info"></i> Global</span>
@@ -390,7 +396,7 @@
                         <span class="text-uppercase fw-extrabold small" style="color: var(--orange-bright);">Ruta Progresiva</span>
                         <h3 class="h4 fw-extrabold mb-0" style="color: var(--purple-dark);">Niveles de Dominio en Shiftly</h3>
                     </div>
-                    <a href="{{ url('/ruta-aprendizaje') }}" class="btn btn-3d-purple py-2 px-4 fs-6">
+                    <a href="{{ $enlacePrivado('/ruta-aprendizaje') }}" class="btn btn-3d-purple py-2 px-4 fs-6">
                         Ver Mapa de Ruta
                     </a>
                 </div>
@@ -550,9 +556,15 @@
                     <p class="text-white-50 mb-4 fs-5">
                         Crea tu perfil gratuito, elige tu especialidad y completa tu primera lección en menos de 3 minutos.
                     </p>
-                    <a href="{{ url('/registro') }}" class="btn btn-3d-orange fs-6 px-5 py-3">
-                        Crear Cuenta Gratis <i class="bi bi-arrow-right-circle-fill"></i>
-                    </a>
+                    @guest
+                        <a href="{{ url('/registro') }}" class="btn btn-3d-orange fs-6 px-5 py-3">
+                            Crear Cuenta Gratis <i class="bi bi-arrow-right-circle-fill"></i>
+                        </a>
+                    @else
+                        <a href="{{ url('/dashboard') }}" class="btn btn-3d-orange fs-6 px-5 py-3">
+                            Ir a mi panel <i class="bi bi-arrow-right-circle-fill"></i>
+                        </a>
+                    @endguest
                 </div>
             </div>
         </div>

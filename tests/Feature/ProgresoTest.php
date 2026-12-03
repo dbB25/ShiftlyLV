@@ -17,10 +17,10 @@ class ProgresoTest extends TestCase
     private function rutaConAvance(): array
     {
         return [
-            'completadas' => ['sistemas-01', 'sistemas-02'],
-            'xp' => ['sistemas-01' => 10, 'sistemas-02' => 15],
+            'completadas' => ['sistemas-001', 'sistemas-007'],
+            'xp' => ['sistemas-001' => 10, 'sistemas-007' => 15],
             'ejercicios' => [
-                'sistemas-02' => [
+                'sistemas-007' => [
                     'aciertosPrimerIntento' => 7,
                     'total' => 8,
                     'vidas' => 4,
@@ -30,8 +30,8 @@ class ProgresoTest extends TestCase
                 ],
             ],
             'errores' => [[
-                'clave' => 'sistemas-02|opcion|The program ___ data',
-                'leccionId' => 'sistemas-02',
+                'clave' => 'sistemas-007|opcion|The program ___ data',
+                'leccionId' => 'sistemas-007',
                 'leccionTitulo' => 'Entrada y salida de datos',
                 'ejercicio' => ['tipo' => 'opcion', 'frase' => 'The program ___ data'],
                 'fecha' => '2026-11-22T10:00:00Z',
@@ -55,7 +55,7 @@ class ProgresoTest extends TestCase
             ->assertJson(['lecciones_completadas' => 2, 'xp' => 25]);
 
         $this->assertDatabaseHas('progreso_lecciones', [
-            'leccion_clave' => 'sistemas-02',
+            'leccion_clave' => 'sistemas-007',
             'completada' => true,
             'xp' => 15,
             'aciertos_primer_intento' => 7,
@@ -65,9 +65,9 @@ class ProgresoTest extends TestCase
 
         $this->actingAs($usuario)->getJson('/progreso')
             ->assertOk()
-            ->assertJsonPath('rutas.sistemas.completadas', ['sistemas-01', 'sistemas-02'])
-            ->assertJsonPath('rutas.sistemas.ejercicios.sistemas-02.total', 8)
-            ->assertJsonPath('rutas.sistemas.errores.0.leccionId', 'sistemas-02')
+            ->assertJsonPath('rutas.sistemas.completadas', ['sistemas-001', 'sistemas-007'])
+            ->assertJsonPath('rutas.sistemas.ejercicios.sistemas-007.total', 8)
+            ->assertJsonPath('rutas.sistemas.errores.0.leccionId', 'sistemas-007')
             ->assertJsonPath('rutas.medicina.completadas', []);
     }
 
@@ -136,6 +136,23 @@ class ProgresoTest extends TestCase
         $this->actingAs($usuario)->getJson('/progreso')->assertJsonPath('diagnostico.nivel', 'B1');
     }
 
+    public function test_el_diagnostico_adaptativo_guarda_el_shiftly_score_y_valida_nivel_y_puntaje(): void
+    {
+        $usuario = User::factory()->create();
+        $base = ['nivel' => 'B2', 'score' => 112, 'carrera' => 'Medicina', 'carreraSlug' => 'medicina', 'aciertos' => 8, 'total' => 10, 'revision' => [], 'fecha' => '2026-12-01T10:00:00Z'];
+
+        $this->actingAs($usuario)->postJson('/progreso/diagnostico', ['resultado' => $base])->assertCreated();
+        $this->actingAs($usuario)->getJson('/progreso')
+            ->assertJsonPath('diagnostico.score', 112)
+            ->assertJsonPath('diagnostico.carreraSlug', 'medicina');
+
+        foreach ([['nivel' => 'Z9'], ['score' => 161], ['score' => -1], ['carreraSlug' => 'astronomia']] as $invalido) {
+            $this->actingAs($usuario)
+                ->postJson('/progreso/diagnostico', ['resultado' => array_merge($base, $invalido)])
+                ->assertUnprocessable();
+        }
+    }
+
     public function test_crud_de_lecciones_personalizadas(): void
     {
         $usuario = User::factory()->create();
@@ -169,8 +186,8 @@ class ProgresoTest extends TestCase
 
         // Su avance se borra junto con la lección
         $this->actingAs($usuario)->putJson('/progreso/rutas/sistemas', [
-            'completadas' => ['sistemas-01', $id],
-            'xp' => ['sistemas-01' => 10, $id => 30],
+            'completadas' => ['sistemas-001', $id],
+            'xp' => ['sistemas-001' => 10, $id => 30],
         ])->assertOk();
 
         // DELETE
@@ -178,7 +195,7 @@ class ProgresoTest extends TestCase
 
         $this->assertDatabaseCount('lecciones_personalizadas', 0);
         $this->assertDatabaseMissing('progreso_lecciones', ['leccion_clave' => $id]);
-        $this->assertDatabaseHas('progreso_lecciones', ['leccion_clave' => 'sistemas-01']);
+        $this->assertDatabaseHas('progreso_lecciones', ['leccion_clave' => 'sistemas-001']);
     }
 
     public function test_valida_las_lecciones_personalizadas_en_espanol(): void

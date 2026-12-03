@@ -22,6 +22,21 @@ class CumplimientoTest extends TestCase
         }
     }
 
+    public function test_creditos_lista_las_fuentes_abiertas_de_las_lecciones_con_su_licencia(): void
+    {
+        $fuentes = json_decode(file_get_contents(resource_path('data/fuentes-lecciones.json')), true);
+        $this->assertNotEmpty($fuentes);
+
+        $respuesta = $this->get('/creditos')->assertOk()->assertSee('Fuentes abiertas de las lecciones');
+        foreach ($fuentes as $leccion) {
+            foreach ($leccion['fuentes'] as $fuente) {
+                $respuesta->assertSee($fuente['url'], false)->assertSee($fuente['licencia']);
+                // Shiftly cobra (reembolsos): no se aceptan licencias "no comercial" ni "sin derivados"
+                $this->assertDoesNotMatchRegularExpression('/\b(NC|ND)\b/', $fuente['licencia']);
+            }
+        }
+    }
+
     public function test_las_paginas_publicas_enlazan_los_documentos_legales_y_el_banner(): void
     {
         foreach (['/', '/login', '/registro', '/contacto', '/servicios'] as $ruta) {

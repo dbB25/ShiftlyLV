@@ -31,9 +31,6 @@ class RutasTest extends TestCase
             'inicio' => ['/'],
             'contacto' => ['/contacto'],
             'servicios' => ['/servicios'],
-            'login' => ['/login'],
-            'registro' => ['/registro'],
-            'recuperar password' => ['/recuperar-password'],
             'perfil' => ['/perfil'],
             'dashboard' => ['/dashboard'],
             'ruta de aprendizaje' => ['/ruta-aprendizaje'],
@@ -56,6 +53,62 @@ class RutasTest extends TestCase
     public function test_la_pagina_carga_correctamente(string $url): void
     {
         $this->get($url)->assertOk();
+    }
+
+    public static function paginasDeAcceso(): array
+    {
+        return [
+            'login' => ['/login'],
+            'registro' => ['/registro'],
+            'recuperar password' => ['/recuperar-password'],
+        ];
+    }
+
+    #[DataProvider('paginasDeAcceso')]
+    public function test_las_paginas_de_acceso_cargan_para_invitados(string $url): void
+    {
+        auth()->logout();
+
+        $this->get($url)->assertOk();
+    }
+
+    #[DataProvider('paginasDeAcceso')]
+    public function test_con_sesion_las_paginas_de_acceso_redirigen_al_dashboard(string $url): void
+    {
+        $this->get($url)->assertRedirect(route('dashboard'));
+    }
+
+    public function test_con_sesion_no_aparecen_botones_de_login_ni_registro(): void
+    {
+        foreach (['/', '/glosario', '/dashboard', '/perfil', '/ejercicios', '/servicios', '/contacto'] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertDontSee('href="'.url('/login').'"', false)
+                ->assertDontSee('href="'.url('/registro').'"', false);
+        }
+
+        $this->get('/glosario')->assertSee('Cerrar sesión');
+    }
+
+    public function test_sin_sesion_las_paginas_publicas_no_enlazan_a_paginas_privadas(): void
+    {
+        auth()->logout();
+        $privadas = ['dashboard', 'perfil', 'ejercicios', 'glosario', 'diagnostico', 'recomendaciones',
+            'ruta-aprendizaje', 'ruta-sistemas', 'ruta-medicina', 'ruta-gastronomia', 'ruta-derecho',
+            'ruta-arquitectura', 'ruta-general'];
+
+        $publicas = ['/', '/servicios', '/contacto', '/login', '/registro', '/recuperar-password',
+            '/privacidad', '/terminos', '/cookies', '/reembolsos', '/creditos'];
+
+        foreach ($publicas as $publica) {
+            $html = $this->get($publica)->assertOk()->getContent();
+
+            foreach ($privadas as $privada) {
+                $this->assertStringNotContainsString(
+                    'href="'.url('/'.$privada).'"', $html, "{$publica} enlaza a /{$privada} sin sesión"
+                );
+            }
+        }
     }
 
     public static function carreras(): array
