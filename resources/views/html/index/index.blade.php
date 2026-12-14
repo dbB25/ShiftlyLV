@@ -103,11 +103,6 @@
 
                 <!-- Columna Izquierda -->
                 <div class="col-lg-6 text-center text-lg-start">
-                    <div class="d-inline-flex align-items-center gap-2 badge-streak mb-3">
-                        <i class="bi bi-fire fs-5" style="color: var(--orange-bright);"></i>
-                        <span>Proyecto estudiantil · Universidad Politécnica de Pachuca</span>
-                    </div>
-
                     <h1 class="display-4 fw-extrabold mb-3" style="line-height: 1.15;">
                         Domina el inglés de tu <span style="color: var(--orange-bright);">carrera profesional</span> jugando.
                     </h1>
