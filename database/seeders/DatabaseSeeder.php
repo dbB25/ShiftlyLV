@@ -10,18 +10,30 @@ use Illuminate\Database\Seeder;
  *
  *   php artisan db:seed                        → todas las tablas
  *   php artisan db:seed --class=DiagnosticoSeeder   → solo una tabla
+ *
+ * En producción (APP_ENV=production) solo se carga el contenido: áreas,
+ * lecciones, términos y ejercicios. El alumno de prueba y su avance no se
+ * crean, porque su contraseña es pública en el README.
  */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Contenido del panel de gestión
         $this->call([
-            // Usuario y contenido del panel de gestión
-            UsuarioSeeder::class,
             AreaSeeder::class,
             LeccionSeeder::class,
             TerminoSeeder::class,
             EjercicioSeeder::class,
+        ]);
+
+        if (app()->isProduction()) {
+            return;
+        }
+
+        $this->call([
+            // Alumno de prueba
+            UsuarioSeeder::class,
             ProgresoSeeder::class,
 
             // Avance del alumno en las rutas (el orden importa por las llaves foráneas)

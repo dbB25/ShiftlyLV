@@ -16,6 +16,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'solo.microsoft' => \App\Http\Middleware\SoloMicrosoft::class,
         ]);
 
+        // En producción la app corre detrás del balanceador de la plataforma
+        // (Laravel Cloud, Render, etc.), que recibe el HTTPS y reenvía por HTTP.
+        // Confiar en sus cabeceras X-Forwarded-* hace que Laravel genere enlaces
+        // https:// y marque las cookies como seguras.
+        $middleware->trustProxies(at: '*');
+
         // Cabeceras de seguridad (clickjacking, MIME sniffing, Referrer, permisos)
         $middleware->web(append: [
             \App\Http\Middleware\CabecerasSeguridad::class,

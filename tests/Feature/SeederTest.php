@@ -60,4 +60,22 @@ class SeederTest extends TestCase
             ->assertJsonPath('diagnostico.nivel', 'B1')
             ->assertJsonPath('actividad.meta', 30);
     }
+
+    public function test_en_produccion_solo_carga_contenido_sin_el_alumno_de_prueba(): void
+    {
+        $this->app['env'] = 'production';
+
+        // En producción db:seed pide confirmación; --force es lo que se usa al desplegar.
+        $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true])
+            ->assertSuccessful();
+
+        $this->assertDatabaseMissing('users', ['email' => UsuarioSeeder::EMAIL]);
+        $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('progresos', 0);
+        $this->assertDatabaseCount('progreso_lecciones', 0);
+
+        foreach (['areas', 'lecciones', 'terminos', 'ejercicios'] as $tabla) {
+            $this->assertDatabaseCount($tabla, self::FILAS_POR_TABLA[$tabla]);
+        }
+    }
 }

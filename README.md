@@ -19,13 +19,14 @@ Proyecto de la materia **Aplicaciones Web** (Septiembre–Diciembre 2026): aplic
 9. [Pruebas](#pruebas)
 10. [Cumplimiento de la rúbrica](#cumplimiento-de-la-rúbrica)
 11. [Solución de problemas](#solución-de-problemas)
-12. [Flujo de trabajo con Git](#flujo-de-trabajo-con-git)
-13. [Tecnologías](#tecnologías)
-14. [Características principales](#características-principales)
-15. [Estructura del proyecto](#estructura-del-proyecto)
-16. [Evidencias de interfaz](#evidencias-de-interfaz)
-17. [Historial de integración](#historial-de-integración)
-18. [Pendientes y decisiones abiertas](#pendientes-y-decisiones-abiertas)
+12. [Publicar en producción](#publicar-en-producción)
+13. [Flujo de trabajo con Git](#flujo-de-trabajo-con-git)
+14. [Tecnologías](#tecnologías)
+15. [Características principales](#características-principales)
+16. [Estructura del proyecto](#estructura-del-proyecto)
+17. [Evidencias de interfaz](#evidencias-de-interfaz)
+18. [Historial de integración](#historial-de-integración)
+19. [Pendientes y decisiones abiertas](#pendientes-y-decisiones-abiertas)
 
 ---
 
@@ -303,7 +304,7 @@ Las migraciones están en `database/migrations`, las factories en `database/fact
 php artisan test
 ```
 
-Hay **61 pruebas** (213 aserciones) en `tests/Feature`:
+Hay **127 pruebas** en `tests/Feature`. Las principales:
 
 | Archivo | Qué comprueba |
 | --- | --- |
@@ -312,7 +313,10 @@ Hay **61 pruebas** (213 aserciones) en `tests/Feature`:
 | `RegistroTest.php` | Registro con carrera, correo repetido y carrera inválida |
 | `RutasTest.php` | Que todas las páginas cargan y traen sus scripts |
 | `ProgresoTest.php` | Guardar y leer el avance de una ruta, reiniciarla, actividad diaria, práctica libre, diagnóstico sin duplicados, CRUD de lecciones personalizadas, validación en español y que un alumno no toque lo de otro |
-| `SeederTest.php` | Que los seeders llenan cada tabla, no duplican al repetirse y que el alumno de prueba entra y ve su progreso |
+| `SeederTest.php` | Que los seeders llenan cada tabla, no duplican al repetirse y que el alumno de prueba entra y ve su progreso; en producción no se crea el alumno de prueba |
+| `SeguridadTest.php` | Control de acceso al panel, que un alumno no toque datos de otro, asignación masiva, fuerza bruta, recuperación de contraseña y cabeceras de seguridad |
+| `MicrosoftLoginTest.php` | Inicio de sesión con Microsoft Entra ID y acceso al panel `/gestion` |
+| `ProxyHttpsTest.php` | Que detrás del balanceador de la plataforma Laravel genere enlaces `https://` |
 
 Las pruebas usan SQLite en memoria (ver `phpunit.xml`), así que no tocan tu base de PostgreSQL. Necesitan la extensión `pdo_sqlite`.
 
@@ -335,7 +339,7 @@ Qué se hizo en cada criterio del examen parcial, dónde está en el código y c
 **Qué se hizo**
 
 - `.env.example` configurado para PostgreSQL (`DB_CONNECTION=pgsql`, host, puerto 5432, base `shiftly` y usuario), sin contraseña real; `.env` está en `.gitignore`.
-- 19 migraciones que crean todo desde cero: `users`, `areas`, `lecciones`, `ejercicios`, `terminos`, `progresos`, las tablas del avance del alumno (`progreso_rutas`, `progreso_lecciones`, `errores_ejercicios`, `actividad_diaria`, `lecciones_personalizadas`, `practicas_libres`, `diagnosticos`) y las tablas internas de Laravel (sesiones, caché y colas).
+- 24 migraciones que crean todo desde cero: `users`, `areas`, `lecciones`, `ejercicios`, `terminos`, `progresos`, las tablas del avance del alumno (`progreso_rutas`, `progreso_lecciones`, `errores_ejercicios`, `actividad_diaria`, `lecciones_personalizadas`, `practicas_libres`, `diagnosticos`) y las tablas internas de Laravel (sesiones, caché y colas).
 - Tipos de dato adecuados: `string` con longitud (`titulo` 150, `nombre` 80), `text`, `boolean` con valor por defecto, `decimal(5,2)` y `jsonb`.
 - Restricciones `unique`, `nullable` y `default`, incluidos únicos compuestos: título por área, título por lección, término por área y progreso por usuario y lección.
 - Llaves foráneas con `constrained()` y política de borrado explícita: `restrictOnDelete` en `lecciones.area_id` y `cascadeOnDelete` en las demás.
@@ -459,6 +463,55 @@ Capturas: [mensaje de éxito](public/img/capturas/14-lecciones-mensaje-exito.jpg
 | Los cambios del `.env` no se aplican | Configuración en caché | `php artisan config:clear` |
 | `vendor/autoload.php` no existe | Faltan dependencias | `composer install` |
 | Una página redirige al login | La ruta es privada | Inicia sesión con el usuario de prueba |
+
+---
+
+## Publicar en producción
+
+El código ya está preparado para un servidor público. Lo que falta es configuración que no va en el repositorio.
+
+### Variables de entorno
+
+Se capturan en el panel de la plataforma (o en el `.env` del servidor), nunca en Git. Parten de `.env.example` con estos cambios:
+
+| Variable | Valor en producción | Por qué |
+| --- | --- | --- |
+| `APP_ENV` | `production` | Desactiva datos de prueba y avisos de desarrollo |
+| `APP_DEBUG` | `false` | Con `true`, un error muestra contraseñas y rutas internas |
+| `APP_KEY` | Una llave nueva (`php artisan key:generate --show`) | Cifra sesiones y cookies; no reutilices la de tu computadora |
+| `APP_URL` | `https://tu-dominio` | Los enlaces y el inicio de sesión con Microsoft la usan |
+| `SESSION_SECURE_COOKIE` | `true` | La cookie de sesión solo viaja por HTTPS |
+| `DB_*` | Los de la base PostgreSQL del servidor | Conexión a la base |
+| `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | Los de un servicio SMTP real | Con `log`, recuperar contraseña y el formulario de contacto no envían correos |
+| `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TENANT_ID` | Los del registro de la app en Azure | Acceso al panel `/gestion` |
+| `AZURE_REDIRECT_URI` | `https://tu-dominio/auth/microsoft/callback` | Debe coincidir con la registrada en Azure |
+| `GESTION_ADMINS` | Correos de los administradores, separados por comas | Vacío = nadie entra al panel |
+
+### Pasos fuera del código
+
+1. **Microsoft Entra ID:** en el portal de Azure, en el registro de la app, agrega la dirección de retorno `https://tu-dominio/auth/microsoft/callback`. Microsoft no acepta `http://` fuera de localhost.
+2. **Correo:** crea una cuenta en un servicio SMTP y copia sus datos en las variables `MAIL_*`.
+3. **Dominio y HTTPS:** conecta el dominio. Las plataformas administradas emiten el certificado solas; en un VPS usa Let's Encrypt.
+
+### Comandos
+
+```bash
+# Compilar (no hace falta npm: las vistas no usan Vite)
+composer install --no-dev --optimize-autoloader
+
+# Desplegar
+php artisan migrate --force
+php artisan db:seed --force    # solo la primera vez: carga áreas, lecciones, términos y ejercicios
+php artisan optimize
+```
+
+Con `APP_ENV=production`, `db:seed` **no** crea el alumno `prueba@shiftly.com`, porque su contraseña es pública en este README.
+
+### Qué ya está resuelto en el código
+
+- **HTTPS detrás del balanceador:** `bootstrap/app.php` confía en las cabeceras `X-Forwarded-*` (`trustProxies`), así que Laravel genera enlaces `https://` aunque la plataforma le reenvíe el tráfico por HTTP.
+- **Sin datos de prueba en producción:** `DatabaseSeeder` solo carga el contenido cuando `APP_ENV=production`.
+- **Cabeceras de seguridad** en todas las respuestas (`CabecerasSeguridad`).
 
 ---
 
