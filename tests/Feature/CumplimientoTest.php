@@ -31,7 +31,7 @@ class CumplimientoTest extends TestCase
         foreach ($fuentes as $leccion) {
             foreach ($leccion['fuentes'] as $fuente) {
                 $respuesta->assertSee($fuente['url'], false)->assertSee($fuente['licencia']);
-                // Shiftly cobra (reembolsos): no se aceptan licencias "no comercial" ni "sin derivados"
+                // ShiftlyLV cobra (reembolsos): no se aceptan licencias "no comercial" ni "sin derivados"
                 $this->assertDoesNotMatchRegularExpression('/\b(NC|ND)\b/', $fuente['licencia']);
             }
         }

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Examen Diagnóstico de Nivel</title>
+    <title>ShiftlyLV - Examen Diagnóstico de Nivel</title>
 
     <!-- Bootstrap 5 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -28,8 +28,8 @@
         <nav class="navbar navbar-expand-lg navbar-dark navbar-shiftly py-3">
             <div class="container-xl">
                 <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold fs-3 text-decoration-none text-white" href="{{ url('/') }}" style="color: #FFFFFF !important;">
-                    <img src="{{ asset('img/logotipo interfaz.svg') }}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/52154E/ffffff?text=S';" alt="Logo de Shiftly" width="40" height="40">
-                    <span style="color: #FFFFFF !important;">Shiftly</span>
+                    <img src="{{ asset('img/logotipo interfaz.svg') }}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/52154E/ffffff?text=S';" alt="Logo de ShiftlyLV" width="40" height="40">
+                    <span style="color: #FFFFFF !important;">ShiftlyLV</span>
                 </a>
 
                 <div class="ms-auto d-flex align-items-center gap-3">
@@ -85,7 +85,7 @@
                 <p class="text-muted mx-auto mb-4" style="max-width: 620px;">
                     <strong>10 preguntas adaptativas</strong> de gramática, vocabulario de tu carrera y comprensión auditiva.
                     Empiezas en nivel B1: si aciertas dos seguidas la dificultad sube y si fallas, baja.
-                    Al terminar obtienes tu <strong>Shiftly Score (0–160)</strong> y desbloqueamos tu ruta desde la lección que te corresponde.
+                    Al terminar obtienes tu <strong>ShiftlyLV Score (0–160)</strong> y desbloqueamos tu ruta desde la lección que te corresponde.
                 </p>
 
                 <!-- Selección de Carrera Objetivo -->
@@ -228,13 +228,13 @@
                     <h2 class="display-6 fw-extrabold mb-1 text-white" id="resultado-nivel-nombre">Intermedio (B1)</h2>
                     <p class="mb-4 resultado-descripcion mx-auto" id="resultado-descripcion">Descripción del nivel obtenido.</p>
 
-                    <!-- Shiftly Score 0–160 -->
+                    <!-- ShiftlyLV Score 0–160 -->
                     <div class="score-panel mx-auto text-start">
                         <div class="d-flex justify-content-between align-items-end mb-2">
-                            <span class="fw-extrabold small text-uppercase score-etiqueta">Shiftly Score</span>
+                            <span class="fw-extrabold small text-uppercase score-etiqueta">ShiftlyLV Score</span>
                             <span class="score-numero"><strong id="resultado-score">0</strong><small> / 160</small></span>
                         </div>
-                        <div class="score-barra" role="img" id="resultado-score-barra" aria-label="Shiftly Score">
+                        <div class="score-barra" role="img" id="resultado-score-barra" aria-label="ShiftlyLV Score">
                             <div class="score-relleno" id="resultado-score-relleno" style="width: 0%;"></div>
                             <span class="score-marca" style="left: 18.75%;"></span>
                             <span class="score-marca" style="left: 37.5%;"></span>
@@ -331,7 +331,7 @@
     <footer id="normalFooter" class="footer-shiftly py-4 mt-auto">
         <div class="container-xl text-center">
             <p class="small text-white-50 mb-0">
-                &copy; 2026 Shiftly · En Shiftly creemos que el inglés puede llevarte más lejos.
+                &copy; 2026 ShiftlyLV · En ShiftlyLV creemos que el inglés puede llevarte más lejos.
             </p>
         </div>
         @include('partials.enlaces-legales')
@@ -352,7 +352,7 @@
     <script src="{{ asset('js/rutas-catalogo.js') }}?v=5"></script>
     <script src="{{ asset('js/shiftly-progreso.js') }}?v=6"></script>
 
-    <!-- Diagnóstico adaptativo: banco de preguntas, motor (reglas y Shiftly Score) e interfaz -->
+    <!-- Diagnóstico adaptativo: banco de preguntas, motor (reglas y ShiftlyLV Score) e interfaz -->
     <script src="{{ asset('js/diagnostico-banco.js') }}?v=1"></script>
     <script src="{{ asset('js/diagnostico-motor.js') }}?v=2"></script>
     <script src="{{ asset('js/diagnostico.js') }}?v=6"></script>

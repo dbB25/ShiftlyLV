@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Biblioteca de Repaso y Glosario Técnico</title>
+    <title>ShiftlyLV - Biblioteca de Repaso y Glosario Técnico</title>
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -30,8 +30,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-shiftly sticky-top py-3">
         <div class="container-xl">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold fs-3 text-decoration-none text-white" href="{{ url('/') }}" style="color: #FFFFFF !important;">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/52154E/ffffff?text=S';" alt="Shiftly Logo" width="42" height="42">
-                <span style="color: #FFFFFF !important;">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/52154E/ffffff?text=S';" alt="ShiftlyLV Logo" width="42" height="42">
+                <span style="color: #FFFFFF !important;">ShiftlyLV</span>
             </a>
 
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarShiftly" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarShiftly">
@@ -74,7 +74,7 @@
                         <i class="bi bi-journal-bookmark-fill" style="color: var(--orange-bright);"></i>
                         <span>REPASO Y VOCABULARIO TÉCNICO</span>
                     </div>
-                    <h1 class="display-5 fw-extrabold mb-2">Biblioteca de Repaso Shiftly</h1>
+                    <h1 class="display-5 fw-extrabold mb-2">Biblioteca de Repaso ShiftlyLV</h1>
                     <p class="text-white-50 lead fs-6 mb-0">
                         Selecciona tu área profesional para explorar, escuchar la pronunciación (voz sintetizada) y poner a prueba tu memoria revelando cada traducción.
                     </p>
@@ -488,8 +488,8 @@
     <footer class="footer-shiftly py-4 mt-auto">
         <div class="container-xl d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="30" height="30">
-                <span class="fw-bold">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="30" height="30">
+                <span class="fw-bold">ShiftlyLV</span>
                 <span class="text-white-50 small ms-2">&copy; 2026 Todos los derechos reservados.</span>
             </div>
             <div class="d-flex flex-wrap gap-4 small">

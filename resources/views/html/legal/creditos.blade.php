@@ -3,7 +3,7 @@
 @section('titulo', 'Créditos y licencias')
 
 @section('contenido')
-    <p>Recursos de terceros que usa Shiftly y la licencia que permite usarlos.</p>
+    <p>Recursos de terceros que usa ShiftlyLV y la licencia que permite usarlos.</p>
 
     <div class="table-responsive">
         <table class="table table-sm align-middle">
@@ -12,7 +12,7 @@
                 <tr><th scope="col">Recurso</th><th scope="col">Uso</th><th scope="col">Licencia</th></tr>
             </thead>
             <tbody>
-                <tr><td>Logotipo e íconos PWA de Shiftly</td><td>Marca</td><td>Creación propia del equipo Shiftly</td></tr>
+                <tr><td>Logotipo e íconos PWA de ShiftlyLV</td><td>Marca</td><td>Creación propia del equipo ShiftlyLV</td></tr>
                 <tr><td>Capturas de pantalla (<code>img/capturas</code>, <code>img/*.jpeg</code>)</td><td>Documentación</td><td>Capturas propias de la aplicación</td></tr>
                 <tr><td>Fotografías de carreras (images.unsplash.com)</td><td>Inicio y Glosario</td><td><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Licencia Unsplash</a>: uso comercial gratuito, sin atribución obligatoria</td></tr>
                 <tr><td>Plus Jakarta Sans</td><td>Tipografía principal</td><td>SIL Open Font License 1.1</td></tr>
@@ -29,7 +29,7 @@
     <h2 class="h5 mt-4" id="fuentes-lecciones">Fuentes abiertas de las lecciones</h2>
     <p>
         Algunas lecciones se basan en materiales educativos gratuitos con licencia abierta. Los usamos como referencia
-        del tema y del vocabulario; los ejercicios, explicaciones y audios son originales de Shiftly. El nivel MCER de
+        del tema y del vocabulario; los ejercicios, explicaciones y audios son originales de ShiftlyLV. El nivel MCER de
         cada lección es orientativo.
     </p>
     @if (empty($fuentesLecciones ?? []))

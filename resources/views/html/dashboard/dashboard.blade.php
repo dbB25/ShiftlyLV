@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Panel del Usuario</title>
+    <title>ShiftlyLV - Panel del Usuario</title>
 
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Estilos de Shiftly -->
+    <!-- Estilos de ShiftlyLV -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
 
@@ -30,8 +30,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3 sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold fs-3 d-flex align-items-center gap-2" href="{{ url('/') }}">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="38" height="38">
-                <span>Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="38" height="38">
+                <span>ShiftlyLV</span>
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarContent">
                 <span class="navbar-toggler-icon"></span>
@@ -60,7 +60,7 @@
         <div class="text-center mb-5">
             <span class="badge rounded-pill px-3 py-2 text-uppercase fw-bold mb-2" style="background-color: var(--orange-bright); color: var(--white);">Mi Cuenta</span>
             <h1 class="display-5 fw-extrabold mb-2" style="color: var(--purple-dark);">Panel del Usuario</h1>
-            <p class="text-muted mx-auto" style="max-width: 550px;">Gestiona tu información personal y accede a las herramientas de aprendizaje técnico de Shiftly.</p>
+            <p class="text-muted mx-auto" style="max-width: 550px;">Gestiona tu información personal y accede a las herramientas de aprendizaje técnico de ShiftlyLV.</p>
         </div>
 
         <!-- ==========================================
@@ -314,7 +314,7 @@
     <!-- FOOTER -->
     <footer class="footer-custom py-4 mt-auto border-top border-purple">
         <div class="container text-center">
-            <p class="mb-0 text-white-50 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
+            <p class="mb-0 text-white-50 small">&copy; 2026 ShiftlyLV. Todos los derechos reservados.</p>
         </div>
         @include('partials.enlaces-legales')
     </footer>

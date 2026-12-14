@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Crear Cuenta</title>
+    <title>ShiftlyLV - Crear Cuenta</title>
 
     <link rel="icon" href="data:,">
 
@@ -29,8 +29,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-shiftly py-3">
         <div class="container-xl">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold fs-3 text-decoration-none text-white" href="{{ url('/') }}" style="color: #FFFFFF !important;">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="40" height="40">
-                <span style="color: #FFFFFF !important;">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="40" height="40">
+                <span style="color: #FFFFFF !important;">ShiftlyLV</span>
             </a>
 
             <div class="d-flex align-items-center gap-2 ms-auto">
@@ -62,7 +62,7 @@
                         </h2>
 
                         <p class="text-white-50 small mb-4">
-                            Crea tu perfil en Shiftly, elige tu especialidad universitaria y desbloquea retos interactivos diseñados para tu carrera.
+                            Crea tu perfil en ShiftlyLV, elige tu especialidad universitaria y desbloquea retos interactivos diseñados para tu carrera.
                         </p>
 
                         <div class="d-flex flex-column gap-3">
@@ -93,7 +93,7 @@
                     </div>
 
                     <div class="pt-4 border-top border-white border-opacity-10 small text-white-50">
-                        Universidad Politécnica de Pachuca · Shiftly 2026
+                        Universidad Politécnica de Pachuca · ShiftlyLV 2026
                     </div>
                 </div>
 
@@ -106,7 +106,7 @@
                         </span>
                         <h1 class="h2 fw-extrabold mb-1" style="color: var(--purple-dark);">Crear Cuenta</h1>
                        <p class="text-muted small mb-0">
-                            Únete a Shiftly y potencia tu inglés técnico en menos de 1 minuto.
+                            Únete a ShiftlyLV y potencia tu inglés técnico en menos de 1 minuto.
                         </p>
                     </div>
 
@@ -292,10 +292,10 @@
     <footer class="footer-shiftly py-4 mt-auto">
         <div class="container-xl d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="26" height="26">
-                <span class="fw-bold small">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="26" height="26">
+                <span class="fw-bold small">ShiftlyLV</span>
             </div>
-            <p class="mb-0 text-white-50 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
+            <p class="mb-0 text-white-50 small">&copy; 2026 ShiftlyLV. Todos los derechos reservados.</p>
         </div>
         @include('partials.enlaces-legales')
     </footer>

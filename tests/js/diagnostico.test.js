@@ -56,7 +56,7 @@ test("empieza en B1, sube con 2 aciertos seguidos y baja con 1 error", () => {
     assert.equal(D.NIVEL_INICIAL, "B1");
 });
 
-test("Shiftly Score: 0 si falla todo y 160 si acierta todo", () => {
+test("ShiftlyLV Score: 0 si falla todo y 160 si acierta todo", () => {
     assert.equal(rendir("sistemas", () => false).resultado.score, 0);
     const perfecto = rendir("sistemas", () => true).resultado;
     assert.equal(perfecto.score, 160);

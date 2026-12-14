@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1A0B2E">
 
-    <title>Shiftly | Práctica Interactiva</title>
+    <title>ShiftlyLV | Práctica Interactiva</title>
 
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -32,8 +32,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-shiftly sticky-top py-3">
         <div class="container-xl">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold fs-3 text-decoration-none text-white" href="{{ url('/') }}" style="color: #FFFFFF !important;">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/52154E/ffffff?text=S';" alt="Logo Shiftly" width="40" height="40">
-                <span style="color: #FFFFFF !important;">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/52154E/ffffff?text=S';" alt="Logo ShiftlyLV" width="40" height="40">
+                <span style="color: #FFFFFF !important;">ShiftlyLV</span>
             </a>
 
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarShiftly" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarShiftly">
@@ -516,8 +516,8 @@
     <footer class="footer-shiftly py-4 mt-auto">
         <div class="container-xl d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="28" height="28">
-                <span class="fw-bold">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="28" height="28">
+                <span class="fw-bold">ShiftlyLV</span>
                 <span class="text-white-50 small ms-2">&copy; 2026 Todos los derechos reservados.</span>
             </div>
             <div class="d-flex gap-4 small">
@@ -544,7 +544,7 @@
                 <div class="modal-body p-4">
                     <p class="small text-muted">
                         Con una API Key de OpenAI puedes generar retos inéditos con <strong>ChatGPT (gpt-4o-mini)</strong>.
-                        Sin clave, Shiftly usa los ejercicios locales de cada lección.
+                        Sin clave, ShiftlyLV usa los ejercicios locales de cada lección.
                     </p>
                     <div id="estadoApiKey" class="small fw-bold mb-3"></div>
 
@@ -567,7 +567,7 @@
                     <div class="alert alert-info rounded-4 small mt-3 mb-0">
                         <i class="bi bi-info-circle-fill me-1" aria-hidden="true"></i>
                         <strong>Antes de guardar tu clave:</strong> cada reto generado y cada audio con voz «premium» genera un
-                        <strong>cargo en tu cuenta de OpenAI</strong> según sus tarifas; Shiftly no cobra ni recibe ese dinero.
+                        <strong>cargo en tu cuenta de OpenAI</strong> según sus tarifas; ShiftlyLV no cobra ni recibe ese dinero.
                         Tu navegador enviará directamente a OpenAI la carrera, la lección, tu nivel y las frases a pronunciar
                         (nunca tu nombre ni tu correo). Más información en el
                         <a href="{{ route('legal.privacidad') }}" target="_blank" rel="noopener">Aviso de privacidad</a>.

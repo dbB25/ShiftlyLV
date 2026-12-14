@@ -59,7 +59,7 @@
     // ----------------------------------------------------------
     // Mensajes para ChatGPT (json_object exige mencionar JSON)
     // ----------------------------------------------------------
-    const MENSAJE_SISTEMA = `Eres un profesor de inglés técnico para hispanohablantes en la plataforma Shiftly.
+    const MENSAJE_SISTEMA = `Eres un profesor de inglés técnico para hispanohablantes en la plataforma ShiftlyLV.
 Respondes SIEMPRE con un único objeto JSON válido, sin texto adicional, con esta forma:
 {"ejercicios": [ { ...ejercicio }, ... ]}
 

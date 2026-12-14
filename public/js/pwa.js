@@ -1,7 +1,7 @@
 /* ==========================================================
    SHIFTLY · REGISTRO DE LA PWA
    Registra public/sw.js y muestra un botón "Instalar app"
-   cuando el navegador permite instalar Shiftly.
+   cuando el navegador permite instalar ShiftlyLV.
    Cargar con <script src="…/js/pwa.js" defer></script>.
    ========================================================== */
 (function () {
@@ -29,7 +29,7 @@
         navigator.serviceWorker.register(urlSw.href, { updateViaCache: "none" })
             .then((registro) => registro.update())
             .catch((error) => {
-                console.warn("No se pudo registrar el service worker de Shiftly.", error);
+                console.warn("No se pudo registrar el service worker de ShiftlyLV.", error);
             });
     });
 
@@ -42,7 +42,7 @@
         boton.id = "btnInstalarShiftly";
         boton.type = "button";
         boton.innerHTML = '<i class="bi bi-download me-1"></i> Instalar app';
-        boton.setAttribute("aria-label", "Instalar Shiftly en este dispositivo");
+        boton.setAttribute("aria-label", "Instalar ShiftlyLV en este dispositivo");
         Object.assign(boton.style, {
             position: "fixed",
             left: "16px",

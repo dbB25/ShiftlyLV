@@ -1,6 +1,6 @@
 /* ==========================================================
    SHIFTLY · SERVICE WORKER (PWA) — SOLO EN LÍNEA
-   - Shiftly se puede instalar como app, pero NO funciona sin internet:
+   - ShiftlyLV se puede instalar como app, pero NO funciona sin internet:
      no guarda ninguna página ni archivo. Todo se pide siempre al
      servidor, así cada persona ve la versión más reciente y nadie
      puede abrir sin conexión las páginas privadas de otra sesión.
@@ -26,10 +26,10 @@ self.addEventListener("activate", (evento) => {
 const PAGINA_SIN_CONEXION =
     "<!doctype html><html lang='es'><meta charset='utf-8'>" +
     "<meta name='viewport' content='width=device-width, initial-scale=1'>" +
-    "<title>Necesitas conexión · Shiftly</title>" +
+    "<title>Necesitas conexión · ShiftlyLV</title>" +
     "<body style='font-family:system-ui,sans-serif;text-align:center;padding:3rem 1.5rem;background:#F6F1FA;color:#1B1035'>" +
     "<h1 style='margin-bottom:.5rem'>Necesitas conexión a internet</h1>" +
-    "<p>Shiftly funciona solo en línea para que siempre tengas la versión más reciente y tus datos estén protegidos.</p>" +
+    "<p>ShiftlyLV funciona solo en línea para que siempre tengas la versión más reciente y tus datos estén protegidos.</p>" +
     "<p>Revisa tu conexión y vuelve a intentarlo.</p>" +
     "<button onclick='location.reload()' style='margin-top:1rem;border:none;border-radius:1rem;padding:.7rem 1.4rem;" +
     "font-weight:800;font-size:1rem;color:#fff;background:#C2410C;cursor:pointer'>Reintentar</button>" +

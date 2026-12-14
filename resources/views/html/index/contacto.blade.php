@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Contacto</title>
+    <title>ShiftlyLV - Contacto</title>
 
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Estilos de Shiftly -->
+    <!-- Estilos de ShiftlyLV -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/contacto.css') }}">
 </head>
@@ -26,8 +26,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3 sticky-top">
         <div class="container-xl">
             <a class="navbar-brand fw-bold fs-3 d-flex align-items-center gap-2" href="{{ url('/') }}">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="38" height="38">
-                <span>Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="38" height="38">
+                <span>ShiftlyLV</span>
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarContent">
                 <span class="navbar-toggler-icon"></span>
@@ -161,7 +161,7 @@
     <div class="form-check">
         <input class="form-check-input @error('acepta_privacidad') is-invalid @enderror" type="checkbox" id="acepta_privacidad_contacto" name="acepta_privacidad" value="1" @checked(old('acepta_privacidad')) required>
         <label class="form-check-label small" for="acepta_privacidad_contacto">
-            Acepto que Shiftly use mis datos solo para responder este mensaje, según el
+            Acepto que ShiftlyLV use mis datos solo para responder este mensaje, según el
             <a href="{{ route('legal.privacidad') }}" target="_blank" rel="noopener">Aviso de privacidad</a>. <span class="text-danger">*</span>
         </label>
         @error('acepta_privacidad')
@@ -240,7 +240,7 @@
     <!-- FOOTER CORPORATIVO -->
     <footer class="footer-custom py-4 mt-auto border-top border-purple">
         <div class="container-xl d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
-            <p class="mb-0 text-white-50 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
+            <p class="mb-0 text-white-50 small">&copy; 2026 ShiftlyLV. Todos los derechos reservados.</p>
             <div class="d-flex gap-3">
                 <a href="{{ route('legal.privacidad') }}" class="text-white-50 text-decoration-none small">Privacidad</a>
                 <a href="{{ route('legal.terminos') }}" class="text-white-50 text-decoration-none small">Términos</a>

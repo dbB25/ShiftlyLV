@@ -4,7 +4,7 @@
 
 @section('contenido')
     <p>
-        Este aviso explica qué datos personales trata <strong>Shiftly</strong>, para qué los usamos y cómo puedes
+        Este aviso explica qué datos personales trata <strong>ShiftlyLV</strong>, para qué los usamos y cómo puedes
         ejercer tus derechos. Se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los
         Particulares (LFPDPPP) de México y, cuando resulte aplicable, al Reglamento General de Protección de Datos
         (RGPD) de la Unión Europea.
@@ -90,7 +90,7 @@
 
     <h2>8. Menores de edad</h2>
     <p>
-        Shiftly está dirigido a estudiantes universitarios y profesionistas. Para registrarte debes tener 18 años o más.
+        ShiftlyLV está dirigido a estudiantes universitarios y profesionistas. Para registrarte debes tener 18 años o más.
         Si tienes entre {{ config('shiftly.edad_minima') }} y 17 años, solo puedes registrarte con la autorización de tu
         madre, padre o tutor, quien puede solicitarnos en cualquier momento el acceso o la eliminación de tus datos.
         No está permitido el registro de menores de {{ config('shiftly.edad_minima') }} años; si detectamos una cuenta así, la eliminaremos.

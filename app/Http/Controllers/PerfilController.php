@@ -29,7 +29,7 @@ class PerfilController extends Controller
 
     /**
      * Derecho de acceso / portabilidad: descarga en JSON todos los datos
-     * personales y de aprendizaje que Shiftly guarda del usuario.
+     * personales y de aprendizaje que ShiftlyLV guarda del usuario.
      */
     public function exportar(Request $request)
     {
@@ -45,7 +45,7 @@ class PerfilController extends Controller
 
         $datos = [
             'generado_en' => now()->toIso8601String(),
-            'aviso' => 'Copia de tus datos personales en Shiftly (derecho de acceso, LFPDPPP / RGPD art. 15 y 20).',
+            'aviso' => 'Copia de tus datos personales en ShiftlyLV (derecho de acceso, LFPDPPP / RGPD art. 15 y 20).',
             'cuenta' => $usuario->only([
                 'id', 'name', 'apellido', 'email', 'carrera', 'area_profesional',
                 'email_verified_at', 'terminos_aceptados_at', 'version_politicas',

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Lección Recomendada</title>
+    <title>ShiftlyLV - Lección Recomendada</title>
 
     <!-- Bootstrap 5.3 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -116,8 +116,8 @@
         <div class="container-xl d-flex align-items-center justify-content-between">
             <div class="d-flex align-items-center gap-4">
                 <a href="{{ url('/') }}" class="d-flex align-items-center gap-2 fw-bold fs-5 text-brand-primary text-decoration-none py-2">
-                    <img src="{{ asset('img/logotipo interfaz.svg') }}" width="36" height="36" alt="Logo Shiftly">
-                    <span>Shiftly</span>
+                    <img src="{{ asset('img/logotipo interfaz.svg') }}" width="36" height="36" alt="Logo ShiftlyLV">
+                    <span>ShiftlyLV</span>
                 </a>
                 <nav class="d-none d-md-flex gap-4 fs-6 fw-medium" aria-label="Navegación principal">
                     <a href="{{ url('/dashboard') }}" class="nav-link-rec">Dashboard</a>

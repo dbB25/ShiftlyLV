@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Ruta de Sistemas y TI</title>
+    <title>ShiftlyLV - Ruta de Sistemas y TI</title>
 
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -29,8 +29,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-ruta py-3 sticky-top">
         <div class="container-xl">
             <a class="navbar-brand fw-bold fs-3 d-flex align-items-center gap-2" href="{{ url('/') }}">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="38" height="38">
-                <span>Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="38" height="38">
+                <span>ShiftlyLV</span>
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir menú">
                 <span class="navbar-toggler-icon"></span>
@@ -340,7 +340,7 @@
     <!-- FOOTER -->
     <footer class="footer-ruta py-4 mt-auto">
         <div class="container-xl text-center">
-            <p class="mb-0 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
+            <p class="mb-0 small">&copy; 2026 ShiftlyLV. Todos los derechos reservados.</p>
         </div>
         @include('partials.enlaces-legales')
     </footer>

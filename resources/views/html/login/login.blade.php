@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Iniciar Sesión</title>
+    <title>ShiftlyLV - Iniciar Sesión</title>
 
     <!-- Previene el error 404 del favicon -->
     <link rel="icon" href="data:,">
@@ -30,8 +30,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-shiftly py-3">
         <div class="container-xl">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold fs-3 text-decoration-none text-white" href="{{ url('/') }}" style="color: #FFFFFF !important;">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="40" height="40">
-                <span style="color: #FFFFFF !important;">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="40" height="40">
+                <span style="color: #FFFFFF !important;">ShiftlyLV</span>
             </a>
 
             <div class="d-flex align-items-center gap-2 ms-auto">
@@ -86,7 +86,7 @@
                     </div>
 
                     <div class="pt-4 border-top border-white border-opacity-10 small text-white-50">
-                        Universidad Politécnica de Pachuca · Shiftly 2026
+                        Universidad Politécnica de Pachuca · ShiftlyLV 2026
                     </div>
                 </div>
 
@@ -222,11 +222,11 @@
     <footer class="footer-shiftly py-4 mt-auto">
         <div class="container-xl d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="26" height="26">
-                <span class="fw-bold small">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="26" height="26">
+                <span class="fw-bold small">ShiftlyLV</span>
             </div>
             <p class="mb-0 text-white-50 small">
-                &copy; 2026 Shiftly. Todos los derechos reservados.
+                &copy; 2026 ShiftlyLV. Todos los derechos reservados.
             </p>
         </div>
         @include('partials.enlaces-legales')

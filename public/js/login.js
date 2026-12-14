@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                     <i class="bi bi-check-circle-fill"></i>
                                 </div>
                                 <h3 class="h4 fw-extrabold mb-2" style="color: #1A0B2E;">¡Registro Exitoso!</h3>
-                                <p class="text-muted small mb-4">Tu cuenta en Shiftly ha sido creada correctamente. Ya puedes iniciar sesión.</p>
+                                <p class="text-muted small mb-4">Tu cuenta en ShiftlyLV ha sido creada correctamente. Ya puedes iniciar sesión.</p>
                                 <button type="button" class="btn btn-3d-orange w-100 py-2" data-bs-dismiss="modal">
                                     Entendido / Iniciar Sesión
                                 </button>

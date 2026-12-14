@@ -356,7 +356,7 @@ window.SHIFTLY_BANCOS.sistemas = {
         {
             // Lección piloto por nivel (B2). Temas tomados de MDN Web Docs (CC BY-SA 2.5):
             // «What went wrong? Troubleshooting JavaScript» y «HTTP response status codes».
-            // Los ejercicios son originales de Shiftly; las fuentes se listan en /creditos.
+            // Los ejercicios son originales de ShiftlyLV; las fuentes se listan en /creditos.
             numero: 33,
             id: "sistemas-033",
             titulo: "Debugging y reporte de errores",

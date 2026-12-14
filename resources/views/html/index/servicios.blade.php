@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Tarjetas de Vocabulario Técnico</title>
+    <title>ShiftlyLV - Tarjetas de Vocabulario Técnico</title>
 
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Estilos de Shiftly -->
+    <!-- Estilos de ShiftlyLV -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/servicios.css') }}">
 </head>
@@ -26,8 +26,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3 sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold fs-3 d-flex align-items-center gap-2" href="{{ url('/') }}">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="38" height="38">
-                <span>Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="38" height="38">
+                <span>ShiftlyLV</span>
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -181,7 +181,7 @@
     <!-- FOOTER CORPORATIVO -->
     <footer class="footer-custom py-4 mt-auto border-top border-purple">
         <div class="container text-center">
-            <p class="mb-0 text-white-50 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
+            <p class="mb-0 text-white-50 small">&copy; 2026 ShiftlyLV. Todos los derechos reservados.</p>
         </div>
         @include('partials.enlaces-legales')
     </footer>

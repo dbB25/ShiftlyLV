@@ -16,7 +16,7 @@ class CabecerasSeguridad
         $respuesta = $next($request);
 
         $cabeceras = [
-            // Impide que otro sitio meta Shiftly en un iframe (clickjacking)
+            // Impide que otro sitio meta ShiftlyLV en un iframe (clickjacking)
             'X-Frame-Options' => 'SAMEORIGIN',
             // El navegador no "adivina" tipos MIME (evita ejecutar un archivo como script)
             'X-Content-Type-Options' => 'nosniff',

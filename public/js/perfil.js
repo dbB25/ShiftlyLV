@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (encabezadoSubtitulo) {
             encabezadoSubtitulo.textContent =
-                `${area} · Estudiante Shiftly`;
+                `${area} · Estudiante ShiftlyLV`;
         }
 
         if (avatarIniciales) {

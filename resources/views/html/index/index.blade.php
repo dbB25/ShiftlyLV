@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Aprende Inglés Profesional Jugando</title>
+    <title>ShiftlyLV · Learn Vocational - Aprende Inglés Profesional Jugando</title>
 
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -45,8 +45,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-shiftly sticky-top py-3">
         <div class="container-xl">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold fs-3 text-decoration-none text-white" href="{{ url('/') }}" style="color: #FFFFFF !important;">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="42" height="42">
-                <span style="color: #FFFFFF !important;">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="42" height="42">
+                <span style="color: #FFFFFF !important;">ShiftlyLV</span>
             </a>
 
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarShiftly" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarShiftly">
@@ -346,7 +346,7 @@
                     Aprende inglés enfocado en tu futuro laboral
                 </h2>
                 <p class="text-muted mx-auto" style="max-width: 680px;">
-                    A diferencia de los cursos genéricos, Shiftly entrena tu oído y vocabulario con situaciones reales de oficina, hospitales, tribunales, cocinas profesionales y estudios de diseño.
+                    A diferencia de los cursos genéricos, ShiftlyLV entrena tu oído y vocabulario con situaciones reales de oficina, hospitales, tribunales, cocinas profesionales y estudios de diseño.
                 </p>
             </div>
 
@@ -394,7 +394,7 @@
                 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
                     <div>
                         <span class="text-uppercase fw-extrabold small" style="color: var(--orange-bright);">Ruta Progresiva</span>
-                        <h3 class="h4 fw-extrabold mb-0" style="color: var(--purple-dark);">Niveles de Dominio en Shiftly</h3>
+                        <h3 class="h4 fw-extrabold mb-0" style="color: var(--purple-dark);">Niveles de Dominio en ShiftlyLV</h3>
                     </div>
                     <a href="{{ $enlacePrivado('/ruta-aprendizaje') }}" class="btn btn-3d-purple py-2 px-4 fs-6">
                         Ver Mapa de Ruta
@@ -445,7 +445,7 @@
                     <i class="bi bi-people-fill me-1"></i> Nuestro Equipo
                 </span>
                 <h2 class="display-6 fw-extrabold" style="color: var(--purple-dark);">
-                    Integrantes del Proyecto Shiftly
+                    Integrantes del Proyecto ShiftlyLV
                 </h2>
                 <p class="text-muted mx-auto" style="max-width: 620px;">
                     Desarrollado por estudiantes de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Pachuca.
@@ -576,8 +576,9 @@
     <footer class="footer-shiftly py-4 mt-auto">
         <div class="container-xl d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="30" height="30">
-                <span class="fw-bold">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="30" height="30">
+                <span class="fw-bold">ShiftlyLV</span>
+                <span class="text-white-50 small">· Learn Vocational</span>
                 <span class="text-white-50 small ms-2">&copy; 2026 Todos los derechos reservados.</span>
             </div>
             <div class="d-flex flex-wrap gap-4 small">
@@ -619,7 +620,7 @@
                         boton.classList.add("selected-correct");
                         progressBar.style.width = "100%";
                         feedback.className = "p-3 rounded-4 d-block fw-bold small bg-success-subtle text-success border border-success-subtle";
-                        feedback.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> ¡Excelente! Así se practica en Shiftly (esta es una demostración).`;
+                        feedback.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> ¡Excelente! Así se practica en ShiftlyLV (esta es una demostración).`;
                     } else {
                         boton.classList.add("selected-wrong");
                         progressBar.style.width = "45%";

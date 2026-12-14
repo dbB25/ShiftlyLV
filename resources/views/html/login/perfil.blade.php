@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - Mi Perfil</title>
+    <title>ShiftlyLV - Mi Perfil</title>
 
     <link rel="icon" href="data:,">
 
@@ -42,8 +42,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-shiftly sticky-top py-3">
         <div class="container-xl">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold fs-3 text-decoration-none text-white" href="{{ url('/') }}" style="color: #FFFFFF !important;">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="40" height="40">
-                <span style="color: #FFFFFF !important;">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="40" height="40">
+                <span style="color: #FFFFFF !important;">ShiftlyLV</span>
             </a>
 
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPerfil" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navbarPerfil">
@@ -102,7 +102,7 @@
     {{ Auth::user()->name }} {{ Auth::user()->apellido }}
 </h1>
 <p class="text-muted mb-0 small fw-semibold" id="encabezadoSubtitulo">
-    {{ $areaActual }} · Estudiante Shiftly
+    {{ $areaActual }} · Estudiante ShiftlyLV
 </p>
                         </div>
 
@@ -313,10 +313,10 @@
     <footer class="footer-shiftly py-4 mt-auto">
         <div class="container-xl d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
             <div class="d-flex align-items-center gap-2">
-                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo Shiftly" width="26" height="26">
-                <span class="fw-bold small">Shiftly</span>
+                <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="Logo ShiftlyLV" width="26" height="26">
+                <span class="fw-bold small">ShiftlyLV</span>
             </div>
-            <p class="mb-0 text-white-50 small">&copy; 2026 Shiftly. Todos los derechos reservados.</p>
+            <p class="mb-0 text-white-50 small">&copy; 2026 ShiftlyLV. Todos los derechos reservados.</p>
         </div>
     </footer>
 
@@ -326,7 +326,7 @@
     <!-- Script Interactivo Propio -->
     <script src="{{ asset('js/perfil.js') }}?v=2"></script>
     <script>
-        // Borra el progreso y las preferencias que Shiftly guarda en este navegador
+        // Borra el progreso y las preferencias que ShiftlyLV guarda en este navegador
         document.getElementById("btnBorrarDatosLocales")?.addEventListener("click", () => {
             const claves = [];
             for (let i = 0; i < localStorage.length; i++) {

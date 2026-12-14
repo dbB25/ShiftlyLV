@@ -3,7 +3,7 @@
    1. Elige la carrera (por defecto la del perfil).
    2. Examen de 10 preguntas en modo protegido; la dificultad la decide
       diagnostico-motor.js (B1 al inicio, sube con 2 aciertos, baja con 1 error).
-   3. Resultado: nivel MCER orientativo + Shiftly Score 0–160.
+   3. Resultado: nivel MCER orientativo + ShiftlyLV Score 0–160.
       - Se guarda en "shiftlyDiagnosticoResultado" y en la base de datos.
       - "shiftly_usuario_activo" recibe nivel, score y carreraEvaluada.
       - La ruta de la carrera marca como completadas las lecciones previas
@@ -374,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const destino = $("resultado-score");
         const reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         $("resultado-score-relleno").style.width = `${(score / D.SCORE_MAXIMO) * 100}%`;
-        $("resultado-score-barra").setAttribute("aria-label", `Shiftly Score: ${score} de ${D.SCORE_MAXIMO}`);
+        $("resultado-score-barra").setAttribute("aria-label", `ShiftlyLV Score: ${score} de ${D.SCORE_MAXIMO}`);
         if (reducido) {
             destino.textContent = score;
             return;

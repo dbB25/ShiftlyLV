@@ -8,7 +8,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 /**
- * Comprueba que todas las páginas de Shiftly cargan sin errores
+ * Comprueba que todas las páginas de ShiftlyLV cargan sin errores
  * y que incluyen los scripts que necesitan para funcionar.
  *
  * Ejecutar con:  php artisan test

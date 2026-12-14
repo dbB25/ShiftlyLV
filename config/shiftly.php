@@ -2,7 +2,7 @@
 
 /*
 |--------------------------------------------------------------------------
-| Datos legales de Shiftly
+| Datos legales de ShiftlyLV
 |--------------------------------------------------------------------------
 | Se muestran en el pie de página, el aviso de privacidad, los términos y
 | la política de cookies. Si el proyecto se comercializa, completar la
@@ -11,9 +11,9 @@
 
 return [
 
-    'responsable' => env('SHIFTLY_RESPONSABLE', 'Luis David Balandrano Delgado (líder del proyecto Shiftly)'),
+    'responsable' => env('SHIFTLY_RESPONSABLE', 'Luis David Balandrano Delgado (líder del proyecto ShiftlyLV)'),
 
-    'razon_social' => env('SHIFTLY_RAZON_SOCIAL', 'Shiftly, proyecto académico sin fines de lucro'),
+    'razon_social' => env('SHIFTLY_RAZON_SOCIAL', 'ShiftlyLV, proyecto académico sin fines de lucro'),
 
     'rfc' => env('SHIFTLY_RFC'),
 

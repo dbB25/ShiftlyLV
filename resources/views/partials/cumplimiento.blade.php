@@ -8,7 +8,7 @@
 
 <div id="bannerCookies" class="banner-cookies" role="region" aria-labelledby="bannerCookiesTitulo" hidden>
     <div class="banner-cookies__caja">
-        <h2 id="bannerCookiesTitulo" class="h6 fw-extrabold mb-2">Tu privacidad en Shiftly</h2>
+        <h2 id="bannerCookiesTitulo" class="h6 fw-extrabold mb-2">Tu privacidad en ShiftlyLV</h2>
         <p class="small mb-3">
             Usamos cookies <strong>necesarias</strong> para mantener tu sesión y proteger los formularios, y guardamos tu
             progreso en tu navegador. Con tu permiso también cargamos <strong>contenido de terceros</strong>

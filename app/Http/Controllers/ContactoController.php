@@ -25,7 +25,7 @@ class ContactoController extends Controller
                 function ($correo) use ($datos) {
                     $correo->to(config('shiftly.correo_contacto'))
                         ->replyTo($datos['email'], $datos['nombre'])
-                        ->subject('Shiftly · Nuevo mensaje de contacto');
+                        ->subject('ShiftlyLV · Nuevo mensaje de contacto');
                 }
             );
         } catch (\Throwable $e) {

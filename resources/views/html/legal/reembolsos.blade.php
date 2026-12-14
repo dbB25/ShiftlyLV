@@ -3,16 +3,16 @@
 @section('titulo', 'Política de cancelación y reembolsos')
 
 @section('contenido')
-    <h2>1. Shiftly es gratuito</h2>
+    <h2>1. ShiftlyLV es gratuito</h2>
     <p>
-        Todas las funciones de Shiftly —registro, diagnóstico, lecciones, ejercicios, glosario y progreso— son
-        <strong>gratuitas</strong>. Shiftly no solicita datos de tarjetas, no procesa pagos, no ofrece suscripciones ni
+        Todas las funciones de ShiftlyLV —registro, diagnóstico, lecciones, ejercicios, glosario y progreso— son
+        <strong>gratuitas</strong>. ShiftlyLV no solicita datos de tarjetas, no procesa pagos, no ofrece suscripciones ni
         pruebas gratuitas que se conviertan en pagos automáticos. Por lo tanto, no existen cargos que reembolsar.
     </p>
 
     <h2>2. Cancelación</h2>
     <p>
-        Puedes dejar de usar Shiftly cuando quieras. Para cancelar tu cuenta entra a
+        Puedes dejar de usar ShiftlyLV cuando quieras. Para cancelar tu cuenta entra a
         @auth<a href="{{ route('perfil') }}">Mi Perfil → Mis datos y privacidad → Eliminar mi cuenta</a>@else<strong>Mi Perfil → Mis datos y privacidad → Eliminar mi cuenta</strong> (después de iniciar sesión)@endauth. La eliminación es
         inmediata, no requiere llamar ni escribir a nadie y no tiene penalización.
     </p>
@@ -21,7 +21,7 @@
     <p>
         La función opcional de ejercicios con inteligencia artificial y la voz «premium» usan <strong>tu propia API Key de
         OpenAI</strong>. Cada uso genera un cargo que OpenAI cobra directamente a tu cuenta según sus tarifas vigentes.
-        Shiftly no recibe ese dinero ni puede reembolsarlo; las aclaraciones se gestionan con OpenAI. Puedes borrar tu
+        ShiftlyLV no recibe ese dinero ni puede reembolsarlo; las aclaraciones se gestionan con OpenAI. Puedes borrar tu
         clave en cualquier momento desde el botón «Configurar API Key de ChatGPT / OpenAI» en Practicar.
     </p>
 

@@ -5,7 +5,7 @@
 @section('contenido')
     <p>
         Las cookies y el almacenamiento local (<code>localStorage</code>) son pequeños archivos que guarda tu navegador.
-        Shiftly <strong>no usa cookies de publicidad ni de analítica</strong>. Solo cargamos contenido de terceros que
+        ShiftlyLV <strong>no usa cookies de publicidad ni de analítica</strong>. Solo cargamos contenido de terceros que
         puede instalar cookies si tú lo aceptas.
     </p>
     <p>
@@ -15,7 +15,7 @@
     <h2>1. Cookies propias necesarias (no requieren consentimiento)</h2>
     <div class="table-responsive">
         <table class="table table-sm align-middle">
-            <caption class="small">Cookies que instala Shiftly</caption>
+            <caption class="small">Cookies que instala ShiftlyLV</caption>
             <thead>
                 <tr><th scope="col">Nombre</th><th scope="col">Finalidad</th><th scope="col">Duración</th></tr>
             </thead>
@@ -30,7 +30,7 @@
     <h2>2. Almacenamiento local del navegador</h2>
     <div class="table-responsive">
         <table class="table table-sm align-middle">
-            <caption class="small">Claves de localStorage que usa Shiftly</caption>
+            <caption class="small">Claves de localStorage que usa ShiftlyLV</caption>
             <thead>
                 <tr><th scope="col">Clave</th><th scope="col">Finalidad</th><th scope="col">Tipo</th></tr>
             </thead>

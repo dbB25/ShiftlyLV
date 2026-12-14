@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shiftly - @yield('titulo')</title>
+    <title>ShiftlyLV - @yield('titulo')</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -22,7 +22,7 @@
         <div class="container-xl">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-extrabold fs-3 text-decoration-none text-white" href="{{ url('/') }}">
                 <img src="{{ asset('img/logotipo interfaz.svg') }}" alt="" width="40" height="40">
-                <span>Shiftly</span>
+                <span>ShiftlyLV</span>
             </a>
             <div class="d-flex gap-2">
                 <a href="{{ url('/') }}" class="btn btn-3d-glass py-2 px-3 fs-6">Inicio</a>

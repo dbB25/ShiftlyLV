@@ -4,7 +4,7 @@
    - Empieza en B1.
    - 2 aciertos seguidos → sube un nivel (B1 → B2 → C1).
    - 1 error → baja un nivel (B1 → A2 → A1).
-   - Shiftly Score 0–160: cada acierto vale según su dificultad
+   - ShiftlyLV Score 0–160: cada acierto vale según su dificultad
      (A1 2 · A2 4 · B1 6 · B2 8 · C1 10) y se escala para que acertar
      las 10 preguntas sea 160.
    - Nivel por puntaje: 0–29 A1 · 30–59 A2 · 60–99 B1 · 100–129 B2 · 130–160 C1.

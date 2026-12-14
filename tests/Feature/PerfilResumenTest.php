@@ -32,7 +32,7 @@ class PerfilResumenTest extends TestCase
         $this->actingAs($usuario)->get('/perfil')
             ->assertOk()
             ->assertSee('40 XP')
-            ->assertSee('Medicina · Estudiante Shiftly')
+            ->assertSee('Medicina · Estudiante ShiftlyLV')
             ->assertSee('<option value="Medicina" selected', false);
     }
 

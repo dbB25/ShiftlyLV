@@ -574,7 +574,7 @@
         // ---------------- Cabecera y panel lateral ----------------
         pintarCabecera() {
             const { ui, banco, leccion } = this;
-            document.title = `Shiftly | ${banco.nombre} · ${leccion.titulo}`;
+            document.title = `ShiftlyLV | ${banco.nombre} · ${leccion.titulo}`;
             ui.badge.innerHTML = leccion.examen
                 ? `<i class="bi ${leccion.salto ? "bi-skip-forward-fill" : "bi-patch-check-fill"}"></i> ${escaparHTML(banco.nombre)} · ${escaparHTML(leccion.titulo)} · ${leccion.salto ? "Para saltar" : "Obligatorio"}`
                 : `<i class="bi ${escaparHTML(banco.icono || "bi-mortarboard-fill")}"></i> ${escaparHTML(banco.nombre)} · ${escaparHTML(leccion.etiqueta)}: ${escaparHTML(leccion.titulo)}`;

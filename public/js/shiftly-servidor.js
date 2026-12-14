@@ -195,7 +195,7 @@
         estado.enviando = true;
         enviar()
             .then(() => limpiarPendiente(clave, marca))
-            .catch((error) => console.warn(`Shiftly: no se pudo guardar el progreso (${clave}). Se reintentará.`, error))
+            .catch((error) => console.warn(`ShiftlyLV: no se pudo guardar el progreso (${clave}). Se reintentará.`, error))
             .finally(() => {
                 estado.enviando = false;
                 if (estado.otraVez) {
@@ -251,7 +251,7 @@
         clearTimeout(temporizadorPractica);
         temporizadorPractica = setTimeout(() => {
             pedir("PUT", config.urls.practica, datos)
-                .catch((error) => console.warn("Shiftly: no se pudo guardar la práctica.", error));
+                .catch((error) => console.warn("ShiftlyLV: no se pudo guardar la práctica.", error));
         }, 600);
     }
 
